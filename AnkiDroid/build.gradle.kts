@@ -153,7 +153,7 @@ android {
         // not install over the build already on the device.
         // In versionName the counter is always zero-padded to three digits (+025, not
         // +25), matching the sister apps so build artefacts sort in build order.
-        versionCode = 22600118
+        versionCode = 22600119
         // If you change this to a new version, you probably also want to update .gradle/workflows/milestone.yml for the new version...
         versionName = "2.26.0alpha16"
         testApplicationId = "com.ichi2.anki.tests"
