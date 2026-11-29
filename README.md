@@ -4,13 +4,13 @@
 
 # 白い熊 暗記 (shiroikuma-anki)
 
-**AnkiDroid in yellow on black, every screen of it — with working video, 108 settable colours, and a font engine.**
+**AnkiDroid in yellow on black, every screen of it — with working video, 118 settable colours, a font engine, and Japanese throughout.**
 
-A fork of [AnkiDroid](https://github.com/ankidroid/Anki-Android) with **major additions**: a native fullscreen video player for `[sound:]` tags, yellow-on-black theming of every screen with 108 individually settable colours on a folding, reorderable settings page, role-based external fonts, deck-list density control, a category-based Export/Import of the whole collection and every setting, a headless backup surface that lets a sister app back up every setting and restore it onto a wiped phone — pointing the app straight back at a collection that never left shared storage — a sync door that keeps a 言語島 (Language Islands) deck in step with 白い熊 自由作業盤, and **not one tracker**.
+A fork of [AnkiDroid](https://github.com/ankidroid/Anki-Android) with **major additions**: a native fullscreen video player for `[sound:]` tags, yellow-on-black theming of every screen with 118 individually settable colours on a folding, reorderable settings page, role-based external fonts, deck-list density control, a category-based Export/Import of the whole collection and every setting, a headless backup surface that lets a sister app back up every setting and restore it onto a wiped phone — pointing the app straight back at a collection that never left shared storage — a sync door that keeps a 言語島 (Language Islands) deck in step with 白い熊 自由作業盤, and **not one tracker**.
 
 Installs **side-by-side** with official AnkiDroid (app id `shiroikuma.anki`).
 
-**📥 Latest release: [`2.26.0alpha15+004`](https://github.com/ShiroiKuma0/shiroikuma-anki/releases/latest)** — [all releases & APK downloads »](https://github.com/ShiroiKuma0/shiroikuma-anki/releases)
+**📥 Latest release: [`2.26.0alpha16+006`](https://github.com/ShiroiKuma0/shiroikuma-anki/releases/latest)** — [all releases & APK downloads »](https://github.com/ShiroiKuma0/shiroikuma-anki/releases)
 
 </div>
 
@@ -26,11 +26,15 @@ Not a coat of paint on a few screens: **every surface of the app** follows one s
 
 Upstream's screens are not edited for it: a theme overlay points every colour AnkiDroid and Material read at the fork's colour roles, and the stored colours are laid over them at run time — so the look survives every rebase onto a new upstream.
 
-## 🎨 108 colours, each one settable
+## 🎨 118 colours, each one settable
 
 A dedicated page — reached from Settings, from a drawer entry, by long-pressing the toolbar hamburger, or by long-pressing the deck picker's top-right ⋮ — where **every kind of text, frame, ground, icon, divider and control state is a colour of its own**, set with four RGBA sliders and a live preview. The defaults are pure yellow `#FFFF00` on black; a colour you never touched follows the foundation colours, so changing the accent moves everything you did not set separately.
 
 The page is a **folding accordion**: every section starts folded, a grid of small chips on top jumps straight to one, and **long-pressing a chip drags it** to reorder the sections, live. Sections follow the surfaces — Buttons, Dialogs, Switches, Menus, Lists, Bars, Navigation drawer, Deck list, Study screen, Card browser, Settings screens, Web pages and more — and Maintenance resets the section order or every colour at once.
+
+## 🌐 App language, first on the page
+
+The fork's settings page opens with **App language**: a picker with 日本語 and English pinned on top and, below them, only the languages AnkiDroid is really translated into — 25 instead of upstream's 82 — each with its flag, its own name, its country and its tag. The choice is for this app only and survives an update. Everything the fork adds is **fully translated into Japanese**, down to the label of every colour.
 
 ## 🔤 Role-based fonts
 

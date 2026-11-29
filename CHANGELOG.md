@@ -11,6 +11,80 @@ the first fork release below lists the whole feature set.
 
 ---
 
+## 白い熊 暗記 2.26.0alpha16+006 — 2026-11-29
+
+Built on AnkiDroid `v2.26.0alpha16`, the sixteenth alpha of the 2.26 series on upstream
+`main`, 66 upstream commits past +004's `v2.26.0alpha15` base. versionCode `22600122`,
+installed as `322600122` for arm64-v8a. The counter carries on from alpha15's `+004`: an
+alpha bump moves upstream's code by one, so a restart at `+001` would have gone below the
+installed build. +005 was the rebased build without the changes below and was not released.
+
+**The settings page opens with App language, every section has its own colour, and the
+fork speaks Japanese throughout.**
+
+### App language
+
+- **A new first section, "App language"**, with its chip first in the index. Its one row,
+  "Language: ‹current›", opens the picker.
+- **The picker:** 日本語 and English as two pills that never scroll; under them one framed box
+  that scrolls by itself, with "System default" first and the other languages by their own
+  name. Each row shows a selection mark, a flag, the language in its own language, its country
+  in dim gold and its tag. The current language is the heavy pill. Choosing applies at once.
+- **A short list: 25 languages instead of 82.** Japanese and English, then only the languages
+  AnkiDroid is translated into to four fifths or more: Arabic, Belarusian, Czech, German,
+  Esperanto, Spanish, Persian, Finnish, French, Galician, Hebrew, Italian, Korean, Dutch,
+  Polish, Russian, Sardinian, Swedish, Turkish, Uyghur, Ukrainian, Uzbek and simplified
+  Chinese. AnkiDroid's own picker in General settings shows the same list. A language chosen
+  earlier that is no longer listed stays in force and stays offered.
+- **Flags are bundled images**, 21 of them and a globe, so they look the same on every phone.
+- **The choice survives an update:** it is asserted again at every start, because EMUI drops
+  an app's language when the app is updated from a file.
+
+### The UI page
+
+- **Every section has one of seven colours, by what kind of thing it is** — yellow for the
+  base, green for controls, light blue for words, heavy blue for the frame, orange where the
+  app reaches out, red for warnings, rose for a brief flash. The heading icon and the chip of
+  a section share it. No two neighbouring sections share a colour in the default order.
+- **Every chip of the index carries its section's icon.**
+- **The seven section colours are settable**, under Settings screens.
+- **Row icons sit on the first line of their label**, also when the label wraps.
+- **The default order changed slightly** to keep neighbours apart; an order you dragged is kept.
+
+### Theme
+
+- **118 colour roles** (was 108): the seven section colours and three for toasts and hints.
+- **Menu icon colours changed** to ones that are easier to tell apart: heavy green for study
+  and sync, heavy blue for writing, light blue for decks and notes, rose for suspend and bury.
+  A colour you set yourself is kept.
+- **Toasts are a framed black panel** instead of the system's grey one, while the app is in front.
+- **Long-press hints on icons** are a framed panel in the same colours.
+- **Lists of actions in dialogs are pills with icons**: the deck's long-press menu, the import
+  choices and the options after a database error. A row that deletes is red.
+- **The Export / Import panel, its result dialogs and the all-files screen follow the colour
+  roles** instead of fixed yellow and black; Export and "Grant access" are the heavy pills.
+
+### Japanese
+
+- **Every string the fork adds is translated**: the whole UI page, the Export / Import panel,
+  the automation rows, the all-files screen, and the label of every colour role and section.
+  AnkiDroid's own Japanese translation was already complete.
+
+### From upstream alpha16
+
+- The deck list keeps its scroll position; hierarchy lines and the context menu are fixed.
+- Pasting as PNG in the note editor keeps audio, video, SVG and animated images; Save waits
+  for media imports.
+- Filter chips in the card browser's search tools.
+- Answer buttons of equal width; message bars in the newer screens can be swiped away.
+
+### Unchanged on purpose
+
+- **Video in `[sound:]` tags** still uses the fork's native player. Upstream closed its issue
+  #20668 without a code change, and its video code is the same in alpha16.
+
+---
+
 ## 白い熊 暗記 2.26.0alpha15+004 — 2026-11-22
 
 Built on AnkiDroid `v2.26.0alpha15` (`a98f38a0c8`), the fifteenth alpha of the 2.26 series on
