@@ -151,7 +151,8 @@ object SkPreferences {
             val deletes = action && does == Does.DELETE
             val ink = if (deletes) SkRoles[SkRole.DELETE] else SkRoles[SkRole.PILL_TEXT]
             val size = maxOf(Pills.dp(context, 18f), (title.textSize * 1.25f).toInt())
-            val icon = labelIcon(pref, if (deletes) ink else null, size)
+            // centred on the label's first line, not on a label that wraps
+            val icon = labelIcon(pref, if (deletes) ink else null, size)?.let { FirstLine(it, title) }
             if (action) {
                 val main = wanted == 2
                 val frame = if (deletes) ink else SkRoles[SkRole.PILL_FRAME]
@@ -227,6 +228,52 @@ object SkPreferences {
             }
         drawable.setBounds(0, 0, size, size)
         return drawable
+    }
+
+    /**
+     * An icon at the start of [label], drawn level with the label's FIRST line: a text view
+     * centres its start drawable on all of its lines, which drifts away from a label that wraps.
+     */
+    class FirstLine(
+        private val inner: Drawable,
+        private val label: TextView,
+    ) : Drawable() {
+        init {
+            bounds = inner.bounds
+        }
+
+        override fun onBoundsChange(bounds: android.graphics.Rect) {
+            inner.bounds = bounds
+        }
+
+        override fun getIntrinsicWidth() = inner.bounds.width()
+
+        override fun getIntrinsicHeight() = inner.bounds.height()
+
+        override fun draw(canvas: Canvas) {
+            val layout = label.layout
+            val lift =
+                if (layout != null && layout.lineCount > 1) {
+                    (layout.getLineBottom(0) - layout.getLineTop(0) - layout.height) / 2f
+                } else {
+                    0f
+                }
+            canvas.save()
+            canvas.translate(0f, lift)
+            inner.draw(canvas)
+            canvas.restore()
+        }
+
+        override fun setAlpha(alpha: Int) {
+            inner.alpha = alpha
+        }
+
+        override fun setColorFilter(colorFilter: ColorFilter?) {
+            inner.colorFilter = colorFilter
+        }
+
+        @Deprecated("Deprecated in Java")
+        override fun getOpacity() = PixelFormat.TRANSLUCENT
     }
 
     /** A thin bar down the left edge of an explained row */

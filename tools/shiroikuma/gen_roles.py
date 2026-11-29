@@ -3,11 +3,13 @@
 """Fork: generates the colour ROLE table of 白い熊 暗記 from the one table below.
 
 Run from the repository root:  python3 tools/shiroikuma/gen_roles.py
+Then run  ./gradlew ktlintFormat  — the committed SkRoleTable.kt is the formatted one.
 
 Writes
   AnkiDroid/src/main/java/com/ichi2/anki/shiroikuma/chrome/SkRoleTable.kt   the enum and its defaults
   AnkiDroid/src/main/res/values/sk_roles.xml      one colour resource and one label per role
   AnkiDroid/src/main/res/values/sk_theme.xml      the overlay pointing theme attributes at roles
+  AnkiDroid/src/main/res/values-ja/sk_roles.xml   the Japanese label of every section and role
 
 A role's default is one of
   "#AARRGGBB"            a literal (only the two primaries and the colours that carry meaning)
@@ -17,27 +19,32 @@ A role's default is one of
 """
 import os
 
-SECTIONS = [  # key, label  (the order the UI page is built in; "eximport" and "maintenance" hold no role)
-    ("eximport", "Export / Import"),
-    ("foundation", "Foundation"),
-    ("text", "Text and icons"),
-    ("buttons", "Buttons"),
-    ("dialogs", "Dialogs"),
-    ("switches", "Switches"),
-    ("marks", "Check boxes and radio buttons"),
-    ("menus", "Menus"),
-    ("lists", "Lists"),
-    ("fields", "Text fields"),
-    ("bars", "Bars"),
-    ("drawer", "Navigation drawer"),
-    ("deck", "Deck list"),
-    ("study", "Study screen"),
-    ("browser", "Card browser"),
-    ("settings", "Settings screens"),
-    ("sheets", "Sheets and messages"),
-    ("pages", "Web pages"),
-    ("maintenance", "Maintenance"),
+# key, label, Japanese label, heading and chip icon, what kind of thing the section is (its colour).
+# The order is the default order of the UI page: "App language" first, and no two neighbours of
+# one kind. "language", "eximport" and "maintenance" hold no role.
+SECTIONS = [
+    ("language", "App language", "アプリの言語", "GLOBE", "WORDS"),
+    ("eximport", "Export / Import", "エクスポート / インポート", "EXPORT", "REACH"),
+    ("foundation", "Foundation", "基本", "PALETTE", "BASE"),
+    ("text", "Text and icons", "文字とアイコン", "TEXT", "WORDS"),
+    ("buttons", "Buttons", "ボタン", "KEYCAP", "CONTROLS"),
+    ("dialogs", "Dialogs", "ダイアログ", "COPY", "REACH"),
+    ("switches", "Switches", "スイッチ", "TOGGLE", "CONTROLS"),
+    ("menus", "Menus", "メニュー", "LIST", "REACH"),
+    ("marks", "Check boxes and radio buttons", "チェックボックスとラジオボタン", "CHECK", "CONTROLS"),
+    ("lists", "Lists", "リスト", "LAYERS", "FRAME"),
+    ("fields", "Text fields", "入力欄", "EDIT", "WORDS"),
+    ("bars", "Bars", "バー", "DEVICE", "FRAME"),
+    ("deck", "Deck list", "デッキ一覧", "BOOK", "BASE"),
+    ("drawer", "Navigation drawer", "ナビゲーションドロワー", "LEFT", "FRAME"),
+    ("study", "Study screen", "学習画面", "PLAY", "BASE"),
+    ("browser", "Card browser", "カードブラウザ", "EYE", "FRAME"),
+    ("settings", "Settings screens", "設定画面", "SLIDERS", "BASE"),
+    ("sheets", "Sheets and messages", "シートとメッセージ", "INFO", "FLASH"),
+    ("pages", "Web pages", "ウェブページ", "CODE", "WORDS"),
+    ("maintenance", "Maintenance", "メンテナンス", "RESET", "WARNING"),
 ]
+KINDS = ["BASE", "CONTROLS", "WORDS", "FRAME", "REACH", "WARNING", "FLASH"]
 
 Y, K = "#FFFFFF00", "#FF000000"
 R = lambda role, a=None: ("=", role) if a is None else ("=", role, a)
@@ -86,12 +93,12 @@ ROLES = [  # NAME, preference key, section, label, default
     ("MENU_LABEL", "sk_popup_label", "menus", "Label", R("TEXT")),
     ("MENU_ROW_FRAME", "sk_popup_row_frame", "menus", "Row frame", R("ACCENT")),
     ("MENU_DIVIDER", "sk_popup_divider", "menus", "Divider", ("mix", 0.7)),
-    ("ICON_CONNECT", "sk_icon_connect", "menus", "Icon: study, sync, connect", "#FF00FF00"),
-    ("ICON_MESSAGE", "sk_icon_message", "menus", "Icon: write, add, edit", "#FF4D94FF"),
-    ("ICON_CONTACT", "sk_icon_contact", "menus", "Icon: decks, notes, people", "#FF00FFFF"),
+    ("ICON_CONNECT", "sk_icon_connect", "menus", "Icon: study, sync, connect", "#FF00A550"),
+    ("ICON_MESSAGE", "sk_icon_message", "menus", "Icon: write, add, edit", "#FF0066FF"),
+    ("ICON_CONTACT", "sk_icon_contact", "menus", "Icon: decks, notes, people", "#FF00B0FF"),
     ("ICON_SHARE", "sk_icon_share", "menus", "Icon: copy, share, export", "#FFFF8000"),
     ("ICON_VIEW", "sk_icon_view", "menus", "Icon: view, open, settings", R("ACCENT")),
-    ("ICON_BLOCK", "sk_icon_block", "menus", "Icon: suspend, bury, block", "#FFFF00FF"),
+    ("ICON_BLOCK", "sk_icon_block", "menus", "Icon: suspend, bury, block", "#FFFF3D7F"),
 
     ("LIST_DIVIDER", "sk_list_divider", "lists", "Divider", R("ACCENT", 0.2)),
     ("LIST_PRESSED", "sk_list_pressed", "lists", "Pressed row", R("ACCENT", 0.3)),
@@ -152,12 +159,22 @@ ROLES = [  # NAME, preference key, section, label, default
     ("SETTINGS_ICON", "sk_settings_icon_color", "settings", "Icons without a role", R("ACCENT")),
     ("SETTINGS_SLIDER", "sk_settings_slider_color", "settings", "Sliders", R("ACCENT")),
     ("SETTINGS_HEADER", "sk_settings_header_color", "settings", "Screen headers", R("HEADING")),
+    ("SECTION_BASE", "sk_section_base", "settings", "Section icon: the base, the app and its settings", R("ACCENT")),
+    ("SECTION_CONTROLS", "sk_section_controls", "settings", "Section icon: controls", "#FF00A550"),
+    ("SECTION_WORDS", "sk_section_words", "settings", "Section icon: words, written and read", "#FF00B0FF"),
+    ("SECTION_FRAME", "sk_section_frame", "settings", "Section icon: the frame and its boxes", "#FF0066FF"),
+    ("SECTION_REACH", "sk_section_reach", "settings", "Section icon: the app reaches out", "#FFFF8000"),
+    ("SECTION_WARNING", "sk_section_warning", "settings", "Section icon: warning", "#FFFF0000"),
+    ("SECTION_FLASH", "sk_section_flash", "settings", "Section icon: a brief flash", "#FFFF3D7F"),
 
     ("SHEET_GROUND", "sk_sheet_ground", "sheets", "Sheet, ground", R("BACKGROUND")),
     ("SHEET_FRAME", "sk_sheet_frame", "sheets", "Sheet, frame", R("ACCENT")),
     ("SNACK_GROUND", "sk_snack_ground", "sheets", "Message bar, ground", R("BACKGROUND")),
     ("SNACK_TEXT", "sk_snack_text", "sheets", "Message bar, text", R("TEXT")),
     ("SNACK_FRAME", "sk_snack_frame", "sheets", "Message bar, frame", R("ACCENT")),
+    ("TOAST_GROUND", "sk_toast_ground", "sheets", "Toast and hint, ground", R("BACKGROUND")),
+    ("TOAST_FRAME", "sk_toast_frame", "sheets", "Toast and hint, frame", R("ACCENT")),
+    ("TOAST_TEXT", "sk_toast_text", "sheets", "Toast and hint, text", R("TEXT")),
     ("BADGE_WARNING", "sk_badge_warning", "sheets", "Badge, warning", "#FFFF8000"),
     ("BADGE_ERROR", "sk_badge_error", "sheets", "Badge, error", "#FFFF0000"),
     ("BADGE_TEXT", "sk_badge_text", "sheets", "Badge, text", R("BACKGROUND")),
@@ -167,6 +184,56 @@ ROLES = [  # NAME, preference key, section, label, default
     ("PAGE_ACCENT", "sk_page_accent", "pages", "Buttons and links", R("ACCENT")),
     ("PAGE_FRAME", "sk_page_frame", "pages", "Frames and dividers", ("mix", 0.55)),
 ]
+
+# The Japanese label of every role. A role without one stops the generator.
+JA = {
+    "BACKGROUND": "背景", "ACCENT": "アクセント", "TEXT": "文字", "NOTE": "説明文（くすんだ金色）",
+    "TEXT_SECONDARY": "補助の文字", "TEXT_HINT": "ヒント", "TEXT_DISABLED": "無効な文字", "HEADING": "見出し",
+    "LINK": "リンク", "TEXT_SELECTION": "文字の選択範囲", "ICON": "アイコン", "ICON_ACTIVE": "アイコン（有効時）",
+    "ERROR": "エラー", "ON_ACCENT": "アクセント地の上の文字",
+    "PILL_FRAME": "枠", "PILL_TEXT": "ラベル", "PILL_GROUND": "地", "DELETE": "削除するボタン",
+    "FAB_FRAME": "フローティングボタンの輪", "FAB_ICON": "フローティングボタンのアイコン",
+    "FAB_GROUND": "フローティングボタンの地",
+    "DIALOG_GROUND": "背景", "DIALOG_FRAME": "枠", "DIALOG_TITLE": "タイトル", "DIALOG_TEXT": "文字",
+    "DIALOG_BUTTON_TEXT": "ボタンのラベル", "DIALOG_BUTTON_FRAME": "ボタンの枠",
+    "DIALOG_MARK": "チェックボックスとラジオボタン", "DIALOG_DELETE": "削除するボタン",
+    "SWITCH_ON": "オン", "SWITCH_OFF": "オフ", "MARK_ON": "選択中", "MARK_OFF": "未選択",
+    "MENU_GROUND": "背景", "MENU_FRAME": "枠", "MENU_LABEL": "ラベル", "MENU_ROW_FRAME": "行の枠",
+    "MENU_DIVIDER": "区切り線", "ICON_CONNECT": "アイコン：学習、同期、接続",
+    "ICON_MESSAGE": "アイコン：書く、追加、編集", "ICON_CONTACT": "アイコン：デッキ、ノート、人",
+    "ICON_SHARE": "アイコン：コピー、共有、エクスポート", "ICON_VIEW": "アイコン：表示、開く、設定",
+    "ICON_BLOCK": "アイコン：保留、延期、ブロック",
+    "LIST_DIVIDER": "区切り線", "LIST_PRESSED": "押している行", "LIST_SELECTED": "選択中の行",
+    "LIST_SELECTED_TEXT": "選択中の行の文字", "CARD_GROUND": "カードの地", "OUTLINE": "輪郭線",
+    "OUTLINE_VARIANT": "輪郭線（控えめ）",
+    "FIELD_TEXT": "文字", "FIELD_FRAME": "枠と下線",
+    "TOOLBAR_GROUND": "上部バーの地", "TOOLBAR_TITLE": "上部バーのタイトル", "TOOLBAR_SUBTITLE": "上部バーの期日カード数",
+    "TOOLBAR_ICON": "上部バーのアイコン", "STATUS_BAR": "ステータスバー", "NAVIGATION_BAR": "ナビゲーションバー",
+    "BOTTOM_NAV_ACTIVE": "下部バーの選択中の項目",
+    "DRAWER_GROUND": "背景", "DRAWER_TEXT": "文字", "DRAWER_ICON": "役割のないアイコン",
+    "DRAWER_SELECTED": "選択中の項目", "DRAWER_SELECTED_GROUND": "選択中の項目の地",
+    "DECK_NAME": "デッキ名", "DECK_DYNAMIC": "フィルターデッキ", "STUDIED_TODAY": "今日の学習の行",
+    "DECK_DETAIL_NAME": "右ペインのデッキ名", "STUDY_BUTTON_TEXT": "学習ボタンのラベル",
+    "STUDY_BUTTON_FRAME": "学習ボタンの枠", "STUDY_BUTTON_GROUND": "学習ボタンの地", "PANE_DIVIDER": "ペインの仕切り",
+    "COUNT_NEW": "新規の数", "COUNT_LEARN": "学習中の数", "COUNT_REVIEW": "復習の数", "COUNT_ZERO": "ゼロの数",
+    "COUNT_BURIED": "延期の数",
+    "ANSWER_GROUND": "解答エリアの地", "SHOW_ANSWER_TEXT": "「解答を表示」のラベル", "EASE_AGAIN": "もう一度",
+    "EASE_HARD": "難しい", "EASE_GOOD": "普通", "EASE_EASY": "簡単", "EASE_GROUND": "解答ボタンの地",
+    "TIMER_MAX": "上限に達したタイマー",
+    "ROW_SUSPENDED": "保留中のカード", "ROW_MARKED": "マーク付きのノート", "ROW_BURIED": "延期中のカード",
+    "ROW_DUPLICATE": "重複", "BROWSER_DIVIDER": "区切り線",
+    "SETTINGS_TITLE": "タイトル", "SETTINGS_SUMMARY": "説明文", "SETTINGS_ICON": "役割のないアイコン",
+    "SETTINGS_SLIDER": "スライダー", "SETTINGS_HEADER": "画面の見出し",
+    "SECTION_BASE": "セクションのアイコン：基本、アプリとその設定", "SECTION_CONTROLS": "セクションのアイコン：操作するもの",
+    "SECTION_WORDS": "セクションのアイコン：言葉、書くものと読むもの", "SECTION_FRAME": "セクションのアイコン：枠組みとその区画",
+    "SECTION_REACH": "セクションのアイコン：アプリからの働きかけ", "SECTION_WARNING": "セクションのアイコン：警告",
+    "SECTION_FLASH": "セクションのアイコン：一瞬の表示",
+    "SHEET_GROUND": "シートの地", "SHEET_FRAME": "シートの枠", "SNACK_GROUND": "メッセージバーの地",
+    "SNACK_TEXT": "メッセージバーの文字", "SNACK_FRAME": "メッセージバーの枠",
+    "TOAST_GROUND": "トーストとヒントの地", "TOAST_FRAME": "トーストとヒントの枠", "TOAST_TEXT": "トーストとヒントの文字",
+    "BADGE_WARNING": "バッジ（警告）", "BADGE_ERROR": "バッジ（エラー）", "BADGE_TEXT": "バッジの文字",
+    "PAGE_GROUND": "背景", "PAGE_TEXT": "文字", "PAGE_ACCENT": "ボタンとリンク", "PAGE_FRAME": "枠と区切り線",
+}
 
 # Theme attribute -> role. Upstream's own attributes and Material's; the overlay holds no value.
 ATTRS = [
@@ -262,9 +329,12 @@ HEAD = "GENERATED by tools/shiroikuma/gen_roles.py — edit the table there, nev
 
 kt = ["// SPDX-License-Identifier: GPL-3.0-or-later", "", "// " + HEAD, "", "package com.ichi2.anki.shiroikuma.chrome", "",
       "import androidx.annotation.ColorRes", "import androidx.annotation.StringRes", "import com.ichi2.anki.R", "",
-      "/** A top-level section of the 白い熊 暗記 UI page, in built order */",
-      "enum class SkSection(", "    val key: String,", "    @StringRes val labelRes: Int,", ") {"]
-kt += ["    %s(\"%s\", R.string.sk_section_%s)," % (k.upper(), k, k) for k, _ in SECTIONS]
+      "/** What kind of thing a section is: the colour of its heading icon and of its chip */",
+      "enum class SkSectionKind { " + ", ".join(KINDS) + " }", "",
+      "/** A top-level section of the 白い熊 暗記 UI page, in its default order */",
+      "enum class SkSection(", "    val key: String,", "    @StringRes val labelRes: Int,", "    val icon: SkIcons.Icon,",
+      "    val kind: SkSectionKind,", ") {"]
+kt += ["    %s(\"%s\", R.string.sk_section_%s, SkIcons.Icon.%s, SkSectionKind.%s)," % (k.upper(), k, k, i, kind) for k, _, _, i, kind in SECTIONS]
 kt += ["}", "", "/**", " * One settable colour. [key] is its preference key (absent = the default); [colorRes] is the",
        " * colour resource the theme overlay names for it, fed at run time by SkPalette.", " */",
        "enum class SkRole(", "    val key: String,", "    val section: SkSection,", "    @StringRes val labelRes: Int,",
@@ -286,10 +356,28 @@ x = ['<?xml version="1.0" encoding="utf-8"?>', "<!-- Fork: the colour ROLES as r
      '<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="UnusedResources,MissingTranslation">']
 x += ['    <color name="sk_role_%s">%s</color>' % (n.lower(), hexs(value(n))) for n, *_ in ROLES]
 # section labels are preference titles: upstream's PreferenceTitleLengthTest wants the limit named
-x += ['    <string name="sk_section_%s" maxLength="41">%s</string>' % (k, l) for k, l in SECTIONS]
+x += ['    <string name="sk_section_%s" maxLength="41">%s</string>' % (k, l) for k, l, *_ in SECTIONS]
 x += ['    <string name="sk_role_label_%s">%s</string>' % (n.lower(), l.replace("'", "\\'")) for n, _, _, l, _ in ROLES]
 x += ["</resources>", ""]
 open(V + "sk_roles.xml", "w", encoding="utf-8").write("\n".join(x))
+
+# the Japanese labels: every section and every role, or no build
+missing = [n for n, *_ in ROLES if n not in JA]
+assert not missing, "roles without a Japanese label: %s" % missing
+assert set(JA) == {n for n, *_ in ROLES}, set(JA) - {n for n, *_ in ROLES}
+j = ['<?xml version="1.0" encoding="utf-8"?>', "<!-- Fork: the Japanese labels of the colour roles. " + HEAD + " -->",
+     '<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="UnusedResources">']
+j += ['    <string name="sk_section_%s" maxLength="41">%s</string>' % (k, ja) for k, _, ja, *_ in SECTIONS]
+j += ['    <string name="sk_role_label_%s">%s</string>' % (n.lower(), JA[n]) for n, *_ in ROLES]
+j += ["</resources>", ""]
+os.makedirs("AnkiDroid/src/main/res/values-ja", exist_ok=True)
+open("AnkiDroid/src/main/res/values-ja/sk_roles.xml", "w", encoding="utf-8").write("\n".join(j))
+
+# no slabs: in the default order no two neighbouring sections are of one kind; a flash at most once
+for (a, *_, ka), (b, *_, kb) in zip(SECTIONS, SECTIONS[1:]):
+    assert ka != kb, "neighbouring sections %s and %s share the kind %s" % (a, b, ka)
+assert sum(1 for *_, k in SECTIONS if k == "FLASH") <= 1
+assert SECTIONS[0][0] == "language"
 
 t = ['<?xml version="1.0" encoding="utf-8"?>', "<!-- Fork: the 白い熊 theme overlay, applied to every theme in code (SkTheme.install).",
      "     " + HEAD, "     It holds no colour value: every colour attribute upstream's layouts and Material's widgets",

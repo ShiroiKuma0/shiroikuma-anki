@@ -9,6 +9,11 @@
     android:title="@string/shiroikuma_ui_title"
     android:key="@string/pref_shiroikuma_ui_screen_key">
 
+    <!-- App language: its one row is added in code (chrome/SkLanguage) -->
+    <com.ichi2.anki.shiroikuma.chrome.SkSectionCategory
+        android:key="sk_sec_language"
+        android:title="@string/sk_section_language" />
+
     <com.ichi2.anki.shiroikuma.chrome.SkSectionCategory
         android:key="sk_sec_eximport"
         android:title="@string/sk_section_eximport">

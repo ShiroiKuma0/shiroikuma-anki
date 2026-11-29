@@ -195,11 +195,16 @@ object Pills {
             setOnClickListener { onClick() }
         }
 
-    /** A small outlined chip (the section index of a UI page). */
+    /**
+     * A small outlined chip (the section index of a UI page): as wide as its icon, its label and
+     * its padding. The icon is the section's own, in the section's colour, sized by the label.
+     */
     fun chip(
         context: Context,
         text: CharSequence,
         color: Int = SkRoles[SkRole.PILL_FRAME],
+        icon: SkIcons.Icon? = null,
+        iconColor: Int = color,
     ): TextView =
         TextView(context).apply {
             this.text = text
@@ -207,6 +212,13 @@ object Pills {
             setTextSize(TypedValue.COMPLEX_UNIT_SP, 12f)
             isSingleLine = true
             gravity = Gravity.CENTER
+            if (icon != null) {
+                val size = (textSize * 1.25f).toInt()
+                val drawable = SkIcons.drawable(context, icon, iconColor, 20f)
+                drawable.setBounds(0, 0, size, size)
+                setCompoundDrawablesRelative(drawable, null, null, null)
+                compoundDrawablePadding = size / 2
+            }
             setPadding(dp(context, 12f), dp(context, 5f), dp(context, 12f), dp(context, 5f))
             background = background(context, color, main = false)
             isClickable = true

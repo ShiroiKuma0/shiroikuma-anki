@@ -29,8 +29,10 @@ import androidx.recyclerview.widget.RecyclerView
 import com.google.android.material.button.MaterialButton
 import com.google.android.material.textfield.TextInputLayout
 import com.ichi2.anki.R
+import com.ichi2.anki.shiroikuma.chrome.SkActionLists
 import com.ichi2.anki.shiroikuma.chrome.SkRole
 import com.ichi2.anki.shiroikuma.chrome.SkRoles
+import com.ichi2.anki.shiroikuma.chrome.SkTooltips
 import com.ichi2.anki.shiroikuma.chrome.SkWidgets
 import com.ichi2.anki.common.android.R as CommonR
 
@@ -47,10 +49,6 @@ import com.ichi2.anki.common.android.R as CommonR
  * Every colour is a role set on the 白い熊 暗記 UI page, section "Dialogs".
  */
 object ShiroikumaDialogs {
-    const val DEFAULT_GROUND = 0xFF000000.toInt()
-    const val DEFAULT_ACCENT = 0xFFFFFF00.toInt()
-    const val DEFAULT_DELETE = 0xFFFF0000.toInt()
-
     /** The dialog colour roles, read once per styled view tree */
     data class Roles(
         val ground: Int,
@@ -113,6 +111,7 @@ object ShiroikumaDialogs {
         val type = (root.layoutParams as? WindowManager.LayoutParams)?.type ?: return
         if (type != WindowManager.LayoutParams.TYPE_APPLICATION) return
         root.setTag(R.id.tag_sk_dialog_styled, true)
+        SkTooltips.watch(root)
         val r = roles(root.context)
         root.background = panel(root.context, r)
         styleTree(root, r)
@@ -150,7 +149,9 @@ object ShiroikumaDialogs {
                         override fun onChildViewDetachedFromWindow(child: View) = Unit
                     },
                 )
-            is AbsListView ->
+            is AbsListView -> {
+                // an action list: every row a full-width pill with its icon
+                SkActionLists.attach(view)
                 view.setOnHierarchyChangeListener(
                     object : ViewGroup.OnHierarchyChangeListener {
                         override fun onChildViewAdded(
@@ -166,6 +167,7 @@ object ShiroikumaDialogs {
                         ) = Unit
                     },
                 )
+            }
             else -> Unit
         }
         for (i in 0 until view.childCount) styleTree(view.getChildAt(i), r)
