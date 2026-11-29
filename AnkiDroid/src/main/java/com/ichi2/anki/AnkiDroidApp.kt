@@ -72,6 +72,7 @@ import com.ichi2.anki.servicelayer.ThrowableFilterService
 import com.ichi2.anki.services.NotificationService
 import com.ichi2.anki.settings.Prefs
 import com.ichi2.anki.settings.PrefsRepository
+import com.ichi2.anki.shiroikuma.chrome.SkLanguage
 import com.ichi2.anki.shiroikuma.initializeCrashReporter
 import com.ichi2.anki.startup.FatalInitializationError
 import com.ichi2.anki.startup.StartupErrors
@@ -327,6 +328,8 @@ open class AnkiDroidApp :
     private fun setupCrashReporting() {
         setup("setupCrashReporting") {
             initializeCrashReporter()
+            // Fork: EMUI drops the per-app language across a sideload update
+            SkLanguage.reassert(this)
         }
     }
 

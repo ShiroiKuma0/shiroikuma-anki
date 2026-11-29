@@ -4,10 +4,7 @@ package com.ichi2.anki.shiroikuma
 
 import android.content.Context
 import android.content.Intent
-import android.content.res.ColorStateList
 import android.graphics.Typeface
-import android.graphics.drawable.GradientDrawable
-import android.graphics.drawable.RippleDrawable
 import android.os.Build
 import android.os.Bundle
 import android.os.Environment
@@ -27,6 +24,9 @@ import com.ichi2.anki.AnkiActivity
 import com.ichi2.anki.R
 import com.ichi2.anki.common.preferences.sharedPrefs
 import com.ichi2.anki.common.storage.CollectionHelper
+import com.ichi2.anki.shiroikuma.chrome.Pills
+import com.ichi2.anki.shiroikuma.chrome.SkRole
+import com.ichi2.anki.shiroikuma.chrome.SkRoles
 import com.ichi2.utils.Permissions
 import timber.log.Timber
 import java.io.File
@@ -147,7 +147,7 @@ object ShiroikumaAllFilesGate {
 }
 
 /**
- * The gate's screen: black, yellow text, ArcaneChat pills — "Not now" left,
+ * The gate's screen: the theme's ground and text from their roles, outlined pills — "Not now" left,
  * "Grant access" right. It closes itself on the resume that finds the grant
  * given, since coming back from Settings is the only sign of it.
  */
@@ -194,7 +194,7 @@ class ShiroikumaAllFilesGateActivity : AnkiActivity() {
         column.addView(space(16))
         column.addView(text(getString(R.string.sk_all_files_gate_body), 16f))
         column.addView(space(12))
-        column.addView(text(path, 14f).apply { alpha = 0.75f })
+        column.addView(text(path, 14f).apply { setTextColor(SkRoles[SkRole.NOTE]) })
         column.addView(space(28))
         column.addView(
             LinearLayout(this).apply {
@@ -203,7 +203,7 @@ class ShiroikumaAllFilesGateActivity : AnkiActivity() {
                 addView(pill(getString(R.string.sk_all_files_gate_skip)) { skipAndClose() })
                 addView(Space(context), LinearLayout.LayoutParams(0, 0, 1f))
                 addView(
-                    pill(getString(R.string.sk_all_files_gate_grant)) {
+                    pill(getString(R.string.sk_all_files_gate_grant), main = true) {
                         ShiroikumaAllFilesGate.openAllFilesAccessSettings(this@ShiroikumaAllFilesGateActivity)
                     },
                 )
@@ -211,7 +211,7 @@ class ShiroikumaAllFilesGateActivity : AnkiActivity() {
             LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT),
         )
         return ScrollView(this).apply {
-            setBackgroundColor(BLACK)
+            setBackgroundColor(SkRoles[SkRole.BACKGROUND])
             isFillViewport = true
             fitsSystemWindows = true
             addView(column)
@@ -224,7 +224,7 @@ class ShiroikumaAllFilesGateActivity : AnkiActivity() {
         bold: Boolean = false,
     ) = TextView(this).apply {
         text = value
-        setTextColor(YELLOW)
+        setTextColor(SkRoles[SkRole.TEXT])
         setTextSize(TypedValue.COMPLEX_UNIT_SP, sizeSp)
         if (bold) setTypeface(typeface, Typeface.BOLD)
         layoutParams = LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT)
@@ -235,36 +235,21 @@ class ShiroikumaAllFilesGateActivity : AnkiActivity() {
             layoutParams = LinearLayout.LayoutParams(0, dp(heightDp))
         }
 
-    /** An ArcaneChat-style round pill: black fill, yellow stroke, yellow text, yellow ripple */
+    /** An outlined pill, never filled; [main] is the one action the screen is for */
     private fun pill(
         label: String,
+        main: Boolean = false,
         onClick: () -> Unit,
-    ): Button {
-        val shape =
-            GradientDrawable().apply {
-                setColor(BLACK)
-                setStroke((1.5f * resources.displayMetrics.density).toInt(), YELLOW)
-                cornerRadius = dp(50).toFloat()
-            }
-        return Button(this).apply {
+    ): Button =
+        Button(this).apply {
             text = label
-            isAllCaps = false
-            setTextColor(YELLOW)
-            background = RippleDrawable(ColorStateList.valueOf((YELLOW and 0x00FFFFFF) or 0x33000000), shape, null)
-            stateListAnimator = null
-            minWidth = 0
-            minimumWidth = 0
-            minHeight = 0
-            minimumHeight = 0
+            Pills.style(this, main = main)
+            setTextColor(SkRoles[SkRole.PILL_TEXT])
             setPadding(dp(20), dp(8), dp(20), dp(8))
             setOnClickListener { onClick() }
         }
-    }
 
     companion object {
-        private const val BLACK = 0xFF000000.toInt()
-        private const val YELLOW = 0xFFFFFF00.toInt()
-
         fun getIntent(context: Context) = Intent(context, ShiroikumaAllFilesGateActivity::class.java)
     }
 }

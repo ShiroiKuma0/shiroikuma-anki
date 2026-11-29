@@ -54,30 +54,8 @@ import java.io.File
  * [com.ichi2.anki.preferences.ShiroikumaUiSettingsFragment].
  */
 object ShiroikumaUi {
-    const val DEFAULT_MENU_BACKGROUND = 0xFF000000.toInt()
-    const val DEFAULT_MENU_TEXT = 0xFFFFFF00.toInt()
-    const val DEFAULT_MENU_ICON = 0xFFFFFF00.toInt()
-    const val DEFAULT_MENU_SELECTED = 0xFFFFC107.toInt()
-    const val DEFAULT_MENU_SELECTED_BACKGROUND = 0xFF332E00.toInt()
     const val DEFAULT_MENU_FONT_SIZE_SP = 14
 
-    const val DEFAULT_DECK_NAME = 0xFFFFFF00.toInt()
-    const val DEFAULT_TOOLBAR_ICON = 0xFFFFFF00.toInt()
-    const val DEFAULT_STUDIED_TODAY = 0xFFFFFF00.toInt()
-    const val DEFAULT_STUDY_TEXT = 0xFFFFFF00.toInt()
-    const val DEFAULT_STUDY_BORDER = 0xFFFFFF00.toInt()
-    const val DEFAULT_STUDY_BACKGROUND = 0xFF000000.toInt()
-    const val DEFAULT_SETTINGS_TITLE = 0xFFFFFF00.toInt()
-    const val DEFAULT_SETTINGS_SUMMARY = 0xFF9E9E9E.toInt()
-    const val DEFAULT_SETTINGS_ICON = 0xFFFFFF00.toInt()
-    const val DEFAULT_SETTINGS_TOGGLE = 0xFFFFFF00.toInt()
-    const val DEFAULT_SETTINGS_SLIDER = 0xFFFFFF00.toInt()
-    const val DEFAULT_SETTINGS_HEADER = 0xFFFFFF00.toInt()
-
-    const val DEFAULT_TOOLBAR_TITLE = 0xFFFFFF00.toInt()
-    const val DEFAULT_TOOLBAR_SUBTITLE = 0xFF81D4FA.toInt() // light blue
-    const val DEFAULT_DECK_DETAIL_NAME = 0xFF000000.toInt()
-    const val DEFAULT_PANE_DIVIDER = 0xFFFFFF00.toInt()
     const val DEFAULT_PANE_DIVIDER_WIDTH_DP = 1
 
     /** 12dp reproduces the upstream 48dp row height; 0 makes the rows touch */
@@ -88,16 +66,13 @@ object ShiroikumaUi {
     /** Keyed by role (base family) and by "role:weight" (weight-styled) */
     private val typefaceCache = mutableMapOf<String, Typeface>()
 
+    /** The colour of the role stored under [keyRes]; every such key is a role of the table */
     fun color(
         context: Context,
         @StringRes keyRes: Int,
-        default: Int,
     ): Int {
-        // a key of the role table reads its role, whose default derives from the foundation
-        // colours; [default] only serves a key that is not a role
-        val key = context.getString(keyRes)
         SkRoles.attach(context)
-        return SkRoles.byKey(key)?.let { SkRoles[it] } ?: context.sharedPrefs().getInt(key, default)
+        return SkRoles[SkRoles.byKey(context.getString(keyRes)) ?: SkRole.ACCENT]
     }
 
     fun setColor(
@@ -118,19 +93,19 @@ object ShiroikumaUi {
     fun applyToNavigationDrawer(navigationView: NavigationView) {
         val context = navigationView.context
 
-        navigationView.setBackgroundColor(color(context, R.string.pref_sk_menu_background_key, DEFAULT_MENU_BACKGROUND))
+        navigationView.setBackgroundColor(color(context, R.string.pref_sk_menu_background_key))
 
-        val selected = color(context, R.string.pref_sk_menu_selected_color_key, DEFAULT_MENU_SELECTED)
+        val selected = color(context, R.string.pref_sk_menu_selected_color_key)
         val checkedStates = arrayOf(intArrayOf(android.R.attr.state_checked), intArrayOf())
         navigationView.itemTextColor =
-            ColorStateList(checkedStates, intArrayOf(selected, color(context, R.string.pref_sk_menu_text_color_key, DEFAULT_MENU_TEXT)))
+            ColorStateList(checkedStates, intArrayOf(selected, color(context, R.string.pref_sk_menu_text_color_key)))
         // each icon takes the colour of what its row does, so the drawer is read by colour first
         navigationView.itemIconTintList = null
         navigationView.itemBackground =
             StateListDrawable().apply {
                 addState(
                     intArrayOf(android.R.attr.state_checked),
-                    ColorDrawable(color(context, R.string.pref_sk_menu_selected_background_key, DEFAULT_MENU_SELECTED_BACKGROUND)),
+                    ColorDrawable(color(context, R.string.pref_sk_menu_selected_background_key)),
                 )
                 addState(intArrayOf(), ColorDrawable(Color.TRANSPARENT))
             }
@@ -142,7 +117,7 @@ object ShiroikumaUi {
         val typeface = styledTypeface(context, ROLE_MENU)
         val sizeSp = fontSizeSp(context, ROLE_MENU)
         val menu = navigationView.menu
-        val plainIcon = color(context, R.string.pref_sk_menu_icon_color_key, DEFAULT_MENU_ICON)
+        val plainIcon = color(context, R.string.pref_sk_menu_icon_color_key)
         for (i in 0 until menu.size()) {
             val item = menu.getItem(i)
             applyItemStyle(item, typeface, sizeSp)
@@ -176,7 +151,7 @@ object ShiroikumaUi {
         menu: Menu,
         toolbar: androidx.appcompat.widget.Toolbar?,
     ) {
-        val color = color(context, R.string.pref_sk_toolbar_icon_color_key, DEFAULT_TOOLBAR_ICON)
+        val color = color(context, R.string.pref_sk_toolbar_icon_color_key)
         for (i in 0 until menu.size()) {
             menu.getItem(i).icon?.setTint(color)
         }
@@ -184,7 +159,7 @@ object ShiroikumaUi {
         toolbar?.navigationIcon?.setTint(color)
     }
 
-    fun toolbarIconColor(context: Context): Int = color(context, R.string.pref_sk_toolbar_icon_color_key, DEFAULT_TOOLBAR_ICON)
+    fun toolbarIconColor(context: Context): Int = color(context, R.string.pref_sk_toolbar_icon_color_key)
 
     /**
      * Attaches a long-press action to the toolbar's overflow button (the ⋮ at
@@ -217,30 +192,30 @@ object ShiroikumaUi {
     fun applyStudyButton(button: MaterialButton?) {
         if (button == null) return
         val context = button.context
-        button.setTextColor(color(context, R.string.pref_sk_study_text_color_key, DEFAULT_STUDY_TEXT))
+        button.setTextColor(color(context, R.string.pref_sk_study_text_color_key))
         button.backgroundTintList =
-            ColorStateList.valueOf(color(context, R.string.pref_sk_study_background_key, DEFAULT_STUDY_BACKGROUND))
+            ColorStateList.valueOf(color(context, R.string.pref_sk_study_background_key))
         button.strokeColor =
-            ColorStateList.valueOf(color(context, R.string.pref_sk_study_border_color_key, DEFAULT_STUDY_BORDER))
+            ColorStateList.valueOf(color(context, R.string.pref_sk_study_border_color_key))
         button.strokeWidth =
             TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, 2f, context.resources.displayMetrics).toInt()
     }
 
-    fun deckNameColor(context: Context): Int = color(context, R.string.pref_sk_deck_name_color_key, DEFAULT_DECK_NAME)
+    fun deckNameColor(context: Context): Int = color(context, R.string.pref_sk_deck_name_color_key)
 
     fun deckRowPaddingDp(context: Context): Int =
         context.sharedPrefs().getInt(context.getString(R.string.pref_sk_deck_row_padding_key), DEFAULT_DECK_ROW_PADDING_DP)
 
-    fun studiedTodayColor(context: Context): Int = color(context, R.string.pref_sk_studied_today_color_key, DEFAULT_STUDIED_TODAY)
+    fun studiedTodayColor(context: Context): Int = color(context, R.string.pref_sk_studied_today_color_key)
 
-    fun deckDetailNameColor(context: Context): Int = color(context, R.string.pref_sk_deck_detail_name_color_key, DEFAULT_DECK_DETAIL_NAME)
+    fun deckDetailNameColor(context: Context): Int = color(context, R.string.pref_sk_deck_detail_name_color_key)
 
     /** Toolbar title (app name) and subtitle (cards due) colours */
     fun applyToolbarTitleColors(toolbar: androidx.appcompat.widget.Toolbar?) {
         if (toolbar == null) return
         val context = toolbar.context
-        toolbar.setTitleTextColor(color(context, R.string.pref_sk_toolbar_title_color_key, DEFAULT_TOOLBAR_TITLE))
-        toolbar.setSubtitleTextColor(color(context, R.string.pref_sk_toolbar_subtitle_color_key, DEFAULT_TOOLBAR_SUBTITLE))
+        toolbar.setTitleTextColor(color(context, R.string.pref_sk_toolbar_title_color_key))
+        toolbar.setSubtitleTextColor(color(context, R.string.pref_sk_toolbar_subtitle_color_key))
     }
 
     fun paneDividerWidthDp(context: Context): Int =
@@ -262,7 +237,7 @@ object ShiroikumaUi {
             divider.layoutParams.apply {
                 width = TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, widthDp.toFloat(), context.resources.displayMetrics).toInt()
             }
-        val color = color(context, R.string.pref_sk_pane_divider_color_key, DEFAULT_PANE_DIVIDER)
+        val color = color(context, R.string.pref_sk_pane_divider_color_key)
         divider.setBackgroundColor(color)
         divider.findViewById<View>(R.id.divider_handle)?.backgroundTintList = ColorStateList.valueOf(color)
     }
@@ -278,10 +253,10 @@ object ShiroikumaUi {
         list: RecyclerView,
         context: Context,
     ) {
-        val titleColor = color(context, R.string.pref_sk_settings_title_color_key, DEFAULT_SETTINGS_TITLE)
-        val summaryColor = color(context, R.string.pref_sk_settings_summary_color_key, DEFAULT_SETTINGS_SUMMARY)
-        val iconColor = color(context, R.string.pref_sk_settings_icon_color_key, DEFAULT_SETTINGS_ICON)
-        val sliderColor = color(context, R.string.pref_sk_settings_slider_color_key, DEFAULT_SETTINGS_SLIDER)
+        val titleColor = color(context, R.string.pref_sk_settings_title_color_key)
+        val summaryColor = color(context, R.string.pref_sk_settings_summary_color_key)
+        val iconColor = color(context, R.string.pref_sk_settings_icon_color_key)
+        val sliderColor = color(context, R.string.pref_sk_settings_slider_color_key)
         val typeface = styledTypeface(context, ROLE_SETTINGS)
         val titleSizeSp = fontSizeSp(context, ROLE_SETTINGS)
         val titleSizePx =
@@ -347,7 +322,7 @@ object ShiroikumaUi {
         }
     }
 
-    fun settingsHeaderColor(context: Context): Int = color(context, R.string.pref_sk_settings_header_color_key, DEFAULT_SETTINGS_HEADER)
+    fun settingsHeaderColor(context: Context): Int = color(context, R.string.pref_sk_settings_header_color_key)
 
     // Font management — three roles, each with an external font file (SAF
     // import), a text size and a weight: the drawer menu, the deck picker
@@ -508,8 +483,8 @@ object ShiroikumaUi {
         val previewColor =
             when (role) {
                 ROLE_DECK -> deckNameColor(context)
-                ROLE_SETTINGS -> color(context, R.string.pref_sk_settings_title_color_key, DEFAULT_SETTINGS_TITLE)
-                else -> color(context, R.string.pref_sk_menu_text_color_key, DEFAULT_MENU_TEXT)
+                ROLE_SETTINGS -> color(context, R.string.pref_sk_settings_title_color_key)
+                else -> color(context, R.string.pref_sk_menu_text_color_key)
             }
         text.setSpan(ForegroundColorSpan(previewColor), 0, text.length, Spanned.SPAN_INCLUSIVE_INCLUSIVE)
         styledTypeface(context, role, weight)?.let {
@@ -691,7 +666,7 @@ object ShiroikumaUi {
         GradientDrawable().apply {
             shape = GradientDrawable.OVAL
             setColor(color)
-            setStroke(2, 0xFF888888.toInt())
+            setStroke(2, SkRoles[SkRole.OUTLINE_VARIANT])
             setSize(56, 56)
         }
 

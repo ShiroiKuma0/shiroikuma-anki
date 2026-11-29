@@ -15,6 +15,8 @@ import com.google.android.material.button.MaterialButton
 import com.ichi2.anki.R
 import com.ichi2.anki.RobolectricTest
 import com.ichi2.anki.common.preferences.sharedPrefs
+import com.ichi2.anki.shiroikuma.chrome.SkRole
+import com.ichi2.anki.shiroikuma.chrome.SkRoles
 import com.ichi2.themes.Themes
 import com.ichi2.utils.isWebViewWarningEnabled
 import org.hamcrest.CoreMatchers.equalTo
@@ -58,8 +60,8 @@ class ShiroikumaDialogsTest : RobolectricTest() {
 
         for (button in listOf(ok, cancel)) {
             assertThat("never filled", button.backgroundTintList!!.defaultColor, equalTo(Color.TRANSPARENT))
-            assertThat(button.currentTextColor, equalTo(ShiroikumaDialogs.DEFAULT_ACCENT))
-            assertThat(button.strokeColor!!.defaultColor, equalTo(ShiroikumaDialogs.DEFAULT_ACCENT))
+            assertThat(button.currentTextColor, equalTo(SkRoles[SkRole.DIALOG_BUTTON_TEXT]))
+            assertThat(button.strokeColor!!.defaultColor, equalTo(SkRoles[SkRole.DIALOG_BUTTON_TEXT]))
         }
         assertThat("the main action has the thick frame", ok.strokeWidth, greaterThan(cancel.strokeWidth))
         assertThat("the main action is bold", ok.typeface, equalTo(Typeface.DEFAULT_BOLD))
@@ -91,8 +93,8 @@ class ShiroikumaDialogsTest : RobolectricTest() {
                 setNegativeButton("Cancel", null)
             }
         val delete = dialog.getButton(DialogInterface.BUTTON_POSITIVE) as MaterialButton
-        assertThat(delete.currentTextColor, equalTo(ShiroikumaDialogs.DEFAULT_DELETE))
-        assertThat(delete.strokeColor!!.defaultColor, equalTo(ShiroikumaDialogs.DEFAULT_DELETE))
+        assertThat(delete.currentTextColor, equalTo(SkRoles[SkRole.DIALOG_DELETE]))
+        assertThat(delete.strokeColor!!.defaultColor, equalTo(SkRoles[SkRole.DIALOG_DELETE]))
         assertThat("still not filled", delete.backgroundTintList!!.defaultColor, equalTo(Color.TRANSPARENT))
     }
 
