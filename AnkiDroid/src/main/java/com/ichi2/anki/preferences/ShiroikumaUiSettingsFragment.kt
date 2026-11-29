@@ -9,7 +9,6 @@ import android.graphics.Color
 import android.graphics.Typeface
 import android.graphics.drawable.ColorDrawable
 import android.graphics.drawable.GradientDrawable
-import android.graphics.drawable.RippleDrawable
 import android.net.Uri
 import android.provider.DocumentsContract
 import android.text.SpannableString
@@ -43,9 +42,10 @@ import com.ichi2.anki.shiroikuma.SecondaryActionPreference
 import com.ichi2.anki.shiroikuma.ShiroikumaDialogs
 import com.ichi2.anki.shiroikuma.ShiroikumaExport
 import com.ichi2.anki.shiroikuma.ShiroikumaUi
+import com.ichi2.anki.shiroikuma.chrome.Pills
 import com.ichi2.anki.shiroikuma.chrome.SectionIndex
-import com.ichi2.anki.shiroikuma.chrome.SkIcons
 import com.ichi2.anki.shiroikuma.chrome.SkIndexPreference
+import com.ichi2.anki.shiroikuma.chrome.SkLanguage
 import com.ichi2.anki.shiroikuma.chrome.SkPageState
 import com.ichi2.anki.shiroikuma.chrome.SkPreferences
 import com.ichi2.anki.shiroikuma.chrome.SkRole
@@ -53,7 +53,9 @@ import com.ichi2.anki.shiroikuma.chrome.SkRolePreference
 import com.ichi2.anki.shiroikuma.chrome.SkRoles
 import com.ichi2.anki.shiroikuma.chrome.SkSection
 import com.ichi2.anki.shiroikuma.chrome.SkSectionCategory
+import com.ichi2.anki.shiroikuma.chrome.SkSections
 import com.ichi2.anki.shiroikuma.chrome.SkTheme
+import com.ichi2.anki.shiroikuma.chrome.SkWidgets
 import com.ichi2.anki.snackbar.showSnackbar
 import com.ichi2.preferences.SliderPreference
 import com.ichi2.utils.ContentResolverUtil
@@ -295,11 +297,24 @@ class ShiroikumaUiSettingsFragment : SettingsFragment() {
         builtSections.clear()
         for (section in SkSection.entries) {
             val cat = screen.findPreference<SkSectionCategory>(SkSectionCategory.PREFIX + section.key) ?: continue
-            cat.sectionIcon = SECTION_ICONS[section]?.first ?: SkIcons.Icon.PALETTE
-            cat.sectionDoes = SECTION_ICONS[section]?.second ?: SkIcons.Does.VIEW
+            // icon and colour come from the registry, the same pair the chip draws
+            cat.section = section
             cat.onToggle = { setSectionOpen(it, !SkPageState.isOpen(context, it.sectionKey)) }
             sections += cat
             if (SkPageState.isOpen(context, section.key)) addRoleRows(cat)
+        }
+
+        // App language: one row, "Language: ‹current›", a pill that opens the picker
+        sections.firstOrNull { it.sectionKey == SkSection.LANGUAGE.key }?.let { language ->
+            language.addPreference(
+                actionRow("sk_ui_language", R.string.sk_language_row, R.string.sk_language_row_summary) {
+                    SkLanguage.showPicker(requireActivity())
+                }.apply {
+                    title = getString(R.string.sk_language_row, SkLanguage.currentName(context))
+                    extras.putBoolean(SkPreferences.EXTRA_MAIN, true)
+                    extras.putBoolean(SkPreferences.EXTRA_OPENS, true)
+                },
+            )
         }
 
         sections.firstOrNull { it.sectionKey == SkSection.MAINTENANCE.key }?.let { maintenance ->
@@ -341,7 +356,11 @@ class ShiroikumaUiSettingsFragment : SettingsFragment() {
         indexPref =
             SkIndexPreference(
                 context,
-                { orderedSections().map { SectionIndex.Item(it.sectionKey, it.title ?: "") } },
+                {
+                    orderedSections().map {
+                        SectionIndex.Item(it.sectionKey, it.title ?: "", it.section.icon, SkSections.color(it.section))
+                    }
+                },
                 object : SectionIndex.Listener {
                     override fun onJump(key: String) {
                         sections.firstOrNull { it.sectionKey == key }?.let { jumpToSection(it) }
@@ -519,7 +538,7 @@ class ShiroikumaUiSettingsFragment : SettingsFragment() {
             // text with the configured summary colour on every draw
             tokenRow.summary =
                 SpannableString(AutomationAuth.abbreviate(AutomationAuth.token(context))).apply {
-                    setSpan(ForegroundColorSpan(EXIM_YELLOW), 0, length, Spanned.SPAN_INCLUSIVE_INCLUSIVE)
+                    setSpan(ForegroundColorSpan(SkRoles[SkRole.TEXT]), 0, length, Spanned.SPAN_INCLUSIVE_INCLUSIVE)
                 }
         }
         showToken()
@@ -559,10 +578,15 @@ class ShiroikumaUiSettingsFragment : SettingsFragment() {
     ): CheckBox =
         CheckBox(requireContext()).apply {
             text = label
-            setTextColor(EXIM_YELLOW)
             setTextSize(TypedValue.COMPLEX_UNIT_SP, 15f)
             if (bold) typeface = Typeface.DEFAULT_BOLD
-            buttonTintList = ColorStateList.valueOf(EXIM_YELLOW)
+            // a selection mark, in the mark roles
+            buttonTintList =
+                ColorStateList(
+                    arrayOf(intArrayOf(android.R.attr.state_checked), intArrayOf()),
+                    intArrayOf(SkRoles[SkRole.DIALOG_MARK], SkRoles[SkRole.MARK_OFF]),
+                )
+            setTextColor(eximInk)
             setPadding(dp(8), dp(7), 0, dp(7))
             isChecked = checked
         }
@@ -573,49 +597,32 @@ class ShiroikumaUiSettingsFragment : SettingsFragment() {
                 LinearLayout
                     .LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(1))
                     .apply { topMargin = dp(topGap) }
-            setBackgroundColor(EXIM_YELLOW)
-            alpha = 0.4f
+            setBackgroundColor(SkRoles[SkRole.MENU_DIVIDER])
         }
 
     private fun eximBorderBox(cornerDp: Int): GradientDrawable =
         GradientDrawable().apply {
-            setColor(EXIM_BLACK)
+            setColor(eximGround)
             cornerRadius = dp(cornerDp).toFloat()
-            setStroke((1.99f * resources.displayMetrics.density).toInt(), EXIM_YELLOW)
+            setStroke(Pills.dp(requireContext(), Pills.REGULAR_DP).coerceAtLeast(1), eximFrame)
         }
 
-    /** An ArcaneChat-style round pill: black fill, yellow stroke, yellow text, yellow ripple */
+    /**
+     * A pill of the panel: outlined, never filled; [main] is the one action the box is for
+     * (3 dp and bold), every other is 1.25 dp.
+     */
     private fun eximPillButton(
         label: String,
+        main: Boolean = false,
         onClick: () -> Unit,
-    ): Button {
-        val density = resources.displayMetrics.density
-        val pill =
-            GradientDrawable().apply {
-                setColor(EXIM_BLACK)
-                setStroke((1.5f * density).toInt(), EXIM_YELLOW)
-                cornerRadius = 50 * density
-            }
-        return Button(requireContext()).apply {
+    ): Button =
+        Button(requireContext()).apply {
             text = label
-            isAllCaps = false
-            setTextColor(EXIM_YELLOW)
-            background =
-                RippleDrawable(
-                    ColorStateList.valueOf((EXIM_YELLOW and 0x00FFFFFF) or 0x33000000),
-                    pill,
-                    null,
-                )
-            // zeroed minimums + explicit padding so the rounded stroke is never clipped
-            stateListAnimator = null
-            minWidth = 0
-            minimumWidth = 0
-            minHeight = 0
-            minimumHeight = 0
+            Pills.style(this, main = main, color = SkRoles[SkRole.DIALOG_BUTTON_FRAME])
+            setTextColor(SkWidgets.stateful(SkRoles[SkRole.DIALOG_BUTTON_TEXT]))
             setPadding(dp(20), dp(8), dp(20), dp(8))
             setOnClickListener { onClick() }
         }
-    }
 
     @SuppressLint("CheckResult")
     private fun showEximportDialog() {
@@ -629,13 +636,13 @@ class ShiroikumaUiSettingsFragment : SettingsFragment() {
             }
 
         root.addView(
-            eximText(getString(R.string.sk_eim_title), 18f, EXIM_YELLOW, bold = true).apply {
+            eximText(getString(R.string.sk_eim_title), 18f, eximInk, bold = true).apply {
                 gravity = Gravity.CENTER
                 setPadding(0, dp(2), 0, dp(6))
             },
         )
         root.addView(
-            eximText(getString(R.string.sk_eim_desc), 13f, EXIM_DIM).apply {
+            eximText(getString(R.string.sk_eim_desc), 13f, eximDim).apply {
                 setPadding(0, 0, 0, dp(10))
             },
         )
@@ -650,8 +657,8 @@ class ShiroikumaUiSettingsFragment : SettingsFragment() {
                 background = eximBorderBox(10)
                 setOnClickListener { eximDirPicker.launch(ShiroikumaExport.dirUri(context)) }
             }
-        dirBox.addView(eximText(getString(R.string.sk_eim_dir), 12f, EXIM_YELLOW))
-        eximDirValue = eximText("", 15f, EXIM_DIM, bold = true)
+        dirBox.addView(eximText(getString(R.string.sk_eim_dir), 12f, eximInk))
+        eximDirValue = eximText("", 15f, eximDim, bold = true)
         dirBox.addView(eximDirValue)
         root.addView(
             dirBox,
@@ -663,7 +670,7 @@ class ShiroikumaUiSettingsFragment : SettingsFragment() {
                 },
         )
 
-        eximStatus = eximText("", 14f, EXIM_DIM).apply { setPadding(dp(2), 0, 0, dp(8)) }
+        eximStatus = eximText("", 14f, eximDim).apply { setPadding(dp(2), 0, 0, dp(8)) }
         root.addView(eximStatus)
 
         root.addView(eximDivider())
@@ -698,7 +705,7 @@ class ShiroikumaUiSettingsFragment : SettingsFragment() {
                         .LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT)
                         .apply { marginStart = dp(32) },
                 )
-                eximMediaLine = eximText("…", 13f, EXIM_DIM).apply { setPadding(dp(48), 0, 0, dp(4)) }
+                eximMediaLine = eximText("…", 13f, eximDim).apply { setPadding(dp(48), 0, 0, dp(4)) }
                 root.addView(eximMediaLine)
                 checkBox.setOnCheckedChangeListener { _, checked ->
                     eximIncludeMedia?.isEnabled = checked
@@ -732,7 +739,7 @@ class ShiroikumaUiSettingsFragment : SettingsFragment() {
                 )
             }
         eximExportButton =
-            eximPillButton(getString(R.string.sk_eim_export_label)) { onEximExportClicked() }.also {
+            eximPillButton(getString(R.string.sk_eim_export_label), main = true) { onEximExportClicked() }.also {
                 buttons.addView(it)
             }
         root.addView(buttons)
@@ -808,13 +815,13 @@ class ShiroikumaUiSettingsFragment : SettingsFragment() {
                 }
             val (statusText, warn) = statusAndWarn
             eximDirValue?.text = dirName ?: getString(R.string.sk_eim_dir_unset)
-            eximDirValue?.setTextColor(if (dirName == null) EXIM_WARN else EXIM_DIM)
+            eximDirValue?.setTextColor(if (dirName == null) eximWarn else eximDim)
             showEximStatusText(statusText, warn)
             // The page row carries the same answer, queried on page open: red
             // while no export directory is set, yellow once there is one. A
             // colour span, because styleSettingsList repaints plain summary
             // text with the configured summary colour on every draw.
-            val rowColor = if (dirSet) EXIM_YELLOW else EXIM_WARN
+            val rowColor = if (dirSet) SkRoles[SkRole.SETTINGS_SUMMARY] else eximWarn
             findPreference<Preference>(getString(R.string.pref_sk_eximport_key))?.summary =
                 SpannableString(statusText).apply {
                     setSpan(ForegroundColorSpan(rowColor), 0, length, Spanned.SPAN_INCLUSIVE_INCLUSIVE)
@@ -827,7 +834,7 @@ class ShiroikumaUiSettingsFragment : SettingsFragment() {
         warn: Boolean,
     ) {
         eximStatus?.text = text
-        eximStatus?.setTextColor(if (warn) EXIM_WARN else EXIM_DIM)
+        eximStatus?.setTextColor(if (warn) eximWarn else eximDim)
     }
 
     private fun setEximBusy(busy: Boolean) {
@@ -943,9 +950,9 @@ class ShiroikumaUiSettingsFragment : SettingsFragment() {
                 setPadding(dp(22), dp(20), dp(22), dp(20))
                 background = eximBorderBox(16)
             }
-        box.addView(eximText(getString(R.string.sk_eim_exporting), 19f, EXIM_YELLOW, bold = true))
+        box.addView(eximText(getString(R.string.sk_eim_exporting), 19f, eximInk, bold = true))
         eximProgressText =
-            eximText("…", 15f, EXIM_YELLOW).apply { setPadding(0, dp(12), 0, 0) }
+            eximText("…", 15f, eximInk).apply { setPadding(0, dp(12), 0, 0) }
         box.addView(eximProgressText)
         val buttons =
             LinearLayout(context).apply {
@@ -1048,8 +1055,8 @@ class ShiroikumaUiSettingsFragment : SettingsFragment() {
                 setPadding(dp(22), dp(20), dp(22), dp(16))
                 background = eximBorderBox(16)
             }
-        box.addView(eximText(title, 19f, EXIM_YELLOW, bold = true))
-        box.addView(eximText(body, 14f, EXIM_YELLOW).apply { setPadding(0, dp(10), 0, 0) })
+        box.addView(eximText(title, 19f, eximInk, bold = true))
+        box.addView(eximText(body, 14f, eximInk).apply { setPadding(0, dp(10), 0, 0) })
 
         val dialog =
             MaterialAlertDialogBuilder(context)
@@ -1066,7 +1073,7 @@ class ShiroikumaUiSettingsFragment : SettingsFragment() {
         for ((index, action) in actions.withIndex()) {
             val (label, onClick) = action
             buttons.addView(
-                eximPillButton(label) { onClick(dialog) }.apply {
+                eximPillButton(label, main = index == actions.size - 1) { onClick(dialog) }.apply {
                     setPadding(dp(18), dp(8), dp(18), dp(8))
                 },
                 LinearLayout
@@ -1162,7 +1169,7 @@ class ShiroikumaUiSettingsFragment : SettingsFragment() {
                 GradientDrawable().apply {
                     cornerRadius = dp(6).toFloat()
                     setColor(color)
-                    setStroke(2, 0xFF888888.toInt())
+                    setStroke(2, SkRoles[SkRole.OUTLINE_VARIANT])
                 }
             preview.text = ShiroikumaUi.toHex(color)
             // readable hex on any colour: black text on light, white on dark
@@ -1241,35 +1248,11 @@ class ShiroikumaUiSettingsFragment : SettingsFragment() {
     }
 
     companion object {
-        // The heading icon of each section and what the section is about, which colours it:
-        // green for studying and switching things on, blue for writing and messages, cyan for
-        // decks, cards and lists, orange for export, red for resets, the accent for looks.
-        private val SECTION_ICONS =
-            mapOf(
-                SkSection.EXIMPORT to (SkIcons.Icon.EXPORT to SkIcons.Does.SHARE),
-                SkSection.FOUNDATION to (SkIcons.Icon.PALETTE to SkIcons.Does.VIEW),
-                SkSection.TEXT to (SkIcons.Icon.TEXT to SkIcons.Does.MESSAGE),
-                SkSection.BUTTONS to (SkIcons.Icon.KEYCAP to SkIcons.Does.CONNECT),
-                SkSection.DIALOGS to (SkIcons.Icon.COPY to SkIcons.Does.MESSAGE),
-                SkSection.SWITCHES to (SkIcons.Icon.TOGGLE to SkIcons.Does.CONNECT),
-                SkSection.MARKS to (SkIcons.Icon.CHECK to SkIcons.Does.CONNECT),
-                SkSection.MENUS to (SkIcons.Icon.LIST to SkIcons.Does.VIEW),
-                SkSection.LISTS to (SkIcons.Icon.LAYERS to SkIcons.Does.CONTACT),
-                SkSection.FIELDS to (SkIcons.Icon.EDIT to SkIcons.Does.MESSAGE),
-                SkSection.BARS to (SkIcons.Icon.DEVICE to SkIcons.Does.VIEW),
-                SkSection.DRAWER to (SkIcons.Icon.LEFT to SkIcons.Does.VIEW),
-                SkSection.DECK to (SkIcons.Icon.BOOK to SkIcons.Does.CONTACT),
-                SkSection.STUDY to (SkIcons.Icon.PLAY to SkIcons.Does.CONNECT),
-                SkSection.BROWSER to (SkIcons.Icon.EYE to SkIcons.Does.CONTACT),
-                SkSection.SETTINGS to (SkIcons.Icon.SLIDERS to SkIcons.Does.VIEW),
-                SkSection.SHEETS to (SkIcons.Icon.INFO to SkIcons.Does.MESSAGE),
-                SkSection.PAGES to (SkIcons.Icon.GLOBE to SkIcons.Does.SHARE),
-                SkSection.MAINTENANCE to (SkIcons.Icon.RESET to SkIcons.Does.DELETE),
-            )
-
-        private const val EXIM_BLACK = 0xFF000000.toInt()
-        private const val EXIM_YELLOW = 0xFFFFFF00.toInt()
-        private const val EXIM_DIM = 0xFFCCCC66.toInt()
-        private const val EXIM_WARN = 0xFFFF5252.toInt()
+        // The Export / Import panel draws itself; its colours are the dialog roles.
+        private val eximGround get() = SkRoles[SkRole.DIALOG_GROUND]
+        private val eximFrame get() = SkRoles[SkRole.DIALOG_FRAME]
+        private val eximInk get() = SkRoles[SkRole.DIALOG_TEXT]
+        private val eximDim get() = SkRoles[SkRole.NOTE]
+        private val eximWarn get() = SkRoles[SkRole.ERROR]
     }
 }

@@ -8,30 +8,36 @@ import androidx.annotation.ColorRes
 import androidx.annotation.StringRes
 import com.ichi2.anki.R
 
-/** A top-level section of the 白い熊 暗記 UI page, in built order */
+/** What kind of thing a section is: the colour of its heading icon and of its chip */
+enum class SkSectionKind { BASE, CONTROLS, WORDS, FRAME, REACH, WARNING, FLASH }
+
+/** A top-level section of the 白い熊 暗記 UI page, in its default order */
 enum class SkSection(
     val key: String,
     @StringRes val labelRes: Int,
+    val icon: SkIcons.Icon,
+    val kind: SkSectionKind,
 ) {
-    EXIMPORT("eximport", R.string.sk_section_eximport),
-    FOUNDATION("foundation", R.string.sk_section_foundation),
-    TEXT("text", R.string.sk_section_text),
-    BUTTONS("buttons", R.string.sk_section_buttons),
-    DIALOGS("dialogs", R.string.sk_section_dialogs),
-    SWITCHES("switches", R.string.sk_section_switches),
-    MARKS("marks", R.string.sk_section_marks),
-    MENUS("menus", R.string.sk_section_menus),
-    LISTS("lists", R.string.sk_section_lists),
-    FIELDS("fields", R.string.sk_section_fields),
-    BARS("bars", R.string.sk_section_bars),
-    DRAWER("drawer", R.string.sk_section_drawer),
-    DECK("deck", R.string.sk_section_deck),
-    STUDY("study", R.string.sk_section_study),
-    BROWSER("browser", R.string.sk_section_browser),
-    SETTINGS("settings", R.string.sk_section_settings),
-    SHEETS("sheets", R.string.sk_section_sheets),
-    PAGES("pages", R.string.sk_section_pages),
-    MAINTENANCE("maintenance", R.string.sk_section_maintenance),
+    LANGUAGE("language", R.string.sk_section_language, SkIcons.Icon.GLOBE, SkSectionKind.WORDS),
+    EXIMPORT("eximport", R.string.sk_section_eximport, SkIcons.Icon.EXPORT, SkSectionKind.REACH),
+    FOUNDATION("foundation", R.string.sk_section_foundation, SkIcons.Icon.PALETTE, SkSectionKind.BASE),
+    TEXT("text", R.string.sk_section_text, SkIcons.Icon.TEXT, SkSectionKind.WORDS),
+    BUTTONS("buttons", R.string.sk_section_buttons, SkIcons.Icon.KEYCAP, SkSectionKind.CONTROLS),
+    DIALOGS("dialogs", R.string.sk_section_dialogs, SkIcons.Icon.COPY, SkSectionKind.REACH),
+    SWITCHES("switches", R.string.sk_section_switches, SkIcons.Icon.TOGGLE, SkSectionKind.CONTROLS),
+    MENUS("menus", R.string.sk_section_menus, SkIcons.Icon.LIST, SkSectionKind.REACH),
+    MARKS("marks", R.string.sk_section_marks, SkIcons.Icon.CHECK, SkSectionKind.CONTROLS),
+    LISTS("lists", R.string.sk_section_lists, SkIcons.Icon.LAYERS, SkSectionKind.FRAME),
+    FIELDS("fields", R.string.sk_section_fields, SkIcons.Icon.EDIT, SkSectionKind.WORDS),
+    BARS("bars", R.string.sk_section_bars, SkIcons.Icon.DEVICE, SkSectionKind.FRAME),
+    DECK("deck", R.string.sk_section_deck, SkIcons.Icon.BOOK, SkSectionKind.BASE),
+    DRAWER("drawer", R.string.sk_section_drawer, SkIcons.Icon.LEFT, SkSectionKind.FRAME),
+    STUDY("study", R.string.sk_section_study, SkIcons.Icon.PLAY, SkSectionKind.BASE),
+    BROWSER("browser", R.string.sk_section_browser, SkIcons.Icon.EYE, SkSectionKind.FRAME),
+    SETTINGS("settings", R.string.sk_section_settings, SkIcons.Icon.SLIDERS, SkSectionKind.BASE),
+    SHEETS("sheets", R.string.sk_section_sheets, SkIcons.Icon.INFO, SkSectionKind.FLASH),
+    PAGES("pages", R.string.sk_section_pages, SkIcons.Icon.CODE, SkSectionKind.WORDS),
+    MAINTENANCE("maintenance", R.string.sk_section_maintenance, SkIcons.Icon.RESET, SkSectionKind.WARNING),
 }
 
 /**
@@ -195,11 +201,21 @@ enum class SkRole(
         R.string.sk_role_label_settings_header,
         R.color.sk_role_settings_header,
     ),
+    SECTION_BASE("sk_section_base", SkSection.SETTINGS, R.string.sk_role_label_section_base, R.color.sk_role_section_base),
+    SECTION_CONTROLS("sk_section_controls", SkSection.SETTINGS, R.string.sk_role_label_section_controls, R.color.sk_role_section_controls),
+    SECTION_WORDS("sk_section_words", SkSection.SETTINGS, R.string.sk_role_label_section_words, R.color.sk_role_section_words),
+    SECTION_FRAME("sk_section_frame", SkSection.SETTINGS, R.string.sk_role_label_section_frame, R.color.sk_role_section_frame),
+    SECTION_REACH("sk_section_reach", SkSection.SETTINGS, R.string.sk_role_label_section_reach, R.color.sk_role_section_reach),
+    SECTION_WARNING("sk_section_warning", SkSection.SETTINGS, R.string.sk_role_label_section_warning, R.color.sk_role_section_warning),
+    SECTION_FLASH("sk_section_flash", SkSection.SETTINGS, R.string.sk_role_label_section_flash, R.color.sk_role_section_flash),
     SHEET_GROUND("sk_sheet_ground", SkSection.SHEETS, R.string.sk_role_label_sheet_ground, R.color.sk_role_sheet_ground),
     SHEET_FRAME("sk_sheet_frame", SkSection.SHEETS, R.string.sk_role_label_sheet_frame, R.color.sk_role_sheet_frame),
     SNACK_GROUND("sk_snack_ground", SkSection.SHEETS, R.string.sk_role_label_snack_ground, R.color.sk_role_snack_ground),
     SNACK_TEXT("sk_snack_text", SkSection.SHEETS, R.string.sk_role_label_snack_text, R.color.sk_role_snack_text),
     SNACK_FRAME("sk_snack_frame", SkSection.SHEETS, R.string.sk_role_label_snack_frame, R.color.sk_role_snack_frame),
+    TOAST_GROUND("sk_toast_ground", SkSection.SHEETS, R.string.sk_role_label_toast_ground, R.color.sk_role_toast_ground),
+    TOAST_FRAME("sk_toast_frame", SkSection.SHEETS, R.string.sk_role_label_toast_frame, R.color.sk_role_toast_frame),
+    TOAST_TEXT("sk_toast_text", SkSection.SHEETS, R.string.sk_role_label_toast_text, R.color.sk_role_toast_text),
     BADGE_WARNING("sk_badge_warning", SkSection.SHEETS, R.string.sk_role_label_badge_warning, R.color.sk_role_badge_warning),
     BADGE_ERROR("sk_badge_error", SkSection.SHEETS, R.string.sk_role_label_badge_error, R.color.sk_role_badge_error),
     BADGE_TEXT("sk_badge_text", SkSection.SHEETS, R.string.sk_role_label_badge_text, R.color.sk_role_badge_text),
@@ -255,12 +271,12 @@ internal fun skRoleDefault(
         SkRole.MENU_LABEL -> of(SkRole.TEXT)
         SkRole.MENU_ROW_FRAME -> of(SkRole.ACCENT)
         SkRole.MENU_DIVIDER -> mix(0.7f)
-        SkRole.ICON_CONNECT -> 0xFF00FF00.toInt()
-        SkRole.ICON_MESSAGE -> 0xFF4D94FF.toInt()
-        SkRole.ICON_CONTACT -> 0xFF00FFFF.toInt()
+        SkRole.ICON_CONNECT -> 0xFF00A550.toInt()
+        SkRole.ICON_MESSAGE -> 0xFF0066FF.toInt()
+        SkRole.ICON_CONTACT -> 0xFF00B0FF.toInt()
         SkRole.ICON_SHARE -> 0xFFFF8000.toInt()
         SkRole.ICON_VIEW -> of(SkRole.ACCENT)
-        SkRole.ICON_BLOCK -> 0xFFFF00FF.toInt()
+        SkRole.ICON_BLOCK -> 0xFFFF3D7F.toInt()
         SkRole.LIST_DIVIDER -> alpha(of(SkRole.ACCENT), 0.2f)
         SkRole.LIST_PRESSED -> alpha(of(SkRole.ACCENT), 0.3f)
         SkRole.LIST_SELECTED -> mix(0.2f)
@@ -313,11 +329,21 @@ internal fun skRoleDefault(
         SkRole.SETTINGS_ICON -> of(SkRole.ACCENT)
         SkRole.SETTINGS_SLIDER -> of(SkRole.ACCENT)
         SkRole.SETTINGS_HEADER -> of(SkRole.HEADING)
+        SkRole.SECTION_BASE -> of(SkRole.ACCENT)
+        SkRole.SECTION_CONTROLS -> 0xFF00A550.toInt()
+        SkRole.SECTION_WORDS -> 0xFF00B0FF.toInt()
+        SkRole.SECTION_FRAME -> 0xFF0066FF.toInt()
+        SkRole.SECTION_REACH -> 0xFFFF8000.toInt()
+        SkRole.SECTION_WARNING -> 0xFFFF0000.toInt()
+        SkRole.SECTION_FLASH -> 0xFFFF3D7F.toInt()
         SkRole.SHEET_GROUND -> of(SkRole.BACKGROUND)
         SkRole.SHEET_FRAME -> of(SkRole.ACCENT)
         SkRole.SNACK_GROUND -> of(SkRole.BACKGROUND)
         SkRole.SNACK_TEXT -> of(SkRole.TEXT)
         SkRole.SNACK_FRAME -> of(SkRole.ACCENT)
+        SkRole.TOAST_GROUND -> of(SkRole.BACKGROUND)
+        SkRole.TOAST_FRAME -> of(SkRole.ACCENT)
+        SkRole.TOAST_TEXT -> of(SkRole.TEXT)
         SkRole.BADGE_WARNING -> 0xFFFF8000.toInt()
         SkRole.BADGE_ERROR -> 0xFFFF0000.toInt()
         SkRole.BADGE_TEXT -> of(SkRole.BACKGROUND)

@@ -11,7 +11,8 @@ fun showThemedToast(
     text: String,
     shortLength: Boolean,
 ) {
-    Toast.makeText(context, text, if (shortLength) Toast.LENGTH_SHORT else Toast.LENGTH_LONG).show()
+    // Fork: the toast in the family look (ForkToast)
+    ForkToast.make(context, text, if (shortLength) Toast.LENGTH_SHORT else Toast.LENGTH_LONG).show()
 }
 
 fun showThemedToast(
@@ -27,5 +28,5 @@ fun showThemedToast(
     @StringRes textResource: Int,
     shortLength: Boolean,
 ) {
-    Toast.makeText(context, textResource, if (shortLength) Toast.LENGTH_SHORT else Toast.LENGTH_LONG).show()
+    ForkToast.make(context, context.getText(textResource), if (shortLength) Toast.LENGTH_SHORT else Toast.LENGTH_LONG).show()
 }

@@ -17,6 +17,7 @@ import com.ichi2.anki.common.utils.ext.pasteImagesAsPng
 import com.ichi2.anki.contextmenu.AnkiCardContextMenu
 import com.ichi2.anki.contextmenu.CardBrowserContextMenu
 import com.ichi2.anki.launchCatchingTask
+import com.ichi2.anki.shiroikuma.chrome.SkLanguage
 import com.ichi2.utils.LanguageUtil
 import com.ichi2.utils.LanguageUtil.getStringByLocale
 import com.ichi2.utils.LanguageUtil.getSystemLocale
@@ -78,7 +79,11 @@ class GeneralSettingsFragment : SettingsFragment() {
     }
 
     private fun initializeLanguagePref() {
-        val sortedLanguages = LanguageUtil.APP_LANGUAGES.toSortedMap(java.lang.String.CASE_INSENSITIVE_ORDER)
+        // Fork: the short list of the UI page's "App language" section (SkLanguage.LISTED)
+        val sortedLanguages =
+            SkLanguage
+                .offered(requireContext(), LanguageUtil.APP_LANGUAGES)
+                .toSortedMap(java.lang.String.CASE_INSENSITIVE_ORDER)
         val systemLocale = getSystemLocale()
         requirePreference<ListPreference>(R.string.pref_language_key).apply {
             entries = arrayOf(getStringByLocale(CommonString.language_system, systemLocale), *sortedLanguages.keys.toTypedArray())

@@ -3,63 +3,63 @@
      this file is fork-local and must never be uploaded for translation. -->
 <resources>
     <!-- Preference keys -->
-    <string name="pref_shiroikuma_ui_screen_key">shiroikumaUiScreen</string>
-    <string name="pref_sk_menu_background_key">sk_menu_background</string>
-    <string name="pref_sk_menu_text_color_key">sk_menu_text_color</string>
-    <string name="pref_sk_menu_icon_color_key">sk_menu_icon_color</string>
-    <string name="pref_sk_menu_selected_color_key">sk_menu_selected_color</string>
-    <string name="pref_sk_menu_selected_background_key">sk_menu_selected_background</string>
-    <string name="pref_sk_menu_font_key">sk_menu_font</string>
-    <string name="pref_sk_menu_font_reset_key">sk_menu_font_reset</string>
-    <string name="pref_sk_menu_font_size_key">sk_menu_font_size</string>
-    <string name="pref_sk_menu_show_header_key">sk_menu_show_header</string>
-    <string name="pref_sk_menu_font_preview_key">sk_menu_font_preview</string>
-    <string name="pref_sk_menu_font_weight_key">sk_menu_font_weight</string>
-    <string name="pref_sk_deck_font_key">sk_deck_font</string>
-    <string name="pref_sk_deck_font_reset_key">sk_deck_font_reset</string>
-    <string name="pref_sk_deck_font_size_key">sk_deck_font_size</string>
-    <string name="pref_sk_deck_font_weight_key">sk_deck_font_weight</string>
-    <string name="pref_sk_deck_font_preview_key">sk_deck_font_preview</string>
-    <string name="pref_sk_deck_row_padding_key">sk_deck_row_padding</string>
-    <string name="pref_sk_settings_font_key">sk_settings_font</string>
-    <string name="pref_sk_settings_font_reset_key">sk_settings_font_reset</string>
-    <string name="pref_sk_settings_font_size_key">sk_settings_font_size</string>
-    <string name="pref_sk_settings_font_weight_key">sk_settings_font_weight</string>
-    <string name="pref_sk_settings_font_preview_key">sk_settings_font_preview</string>
-    <string name="pref_sk_deck_name_color_key">sk_deck_name_color</string>
-    <string name="pref_sk_toolbar_icon_color_key">sk_toolbar_icon_color</string>
-    <string name="pref_sk_studied_today_color_key">sk_studied_today_color</string>
-    <string name="pref_sk_study_text_color_key">sk_study_text_color</string>
-    <string name="pref_sk_study_border_color_key">sk_study_border_color</string>
-    <string name="pref_sk_study_background_key">sk_study_background</string>
-    <string name="pref_sk_settings_title_color_key">sk_settings_title_color</string>
-    <string name="pref_sk_settings_summary_color_key">sk_settings_summary_color</string>
-    <string name="pref_sk_toolbar_title_color_key">sk_toolbar_title_color</string>
-    <string name="pref_sk_toolbar_subtitle_color_key">sk_toolbar_subtitle_color</string>
-    <string name="pref_sk_deck_detail_name_color_key">sk_deck_detail_name_color</string>
-    <string name="pref_sk_pane_divider_color_key">sk_pane_divider_color</string>
-    <string name="pref_sk_pane_divider_width_key">sk_pane_divider_width</string>
-    <string name="pref_sk_settings_icon_color_key">sk_settings_icon_color</string>
-    <string name="pref_sk_settings_toggle_color_key">sk_settings_toggle_color</string>
-    <string name="pref_sk_settings_slider_color_key">sk_settings_slider_color</string>
-    <string name="pref_sk_settings_header_color_key">sk_settings_header_color</string>
-    <string name="pref_sk_eximport_key">sk_eximport</string>
-    <string name="pref_sk_automation_enabled_key">sk_automation_enabled</string>
-    <string name="pref_sk_automation_require_token_key">sk_automation_require_token</string>
-    <string name="pref_sk_automation_token_key">sk_automation_token</string>
-    <string name="pref_sk_reset_key">sk_reset</string>
-    <string name="pref_sk_dialog_ground_key">sk_dialog_ground</string>
-    <string name="pref_sk_dialog_frame_key">sk_dialog_frame</string>
-    <string name="pref_sk_dialog_title_key">sk_dialog_title</string>
-    <string name="pref_sk_dialog_text_key">sk_dialog_text</string>
-    <string name="pref_sk_dialog_button_text_key">sk_dialog_button_text</string>
-    <string name="pref_sk_dialog_button_frame_key">sk_dialog_button_frame</string>
-    <string name="pref_sk_dialog_mark_key">sk_dialog_mark</string>
-    <string name="pref_sk_dialog_delete_key">sk_dialog_delete</string>
-    <string name="pref_sk_webview_warning_key">sk_webview_warning</string>
+    <string name="pref_shiroikuma_ui_screen_key" translatable="false">shiroikumaUiScreen</string>
+    <string name="pref_sk_menu_background_key" translatable="false">sk_menu_background</string>
+    <string name="pref_sk_menu_text_color_key" translatable="false">sk_menu_text_color</string>
+    <string name="pref_sk_menu_icon_color_key" translatable="false">sk_menu_icon_color</string>
+    <string name="pref_sk_menu_selected_color_key" translatable="false">sk_menu_selected_color</string>
+    <string name="pref_sk_menu_selected_background_key" translatable="false">sk_menu_selected_background</string>
+    <string name="pref_sk_menu_font_key" translatable="false">sk_menu_font</string>
+    <string name="pref_sk_menu_font_reset_key" translatable="false">sk_menu_font_reset</string>
+    <string name="pref_sk_menu_font_size_key" translatable="false">sk_menu_font_size</string>
+    <string name="pref_sk_menu_show_header_key" translatable="false">sk_menu_show_header</string>
+    <string name="pref_sk_menu_font_preview_key" translatable="false">sk_menu_font_preview</string>
+    <string name="pref_sk_menu_font_weight_key" translatable="false">sk_menu_font_weight</string>
+    <string name="pref_sk_deck_font_key" translatable="false">sk_deck_font</string>
+    <string name="pref_sk_deck_font_reset_key" translatable="false">sk_deck_font_reset</string>
+    <string name="pref_sk_deck_font_size_key" translatable="false">sk_deck_font_size</string>
+    <string name="pref_sk_deck_font_weight_key" translatable="false">sk_deck_font_weight</string>
+    <string name="pref_sk_deck_font_preview_key" translatable="false">sk_deck_font_preview</string>
+    <string name="pref_sk_deck_row_padding_key" translatable="false">sk_deck_row_padding</string>
+    <string name="pref_sk_settings_font_key" translatable="false">sk_settings_font</string>
+    <string name="pref_sk_settings_font_reset_key" translatable="false">sk_settings_font_reset</string>
+    <string name="pref_sk_settings_font_size_key" translatable="false">sk_settings_font_size</string>
+    <string name="pref_sk_settings_font_weight_key" translatable="false">sk_settings_font_weight</string>
+    <string name="pref_sk_settings_font_preview_key" translatable="false">sk_settings_font_preview</string>
+    <string name="pref_sk_deck_name_color_key" translatable="false">sk_deck_name_color</string>
+    <string name="pref_sk_toolbar_icon_color_key" translatable="false">sk_toolbar_icon_color</string>
+    <string name="pref_sk_studied_today_color_key" translatable="false">sk_studied_today_color</string>
+    <string name="pref_sk_study_text_color_key" translatable="false">sk_study_text_color</string>
+    <string name="pref_sk_study_border_color_key" translatable="false">sk_study_border_color</string>
+    <string name="pref_sk_study_background_key" translatable="false">sk_study_background</string>
+    <string name="pref_sk_settings_title_color_key" translatable="false">sk_settings_title_color</string>
+    <string name="pref_sk_settings_summary_color_key" translatable="false">sk_settings_summary_color</string>
+    <string name="pref_sk_toolbar_title_color_key" translatable="false">sk_toolbar_title_color</string>
+    <string name="pref_sk_toolbar_subtitle_color_key" translatable="false">sk_toolbar_subtitle_color</string>
+    <string name="pref_sk_deck_detail_name_color_key" translatable="false">sk_deck_detail_name_color</string>
+    <string name="pref_sk_pane_divider_color_key" translatable="false">sk_pane_divider_color</string>
+    <string name="pref_sk_pane_divider_width_key" translatable="false">sk_pane_divider_width</string>
+    <string name="pref_sk_settings_icon_color_key" translatable="false">sk_settings_icon_color</string>
+    <string name="pref_sk_settings_toggle_color_key" translatable="false">sk_settings_toggle_color</string>
+    <string name="pref_sk_settings_slider_color_key" translatable="false">sk_settings_slider_color</string>
+    <string name="pref_sk_settings_header_color_key" translatable="false">sk_settings_header_color</string>
+    <string name="pref_sk_eximport_key" translatable="false">sk_eximport</string>
+    <string name="pref_sk_automation_enabled_key" translatable="false">sk_automation_enabled</string>
+    <string name="pref_sk_automation_require_token_key" translatable="false">sk_automation_require_token</string>
+    <string name="pref_sk_automation_token_key" translatable="false">sk_automation_token</string>
+    <string name="pref_sk_reset_key" translatable="false">sk_reset</string>
+    <string name="pref_sk_dialog_ground_key" translatable="false">sk_dialog_ground</string>
+    <string name="pref_sk_dialog_frame_key" translatable="false">sk_dialog_frame</string>
+    <string name="pref_sk_dialog_title_key" translatable="false">sk_dialog_title</string>
+    <string name="pref_sk_dialog_text_key" translatable="false">sk_dialog_text</string>
+    <string name="pref_sk_dialog_button_text_key" translatable="false">sk_dialog_button_text</string>
+    <string name="pref_sk_dialog_button_frame_key" translatable="false">sk_dialog_button_frame</string>
+    <string name="pref_sk_dialog_mark_key" translatable="false">sk_dialog_mark</string>
+    <string name="pref_sk_dialog_delete_key" translatable="false">sk_dialog_delete</string>
+    <string name="pref_sk_webview_warning_key" translatable="false">sk_webview_warning</string>
 
     <!-- Page -->
-    <string name="shiroikuma_ui_title" maxLength="28">白い熊 暗記 UI</string>
+    <string name="shiroikuma_ui_title" translatable="false" maxLength="28">白い熊 暗記 UI</string>
     <string name="sk_cat_menu_colours">Menu — colours</string>
     <string name="sk_cat_menu_font">Menu — font</string>
     <string name="sk_cat_menu_header">Menu — header</string>
@@ -78,13 +78,13 @@
     <string name="sk_menu_font_size" maxLength="41">Text size</string>
     <string name="sk_font_weight" maxLength="41">Weight</string>
     <string name="sk_zero_default">0 = default</string>
-    <string name="sk_format_sp">%s sp</string>
-    <string name="sk_format_plain">%s</string>
+    <string name="sk_format_sp" translatable="false">%s sp</string>
+    <string name="sk_format_plain" translatable="false">%s</string>
 
     <string name="sk_menu_show_header" maxLength="41">Show header image</string>
     <string name="sk_menu_show_header_summary">Show the picture above the menu items</string>
 
-    <string name="sk_menu_font_preview_text">白い熊 暗記 — Anki 123</string>
+    <string name="sk_menu_font_preview_text" translatable="false">白い熊 暗記 — Anki 123</string>
 
     <string name="sk_cat_deck_picker">Deck picker — colours</string>
     <string name="sk_deck_name_color">Deck names</string>
@@ -107,7 +107,7 @@
     <string name="sk_deck_detail_name_color">Deck name (right pane)</string>
     <string name="sk_pane_divider_color">Pane divider</string>
     <string name="sk_pane_divider_width" maxLength="41">Pane divider width</string>
-    <string name="sk_format_dp">%s dp</string>
+    <string name="sk_format_dp" translatable="false">%s dp</string>
 
     <!-- Section / subheading titles for the reorganized page -->
     <string name="sk_sub_colours">Colours</string>
@@ -155,7 +155,7 @@
     <string name="sk_eim_import_done_body">Restored:\n\n%1$s\n\nRestart to apply everything.</string>
     <string name="sk_eim_restart_later">Later</string>
     <string name="sk_restart_now">Restart now</string>
-    <string name="sk_eim_category_meter">区分 %1$d/%2$d — %3$s</string>
+    <string name="sk_eim_category_meter">Category %1$d/%2$d — %3$s</string>
 
     <!-- Automation: the EXPORT_STATE intents and the data door (sister-app contract v2) -->
     <string name="sk_automation_switch" maxLength="41">Automation export</string>
@@ -199,6 +199,11 @@
     <string name="sk_webview_warning_summary">Shown at start and on pages that need a newer system WebView. Off after “Don’t show again”.</string>
     <string name="sk_dont_show_again">Don’t show again</string>
 
+    <!-- App language: the first section of the page -->
+    <string name="sk_language_row">Language: %1$s</string>
+    <string name="sk_language_row_summary">For this app only. 日本語 and English are always on top.</string>
+    <string name="sk_language_system">System default</string>
+
     <string name="sk_app_settings">App settings</string>
     <string name="sk_app_settings_summary">Everything AnkiDroid itself can be set to do.</string>
     <string name="sk_reset_section_order">Reset section order</string>
@@ -208,4 +213,8 @@
     <string name="sk_reset_all_colours_confirm">Reset every colour to its default?</string>
     <item name="tag_sk_dialog_styled" type="id"/>
     <item name="tag_sk_dialog_keep" type="id"/>
+    <item name="tag_sk_action_list" type="id"/>
+    <item name="tag_sk_tooltips" type="id"/>
+    <item name="tag_sk_tooltip_text" type="id"/>
+    <item name="tag_sk_first_line" type="id"/>
 </resources>

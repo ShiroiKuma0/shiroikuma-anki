@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Fork-only strings of 白い熊 暗記 in Japanese. Not managed by Crowdin: this file is
+     fork-local. Every translatable key of values/shiroikuma_strings.xml has its entry here
+     (ShiroikumaThemeTest compares the key sets). -->
+<resources>
+    <!-- Page -->
+    <string name="sk_cat_menu_colours">メニュー — 色</string>
+    <string name="sk_cat_menu_font">メニュー — フォント</string>
+    <string name="sk_cat_menu_header">メニュー — ヘッダー</string>
+    <string name="sk_cat_reset">リセット</string>
+
+    <string name="sk_menu_background">背景</string>
+    <string name="sk_menu_text_color">文字</string>
+    <string name="sk_menu_icon_color">アイコン</string>
+    <string name="sk_menu_selected_color">選択中の項目</string>
+    <string name="sk_menu_selected_background">選択中の項目の背景</string>
+
+    <string name="sk_menu_font" maxLength="41">フォント</string>
+    <string name="sk_menu_font_summary_default">システムの既定 — タップしてフォントファイル（ttf/otf）を選ぶ</string>
+    <string name="sk_menu_font_reset" maxLength="41">フォントをリセット</string>
+    <string name="sk_menu_font_reset_summary">システムのフォントに戻す</string>
+    <string name="sk_menu_font_size" maxLength="41">文字の大きさ</string>
+    <string name="sk_font_weight" maxLength="41">太さ</string>
+    <string name="sk_zero_default">0 = 既定</string>
+
+    <string name="sk_menu_show_header" maxLength="41">ヘッダー画像を表示</string>
+    <string name="sk_menu_show_header_summary">メニュー項目の上に画像を表示する</string>
+
+    <string name="sk_cat_deck_picker">デッキ一覧 — 色</string>
+    <string name="sk_deck_name_color">デッキ名</string>
+    <string name="sk_toolbar_icon_color">ツールバーのアイコン</string>
+    <string name="sk_studied_today_color">今日の学習の行</string>
+    <string name="sk_study_text_color">学習ボタンの文字</string>
+    <string name="sk_study_border_color">学習ボタンの枠</string>
+    <string name="sk_study_background">学習ボタンの背景</string>
+
+    <string name="sk_cat_settings">設定 — 色</string>
+    <string name="sk_settings_title_color">タイトル</string>
+    <string name="sk_settings_summary_color">補助の文字</string>
+    <string name="sk_settings_icon_color">アイコン</string>
+    <string name="sk_settings_toggle_color">スイッチ</string>
+    <string name="sk_settings_slider_color">スライダー</string>
+    <string name="sk_settings_header_color">画面の見出し</string>
+
+    <string name="sk_toolbar_title_color">ツールバーのタイトル</string>
+    <string name="sk_toolbar_subtitle_color">期日カード数の行</string>
+    <string name="sk_deck_detail_name_color">デッキ名（右ペイン）</string>
+    <string name="sk_pane_divider_color">ペインの仕切り</string>
+    <string name="sk_pane_divider_width" maxLength="41">ペインの仕切りの幅</string>
+
+    <!-- Section / subheading titles -->
+    <string name="sk_sub_colours">色</string>
+    <string name="sk_sub_font" maxLength="41">フォント</string>
+    <string name="sk_sub_header" maxLength="41">ヘッダー</string>
+    <string name="sk_sub_toolbar">ツールバー</string>
+    <string name="sk_sub_study_button">学習ボタン</string>
+    <string name="sk_sub_pane_divider" maxLength="41">ペインの仕切り</string>
+    <string name="sk_sub_rows" maxLength="41">行</string>
+    <string name="sk_deck_row_padding" maxLength="41">行の余白</string>
+    <string name="sk_deck_row_padding_summary">0 = 行が接する</string>
+
+    <!-- Export / Import -->
+    <string name="sk_cat_eximport" maxLength="41">エクスポート / インポート</string>
+    <string name="sk_eim_row_summary">コレクションとすべての設定を、区分ごとにバックアップまたは復元します</string>
+    <string name="sk_eim_title">エクスポート / インポート — 白い熊 暗記</string>
+    <string name="sk_eim_desc">コレクションとすべての設定（色、フォント、操作）を、区分を選んで保存または読み込みます。</string>
+    <string name="sk_eim_dir">エクスポート先ディレクトリ（タップして選択）</string>
+    <string name="sk_eim_dir_unset">未設定 — タップしてディレクトリを選択</string>
+    <string name="sk_eim_warn_nodir">ディレクトリが未設定です。選ぶとワンタップでエクスポートできます。</string>
+    <string name="sk_eim_warn_none">このディレクトリにはまだエクスポートがありません。</string>
+    <string name="sk_eim_last">最後のエクスポート: %1$s</string>
+    <string name="sk_eim_select_all">すべて選択</string>
+    <string name="sk_eim_export_label">エクスポート</string>
+    <string name="sk_eim_import_label">インポート</string>
+    <string name="sk_eim_cat_collection">コレクション（デッキ · カード · メディア）</string>
+    <string name="sk_eim_include_media">メディアを含める</string>
+    <string name="sk_eim_media_line">メディア: %1$d ファイル · %2$s</string>
+    <string name="sk_eim_cat_ui">UI（色 · フォント）</string>
+    <string name="sk_eim_cat_controls">操作（割り当て）</string>
+    <string name="sk_eim_cat_app">Anki の設定</string>
+    <string name="sk_eim_none_selected">区分が選択されていません。</string>
+    <string name="sk_eim_exporting">エクスポート中…</string>
+    <string name="sk_eim_writing_zip">zip を書き込み中: %1$s / %2$s</string>
+    <string name="sk_eim_cancel_export">エクスポートを中止</string>
+    <string name="sk_eim_cancelling">中止しています…</string>
+    <string name="sk_eim_cancelled">エクスポートを中止しました。</string>
+    <string name="sk_eim_importing">インポート中…</string>
+    <string name="sk_eim_export_done_title">✓ エクスポートが完了しました</string>
+    <string name="sk_eim_export_done_body">%1$d 件の区分をエクスポートしました:\n%2$s</string>
+    <string name="sk_eim_export_failed">エクスポートに失敗しました: %1$s</string>
+    <string name="sk_eim_import_failed">インポートに失敗しました: %1$s</string>
+    <string name="sk_eim_import_not_ours">このファイルには 白い熊 暗記 のエクスポートがありません。</string>
+    <string name="sk_eim_import_done_title">✓ インポートが完了しました</string>
+    <string name="sk_eim_import_done_body">復元しました:\n\n%1$s\n\nすべてを反映するには再起動してください。</string>
+    <string name="sk_eim_restart_later">あとで</string>
+    <string name="sk_restart_now">今すぐ再起動</string>
+    <string name="sk_eim_category_meter">区分 %1$d/%2$d — %3$s</string>
+
+    <!-- Automation -->
+    <string name="sk_automation_switch" maxLength="41">自動エクスポート</string>
+    <string name="sk_automation_switch_summary">姉妹アプリがこのエクスポートを実行し、このアプリのデータをバックアップできるようにします。</string>
+    <string name="sk_automation_require_token" maxLength="41">認証トークンを使う</string>
+    <string name="sk_automation_require_token_summary">オフ: どの姉妹アプリも自動処理を実行できます。オン: 呼び出し側は下のトークンも提示する必要があります。どちらの場合も、データの受け渡しでは呼び出し側の身元と署名を確認します。</string>
+    <string name="sk_automation_token" maxLength="41">自動処理のトークン（タップでコピー）</string>
+    <string name="sk_automation_regenerate">再生成</string>
+    <string name="sk_automation_token_copied">自動処理のトークンをコピーしました</string>
+    <string name="sk_automation_token_regenerated">自動処理のトークンを再生成しました — 貼り付けた先も更新してください</string>
+    <string name="sk_automation_channel">自動処理のデータ</string>
+    <string name="sk_automation_exporting">このアプリをバックアップ中…</string>
+    <string name="sk_automation_importing">このアプリのデータを復元中…</string>
+    <string name="sk_automation_islands_list">言語島のノートを読み込み中…</string>
+    <string name="sk_automation_islands_sync">言語島のノートを同期中…</string>
+
+    <string name="sk_reset_all" maxLength="41">すべてを既定に戻す</string>
+    <string name="sk_reset_all_summary">黒地に黄色、システムのフォント</string>
+    <string name="sk_reset_all_confirm">白い熊 暗記 の UI 設定をすべて既定に戻しますか？</string>
+
+    <string name="sk_font_import_failed">そのフォントファイルを読み込めませんでした</string>
+    <string name="sk_default">既定</string>
+
+    <!-- All-files gate -->
+    <string name="sk_all_files_gate_title">すべてのファイルへのアクセスが必要です</string>
+    <string name="sk_all_files_gate_body">コレクションは共有ストレージにあり、ファイルを見る権限がないとこのアプリは読み込めません。インストールや復元の直後はこの権限がないため、設定は済んでいるように見えても、どのデッキにも手が届きません。下のコレクションを開くには、今ここで許可してください。</string>
+    <string name="sk_all_files_gate_grant">アクセスを許可</string>
+    <string name="sk_all_files_gate_skip">今はしない</string>
+
+    <!-- Dialogs -->
+    <string name="sk_sub_warnings" maxLength="41">警告</string>
+    <string name="sk_dialog_ground">背景</string>
+    <string name="sk_dialog_frame">枠</string>
+    <string name="sk_dialog_title">タイトル</string>
+    <string name="sk_dialog_text">文字</string>
+    <string name="sk_dialog_button_text">ボタンのラベル</string>
+    <string name="sk_dialog_button_frame">ボタンの枠</string>
+    <string name="sk_dialog_mark">チェックボックスとラジオボタン</string>
+    <string name="sk_dialog_delete">削除するボタン</string>
+    <string name="sk_webview_warning" maxLength="41">古い WebView を警告する</string>
+    <string name="sk_webview_warning_summary">起動時と、新しいシステム WebView が必要なページで表示します。「今後表示しない」を選ぶとオフになります。</string>
+    <string name="sk_dont_show_again">今後表示しない</string>
+
+    <!-- App language -->
+    <string name="sk_language_row">言語: %1$s</string>
+    <string name="sk_language_row_summary">このアプリだけに適用されます。日本語と English は常に一番上にあります。</string>
+    <string name="sk_language_system">システムの既定</string>
+
+    <string name="sk_app_settings">アプリの設定</string>
+    <string name="sk_app_settings_summary">AnkiDroid 本体で設定できるすべての項目。</string>
+    <string name="sk_reset_section_order">セクションの順序をリセット</string>
+    <string name="sk_reset_section_order_summary">このページのセクションを元の順序に戻します。</string>
+    <string name="sk_reset_all_colours">すべての色をリセット</string>
+    <string name="sk_reset_all_colours_summary">すべての色の役割を既定に戻します。フォントと大きさはそのままです。</string>
+    <string name="sk_reset_all_colours_confirm">すべての色を既定に戻しますか？</string>
+</resources>

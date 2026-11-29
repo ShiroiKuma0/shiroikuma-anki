@@ -42,12 +42,12 @@
     <color name="sk_role_menu_label">#FFFFFF00</color>
     <color name="sk_role_menu_row_frame">#FFFFFF00</color>
     <color name="sk_role_menu_divider">#FFB2B200</color>
-    <color name="sk_role_icon_connect">#FF00FF00</color>
-    <color name="sk_role_icon_message">#FF4D94FF</color>
-    <color name="sk_role_icon_contact">#FF00FFFF</color>
+    <color name="sk_role_icon_connect">#FF00A550</color>
+    <color name="sk_role_icon_message">#FF0066FF</color>
+    <color name="sk_role_icon_contact">#FF00B0FF</color>
     <color name="sk_role_icon_share">#FFFF8000</color>
     <color name="sk_role_icon_view">#FFFFFF00</color>
-    <color name="sk_role_icon_block">#FFFF00FF</color>
+    <color name="sk_role_icon_block">#FFFF3D7F</color>
     <color name="sk_role_list_divider">#33FFFF00</color>
     <color name="sk_role_list_pressed">#4CFFFF00</color>
     <color name="sk_role_list_selected">#FF333300</color>
@@ -100,11 +100,21 @@
     <color name="sk_role_settings_icon">#FFFFFF00</color>
     <color name="sk_role_settings_slider">#FFFFFF00</color>
     <color name="sk_role_settings_header">#FFFFFF00</color>
+    <color name="sk_role_section_base">#FFFFFF00</color>
+    <color name="sk_role_section_controls">#FF00A550</color>
+    <color name="sk_role_section_words">#FF00B0FF</color>
+    <color name="sk_role_section_frame">#FF0066FF</color>
+    <color name="sk_role_section_reach">#FFFF8000</color>
+    <color name="sk_role_section_warning">#FFFF0000</color>
+    <color name="sk_role_section_flash">#FFFF3D7F</color>
     <color name="sk_role_sheet_ground">#FF000000</color>
     <color name="sk_role_sheet_frame">#FFFFFF00</color>
     <color name="sk_role_snack_ground">#FF000000</color>
     <color name="sk_role_snack_text">#FFFFFF00</color>
     <color name="sk_role_snack_frame">#FFFFFF00</color>
+    <color name="sk_role_toast_ground">#FF000000</color>
+    <color name="sk_role_toast_frame">#FFFFFF00</color>
+    <color name="sk_role_toast_text">#FFFFFF00</color>
     <color name="sk_role_badge_warning">#FFFF8000</color>
     <color name="sk_role_badge_error">#FFFF0000</color>
     <color name="sk_role_badge_text">#FF000000</color>
@@ -112,19 +122,20 @@
     <color name="sk_role_page_text">#FFFFFF00</color>
     <color name="sk_role_page_accent">#FFFFFF00</color>
     <color name="sk_role_page_frame">#FF8C8C00</color>
+    <string name="sk_section_language" maxLength="41">App language</string>
     <string name="sk_section_eximport" maxLength="41">Export / Import</string>
     <string name="sk_section_foundation" maxLength="41">Foundation</string>
     <string name="sk_section_text" maxLength="41">Text and icons</string>
     <string name="sk_section_buttons" maxLength="41">Buttons</string>
     <string name="sk_section_dialogs" maxLength="41">Dialogs</string>
     <string name="sk_section_switches" maxLength="41">Switches</string>
-    <string name="sk_section_marks" maxLength="41">Check boxes and radio buttons</string>
     <string name="sk_section_menus" maxLength="41">Menus</string>
+    <string name="sk_section_marks" maxLength="41">Check boxes and radio buttons</string>
     <string name="sk_section_lists" maxLength="41">Lists</string>
     <string name="sk_section_fields" maxLength="41">Text fields</string>
     <string name="sk_section_bars" maxLength="41">Bars</string>
-    <string name="sk_section_drawer" maxLength="41">Navigation drawer</string>
     <string name="sk_section_deck" maxLength="41">Deck list</string>
+    <string name="sk_section_drawer" maxLength="41">Navigation drawer</string>
     <string name="sk_section_study" maxLength="41">Study screen</string>
     <string name="sk_section_browser" maxLength="41">Card browser</string>
     <string name="sk_section_settings" maxLength="41">Settings screens</string>
@@ -227,11 +238,21 @@
     <string name="sk_role_label_settings_icon">Icons without a role</string>
     <string name="sk_role_label_settings_slider">Sliders</string>
     <string name="sk_role_label_settings_header">Screen headers</string>
+    <string name="sk_role_label_section_base">Section icon: the base, the app and its settings</string>
+    <string name="sk_role_label_section_controls">Section icon: controls</string>
+    <string name="sk_role_label_section_words">Section icon: words, written and read</string>
+    <string name="sk_role_label_section_frame">Section icon: the frame and its boxes</string>
+    <string name="sk_role_label_section_reach">Section icon: the app reaches out</string>
+    <string name="sk_role_label_section_warning">Section icon: warning</string>
+    <string name="sk_role_label_section_flash">Section icon: a brief flash</string>
     <string name="sk_role_label_sheet_ground">Sheet, ground</string>
     <string name="sk_role_label_sheet_frame">Sheet, frame</string>
     <string name="sk_role_label_snack_ground">Message bar, ground</string>
     <string name="sk_role_label_snack_text">Message bar, text</string>
     <string name="sk_role_label_snack_frame">Message bar, frame</string>
+    <string name="sk_role_label_toast_ground">Toast and hint, ground</string>
+    <string name="sk_role_label_toast_frame">Toast and hint, frame</string>
+    <string name="sk_role_label_toast_text">Toast and hint, text</string>
     <string name="sk_role_label_badge_warning">Badge, warning</string>
     <string name="sk_role_label_badge_error">Badge, error</string>
     <string name="sk_role_label_badge_text">Badge, text</string>
