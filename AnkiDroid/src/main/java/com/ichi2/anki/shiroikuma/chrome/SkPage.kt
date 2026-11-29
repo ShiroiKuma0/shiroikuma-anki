@@ -93,10 +93,8 @@ class SkSectionCategory(
     /** Set by the page: a tap on the heading */
     var onToggle: ((SkSectionCategory) -> Unit)? = null
 
-    var sectionIcon: SkIcons.Icon = SkIcons.Icon.PALETTE
-
-    /** What the section is about: the colour of its heading icon */
-    var sectionDoes: SkIcons.Does = SkIcons.Does.VIEW
+    /** The registry entry of this section: its icon and its kind, shared with its chip */
+    var section: SkSection = SkSection.FOUNDATION
 
     val sectionKey: String get() = key.removePrefix(PREFIX)
 
@@ -116,7 +114,7 @@ class SkSectionCategory(
         holder.findViewById(R.id.sk_section_divider)?.setBackgroundColor(SkRoles[SkRole.MENU_DIVIDER])
         val size = maxOf(Pills.dp(context, 18f), ((title?.textSize ?: 0f) * 1.25f).toInt())
         (holder.findViewById(R.id.sk_section_icon) as? ImageView)?.apply {
-            setImageDrawable(SkIcons.drawable(context, sectionIcon, sectionDoes, 24f))
+            setImageDrawable(SkIcons.drawable(context, section.icon, SkSections.color(section), 24f))
             layoutParams =
                 layoutParams.apply {
                     width = size
@@ -134,6 +132,24 @@ class SkSectionCategory(
     companion object {
         const val PREFIX = "sk_sec_"
     }
+}
+
+/** The section registry's colours: one of seven, by what kind of thing a section is */
+object SkSections {
+    fun color(kind: SkSectionKind): Int =
+        SkRoles[
+            when (kind) {
+                SkSectionKind.BASE -> SkRole.SECTION_BASE
+                SkSectionKind.CONTROLS -> SkRole.SECTION_CONTROLS
+                SkSectionKind.WORDS -> SkRole.SECTION_WORDS
+                SkSectionKind.FRAME -> SkRole.SECTION_FRAME
+                SkSectionKind.REACH -> SkRole.SECTION_REACH
+                SkSectionKind.WARNING -> SkRole.SECTION_WARNING
+                SkSectionKind.FLASH -> SkRole.SECTION_FLASH
+            },
+        ]
+
+    fun color(section: SkSection): Int = color(section.kind)
 }
 
 /** The chip index under the settings link: one chip per section, in the sections' order */

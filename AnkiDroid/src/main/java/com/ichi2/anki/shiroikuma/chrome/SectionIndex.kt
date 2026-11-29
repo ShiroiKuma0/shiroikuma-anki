@@ -17,6 +17,9 @@ object SectionIndex {
     data class Item(
         val key: String,
         val label: CharSequence,
+        /** The section's icon and its colour: the same pair its heading draws */
+        val icon: SkIcons.Icon,
+        val color: Int,
     )
 
     interface Listener {
@@ -33,7 +36,7 @@ object SectionIndex {
         val flow = Flow(context, Pills.dp(context, 6f))
         flow.setPadding(0, Pills.dp(context, 2f), 0, Pills.dp(context, 6f))
         for (item in items) {
-            val chip = Pills.chip(context, item.label)
+            val chip = Pills.chip(context, item.label, icon = item.icon, iconColor = item.color)
             chip.tag = item.key
             chip.setOnClickListener { listener.onJump(it.tag as String) }
             chip.setOnLongClickListener { v ->
