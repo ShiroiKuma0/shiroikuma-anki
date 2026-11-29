@@ -24,11 +24,11 @@ Upstream scheme is `AbbCCtDD` (`A`=major, `bb`=minor, `CC`=maintenance, `t`=type
 digits as its build counter:
 
 - versionName: `<upstream>+<NNN>`, the counter **zero-padded to three digits** —
-  e.g. `2.26.0alpha15+001`, `2.26.0alpha15+002`, … The APK's own version must read
+  e.g. `2.26.0alpha16+005`, `2.26.0alpha16+006`, … The APK's own version must read
   the same as its filename and its release tag, which are padded by the global
   `after-build`/`publish-version` rules; an unpadded `+25` is a bug (fixed
   2026-08-17, when `+25` shipped unpadded and had to be rebuilt).
-- versionCode: upstream code `+N` — e.g. `22600116`, `22600117`, …
+- versionCode: upstream code `+N` — e.g. `22600121`, `22600122`, …
   (on a public-release base, which ends `…300`, that is `AbbCC3NN`). No padding
   here: it is a number, and leading zeros would change nothing.
 - Both live in `defaultConfig` in `AnkiDroid/build.gradle.kts`. Bump `N` by one for
@@ -46,7 +46,7 @@ digits as its build counter:
 - `N` has a budget of 99 per upstream release. Release ABI splits prefix a 9th
   digit (arm64-v8a = 3), so the installed versionCode reads e.g. `322500203`.
 
-Current base: **the `v2.26.0alpha15` tag** (last rebase 2026-11-22). Deployed: `2.26.0alpha15+004`.
+Current base: **the `v2.26.0alpha16` tag** (last rebase 2026-11-29). Deployed: `2.26.0alpha16+006`.
 
 ## Environment (export every run; not set in non-interactive shells)
 
