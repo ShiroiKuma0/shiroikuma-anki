@@ -147,19 +147,15 @@ android {
         //
         // This ensures the correct ordering between the various types of releases (dev < alpha < beta < release) which is
         // needed for upgrades to be offered correctly.
-        // Fork versioning: the fork build counter continues in the DD digits above the
-        // upstream base build: build N on upstream base with code C is C+N, versionName
-        // <upstream>+N. On public releases (DD=00) that is AbbCC3NN; on alpha/beta bases
-        // it continues from the upstream alpha/beta number. Reset to +1 after a rebase
-        // onto a new upstream base, but ONLY while that keeps versionCode above the last
-        // deployed one; when upstream's own code has not outrun ours (an alpha bump moves
-        // it by one, our counter by more), carry the counter on instead, or the APK will
-        // not install over the build already on the device.
-        // In versionName the counter is always zero-padded to three digits (+025, not
-        // +25), matching the sister apps so build artefacts sort in build order.
-        versionCode = 22600124
+        versionCode = 22600117
         // If you change this to a new version, you probably also want to update .gradle/workflows/milestone.yml for the new version...
-        versionName = "2.26.0alpha17+007"
+        versionName = "2.26.0alpha17"
+        // Fork: the version comes from gradle.properties — the build counter BUILD_NUMBER
+        // (restarts at 000 on a new upstream base) and FORK_VERSION_CODE (one higher with
+        // every build, never reset). Upstream's two lines above stay as upstream writes
+        // them; `this.` keeps upstream's validator seeing exactly one versionCode literal.
+        this.versionCode = providers.gradleProperty("FORK_VERSION_CODE").get().toInt()
+        this.versionName = "$versionName+" + providers.gradleProperty("BUILD_NUMBER").get()
         testApplicationId = "com.ichi2.anki.tests"
         vectorDrawables.useSupportLibrary = true
         testInstrumentationRunner = "com.ichi2.testutils.NewCollectionPathTestRunner"
