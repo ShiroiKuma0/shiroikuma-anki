@@ -63,7 +63,8 @@ env route survives rebases):
 
 ```bash
 export KEYSTOREPATH=$HOME/.android-keystores/anki-custom.jks
-export KEYSTOREPWD=anki123 KEYALIAS=anki KEYPWD=anki123
+KEYSTOREPWD="$(cat ~/.android-keystores/anki-custom.pw)"   # never write the password here
+export KEYSTOREPWD KEYALIAS=anki KEYPWD="$KEYSTOREPWD"
 ```
 
 Without these the build silently falls back to upstream's public test keystore
