@@ -7,14 +7,21 @@ Upstream keeps no changelog file in its tree; its own notes are its GitHub relea
 Each section says which upstream base it was built on. Sections are per-release deltas —
 only the first fork release at the bottom lists the whole feature set.
 
-Sections before 2.26.0alpha17+008 were written before this layout; their text is unchanged,
+Sections before 2.26.0alpha17+009 were written before this layout; their text is unchanged,
 only the headings were brought into it.
 
 ---
 
-## Unreleased
+## 2.26.0alpha17+009 — 2026-12-08
 
 ### 白い熊 暗記
+
+Built on AnkiDroid `v2.26.0alpha17`, the same base as +007. versionCode `22600126`,
+installed as `322600126` for arm64-v8a. +008 was built but failed the build script's own
+freshness check and was never shipped.
+
+**The app is unchanged from +007; this release changes how the fork is versioned and
+built.**
 
 - **Version numbering in `gradle.properties`.** The build counter (`BUILD_NUMBER`) and the
   version code (`FORK_VERSION_CODE`) are kept there and raised by the build; upstream's two
@@ -27,6 +34,10 @@ only the headings were brought into it.
 - **The changelog** is this file, `CHANGELOG-shiroikuma.md` (was `CHANGELOG.md`).
 - Upstream's Claude Code skills and the fork's local skills are no longer kept in the
   repository.
+
+### Upstream AnkiDroid v2.26.0alpha17
+
+Nothing new from upstream: the base is the same as +007's.
 
 ---
 
