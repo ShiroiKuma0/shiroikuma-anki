@@ -11,6 +11,50 @@ the first fork release below lists the whole feature set.
 
 ---
 
+## 白い熊 暗記 2.26.0alpha17+007 — 2026-12-08
+
+Built on AnkiDroid `v2.26.0alpha17`, the seventeenth alpha of the 2.26 series on upstream
+`main`, 90 upstream commits past +006's `v2.26.0alpha16` base. versionCode `22600124`,
+installed as `322600124` for arm64-v8a. The counter carries on from alpha16's `+006`: an
+alpha bump moves upstream's code by one, so a restart at `+001` would have gone below the
+installed build.
+
+**A rebase onto alpha17. The fork's own features are those of +006.**
+
+### From upstream alpha17
+
+- **Dialogs with a text field** (renaming a profile, text settings) are laid out like the
+  other dialogs: the full title is shown, the title and the buttons stay in view while the
+  body scrolls, and Japanese input is no longer disturbed while a word is being composed.
+- **The card browser's tag list shows only the tags of the current search**; all tags when
+  the search matches everything or is invalid.
+- **Card browser searches** run only on an explicit action, can be retried after a failure,
+  and enter the search history only when they succeed. A deleted deck matches no cards.
+- **The deck list refreshes when its counts change**, without refreshing twice when the
+  focused deck changes; a failed deck selection shows an error instead of crashing.
+- **Study options:** an error from Rebuild or Empty stays until it has been seen.
+- **Custom study:** the forgotten-cards option validates its input and is no longer broken
+  by a deck named "filtered"; the numeric steppers are reachable by accessibility services.
+- **Empty cards** shows an error instead of crashing.
+- **Study screen:** a card's own `<base>` tag no longer redirects the app's requests, and
+  gestures with a large payload no longer crash the app.
+- **Profiles:** a stale switch or rename confirmation is ignored, and the Default profile's
+  directory is checked before switching to it.
+- **Card API:** each deck's own description is returned, and empty trailing fields are kept.
+
+### In the fork
+
+- **Compose dialogs keep the pills and the frame** on upstream's reworked layout. The text
+  input dialog now takes its buttons from the shared button row, which draws the fork's pills.
+- **Still no tracker:** upstream's reworked crash-report test is removed again with ACRA.
+
+### Unchanged on purpose
+
+- **Video in `[sound:]` tags** still uses the fork's native player; upstream's video code is
+  the same in alpha17.
+
+---
+
 ## 白い熊 暗記 2.26.0alpha16+006 — 2026-11-29
 
 Built on AnkiDroid `v2.26.0alpha16`, the sixteenth alpha of the 2.26 series on upstream
