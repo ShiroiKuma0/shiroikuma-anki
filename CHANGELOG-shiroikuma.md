@@ -1,17 +1,38 @@
-# Changelog
+# 白い熊 暗記 — changelog
 
-This file carries **both histories**. The 白い熊 暗記 fork's releases come first, newest
-first; anything upstream AnkiDroid ever adds to its own changelog belongs strictly *below*
-this block, unedited — upstream inserts each new release directly under its own preamble, so
-keeping the fork's entries above it means the two never touch and a rebase merges this file
-cleanly instead of conflicting on every sync.
+The changelog of shiroikuma-anki, 白い熊's fork of AnkiDroid. Newest first; one section per
+release, `## <version> — <date>`, with the fork's own changes under `### 白い熊 暗記` and what
+upstream AnkiDroid brought into that release under `### Upstream AnkiDroid <versions>`.
+Upstream keeps no changelog file in its tree; its own notes are its GitHub releases.
+Each section says which upstream base it was built on. Sections are per-release deltas —
+only the first fork release at the bottom lists the whole feature set.
 
-Each entry says which upstream base it was built on. Entries are per-release deltas — only
-the first fork release below lists the whole feature set.
+Sections before 2.26.0alpha17+008 were written before this layout; their text is unchanged,
+only the headings were brought into it.
 
 ---
 
-## 白い熊 暗記 2.26.0alpha17+007 — 2026-12-08
+## Unreleased
+
+### 白い熊 暗記
+
+- **Version numbering in `gradle.properties`.** The build counter (`BUILD_NUMBER`) and the
+  version code (`FORK_VERSION_CODE`) are kept there and raised by the build; upstream's two
+  version lines in `AnkiDroid/build.gradle.kts` stay as upstream writes them, which ends the
+  conflict on every sync. The version code is now one higher with every build and never
+  reset; the counter restarts at `+000` on every new upstream base.
+- **Build script** `tools/shiroikuma/build.sh`: raises both numbers, signs with the fork's key
+  read from the gitignored `keystore.properties`, and checks the package, version, label and
+  signing certificate of the APK before copying it to `~/tmp`.
+- **The changelog** is this file, `CHANGELOG-shiroikuma.md` (was `CHANGELOG.md`).
+- Upstream's Claude Code skills and the fork's local skills are no longer kept in the
+  repository.
+
+---
+
+## 2.26.0alpha17+007 — 2026-12-08
+
+### 白い熊 暗記
 
 Built on AnkiDroid `v2.26.0alpha17`, the seventeenth alpha of the 2.26 series on upstream
 `main`, 90 upstream commits past +006's `v2.26.0alpha16` base. versionCode `22600124`,
@@ -21,7 +42,18 @@ installed build.
 
 **A rebase onto alpha17. The fork's own features are those of +006.**
 
-### From upstream alpha17
+#### In the fork
+
+- **Compose dialogs keep the pills and the frame** on upstream's reworked layout. The text
+  input dialog now takes its buttons from the shared button row, which draws the fork's pills.
+- **Still no tracker:** upstream's reworked crash-report test is removed again with ACRA.
+
+#### Unchanged on purpose
+
+- **Video in `[sound:]` tags** still uses the fork's native player; upstream's video code is
+  the same in alpha17.
+
+### Upstream AnkiDroid v2.26.0alpha17
 
 - **Dialogs with a text field** (renaming a profile, text settings) are laid out like the
   other dialogs: the full title is shown, the title and the buttons stay in view while the
@@ -42,20 +74,11 @@ installed build.
   directory is checked before switching to it.
 - **Card API:** each deck's own description is returned, and empty trailing fields are kept.
 
-### In the fork
-
-- **Compose dialogs keep the pills and the frame** on upstream's reworked layout. The text
-  input dialog now takes its buttons from the shared button row, which draws the fork's pills.
-- **Still no tracker:** upstream's reworked crash-report test is removed again with ACRA.
-
-### Unchanged on purpose
-
-- **Video in `[sound:]` tags** still uses the fork's native player; upstream's video code is
-  the same in alpha17.
-
 ---
 
-## 白い熊 暗記 2.26.0alpha16+006 — 2026-11-29
+## 2.26.0alpha16+006 — 2026-11-29
+
+### 白い熊 暗記
 
 Built on AnkiDroid `v2.26.0alpha16`, the sixteenth alpha of the 2.26 series on upstream
 `main`, 66 upstream commits past +004's `v2.26.0alpha15` base. versionCode `22600122`,
@@ -66,7 +89,7 @@ installed build. +005 was the rebased build without the changes below and was no
 **The settings page opens with App language, every section has its own colour, and the
 fork speaks Japanese throughout.**
 
-### App language
+#### App language
 
 - **A new first section, "App language"**, with its chip first in the index. Its one row,
   "Language: ‹current›", opens the picker.
@@ -84,7 +107,7 @@ fork speaks Japanese throughout.**
 - **The choice survives an update:** it is asserted again at every start, because EMUI drops
   an app's language when the app is updated from a file.
 
-### The UI page
+#### The UI page
 
 - **Every section has one of seven colours, by what kind of thing it is** — yellow for the
   base, green for controls, light blue for words, heavy blue for the frame, orange where the
@@ -95,7 +118,7 @@ fork speaks Japanese throughout.**
 - **Row icons sit on the first line of their label**, also when the label wraps.
 - **The default order changed slightly** to keep neighbours apart; an order you dragged is kept.
 
-### Theme
+#### Theme
 
 - **118 colour roles** (was 108): the seven section colours and three for toasts and hints.
 - **Menu icon colours changed** to ones that are easier to tell apart: heavy green for study
@@ -108,13 +131,18 @@ fork speaks Japanese throughout.**
 - **The Export / Import panel, its result dialogs and the all-files screen follow the colour
   roles** instead of fixed yellow and black; Export and "Grant access" are the heavy pills.
 
-### Japanese
+#### Japanese
 
 - **Every string the fork adds is translated**: the whole UI page, the Export / Import panel,
   the automation rows, the all-files screen, and the label of every colour role and section.
   AnkiDroid's own Japanese translation was already complete.
 
-### From upstream alpha16
+#### Unchanged on purpose
+
+- **Video in `[sound:]` tags** still uses the fork's native player. Upstream closed its issue
+  #20668 without a code change, and its video code is the same in alpha16.
+
+### Upstream AnkiDroid v2.26.0alpha16
 
 - The deck list keeps its scroll position; hierarchy lines and the context menu are fixed.
 - Pasting as PNG in the note editor keeps audio, video, SVG and animated images; Save waits
@@ -122,14 +150,11 @@ fork speaks Japanese throughout.**
 - Filter chips in the card browser's search tools.
 - Answer buttons of equal width; message bars in the newer screens can be swiped away.
 
-### Unchanged on purpose
-
-- **Video in `[sound:]` tags** still uses the fork's native player. Upstream closed its issue
-  #20668 without a code change, and its video code is the same in alpha16.
-
 ---
 
-## 白い熊 暗記 2.26.0alpha15+004 — 2026-11-22
+## 2.26.0alpha15+004 — 2026-11-22
+
+### 白い熊 暗記
 
 Built on AnkiDroid `v2.26.0alpha15` (`a98f38a0c8`), the fifteenth alpha of the 2.26 series on
 upstream `main`, 1226 upstream commits past +001's `v2.26.0alpha2` base. versionCode
@@ -139,7 +164,7 @@ base because upstream's alpha15 code (`22600115`) is above every 2.26.0alpha2 bu
 
 **The whole app is black and yellow now — every screen, not just the fork's own.**
 
-### The black-yellow theme, app-wide
+#### The black-yellow theme, app-wide
 
 - **108 colour roles, every one settable.** Each kind of text, frame, ground, icon, divider and
   control state is a role of its own, with a swatch row in the section of the UI page its item
@@ -172,7 +197,7 @@ base because upstream's alpha15 code (`22600115`) is above every 2.26.0alpha2 bu
   "Web pages" roles through Anki's and Bootstrap's CSS variables. **Cards are untouched**:
   they stay as your note templates draw them.
 
-### The 白い熊 暗記 UI page
+#### The 白い熊 暗記 UI page
 
 - **A folding accordion with a chip index.** Every section starts folded; a row of small chips
   at the top jumps to a section and unfolds it; long-press a chip and drag to reorder the
@@ -182,7 +207,7 @@ base because upstream's alpha15 code (`22600115`) is above every 2.26.0alpha2 bu
   resets one role.
 - Section headings carry an icon coloured by what the section is about.
 
-### Smaller changes
+#### Smaller changes
 
 - **The outdated-WebView warning can be switched off.** Upstream now asks for WebView 116 and
   warns on every start below it; where cards and video work regardless, its new "Don't show
@@ -197,7 +222,7 @@ base because upstream's alpha15 code (`22600115`) is above every 2.26.0alpha2 bu
 - The fork's strings file is renamed to `shiroikuma_strings.xml`, because upstream reserves
   the numbered form for Crowdin files.
 
-### Carried over from earlier releases
+#### Carried over from earlier releases
 
 - **The video fix stays.** Upstream closed issue #20668 on 2026-11-10 saying cards no longer
   load from `localhost`, with no fix of its own; cards now load from
@@ -211,7 +236,7 @@ base because upstream's alpha15 code (`22600115`) is above every 2.26.0alpha2 bu
 - **Public card API under the fork's id**: upstream now derives the authority and permission
   from one `ANKI_PACKAGE_NAME` field, which the fork sets to `shiroikuma.anki`.
 
-**What upstream brings in this base** (1226 commits):
+### Upstream AnkiDroid v2.26.0alpha15 (1226 commits)
 
 - **Backend:** Anki 26.09.4 (`anki-backend-android` 0.1.77).
 - **No local server any more.** Pages and cards load from
@@ -234,7 +259,9 @@ base because upstream's alpha15 code (`22600115`) is above every 2.26.0alpha2 bu
 
 ---
 
-## 白い熊 暗記 2.26.0alpha2+001 — 2026-10-02
+## 2.26.0alpha2+001 — 2026-10-02
+
+### 白い熊 暗記
 
 Built on AnkiDroid `v2.26.0alpha2` (`79157890e2`), the second alpha of the 2.26 series on
 upstream `main`, 293 upstream commits past +001's `v2.25.0` base. versionCode `22600103`,
@@ -254,7 +281,7 @@ installed as `322600103` for arm64-v8a. The counter restarts at `+001` because u
 - **Manifest:** upstream's new camera-capture `<queries>` entry sits beside the fork's two
   automation callers.
 
-**What upstream brings in this base:**
+### Upstream AnkiDroid v2.26.0alpha2
 
 - **Backend:** upgraded to Anki 26.09.3.
 - **Profiles groundwork:** a per-profile app environment is installed at startup.
@@ -284,7 +311,9 @@ installed as `322600103` for arm64-v8a. The counter restarts at `+001` because u
 - **Other fixes:** media check shows errors instead of crashing, a clearer clock-error message
   in the deck list, and many test and CI fixes.
 
-## 白い熊 暗記 2.25.0+001 — 2026-10-02
+## 2.25.0+001 — 2026-10-02
+
+### 白い熊 暗記
 
 Built on AnkiDroid `v2.25.0` (`7a18581937`), the stable 2.25.0 public release, which is
 3 upstream commits past +006's `v2.25.0beta2` base. versionCode `22500301`, installed as
@@ -300,13 +329,15 @@ Built on AnkiDroid `v2.25.0` (`7a18581937`), the stable 2.25.0 public release, w
 - **The 言語島 sync door, the automation contract and the all-files gate** are carried over
   unchanged.
 
-**What upstream brings in this base:**
+### Upstream AnkiDroid v2.25.0
 
 - **Card browser:** the *Manage columns* dialog now draws edge to edge, so its list and
   buttons are no longer hidden under the system bars (upstream #22092).
 - The 2.25.0 release changelog and version bump.
 
-## 白い熊 暗記 2.25.0beta2+006 — 2026-10-02
+## 2.25.0beta2+006 — 2026-10-02
+
+### 白い熊 暗記
 
 Built on AnkiDroid `v2.25.0beta2` (`99efe56916`), the same base as +001 and +005. versionCode
 `22500208`, installed as `322500208` for arm64-v8a.
@@ -342,7 +373,9 @@ Built on AnkiDroid `v2.25.0beta2` (`99efe56916`), the same base as +001 and +005
   `com.ichi2.anki.flashcards` and its permission. The provider therefore matched no request,
   and no app could reach it. The names now follow the app id.
 
-## 白い熊 暗記 2.25.0beta2+005 — 2026-09-27
+## 2.25.0beta2+005 — 2026-09-27
+
+### 白い熊 暗記
 
 Built on AnkiDroid `v2.25.0beta2` (`99efe56916`), the same base as +001. versionCode
 `22500207`, installed as `322500207` for arm64-v8a. +002 to +004 were test builds on the way
@@ -384,7 +417,9 @@ included — and writes nothing to shared storage.**
   `location` beside the result, never inside it, on failures too: the app's private data
   directory, where an import writes and an export reads. 応用管理 shows it in its restore log.
 
-## 白い熊 暗記 2.25.0beta2+001 — 2026-09-26
+## 2.25.0beta2+001 — 2026-09-26
+
+### 白い熊 暗記
 
 Built on AnkiDroid `v2.25.0beta2` (`99efe56916`), 297 upstream commits on from +030's
 `v2.25.0alpha4` base — the first fork release on a 2.25 **beta**. versionCode `22500203`,
@@ -405,7 +440,7 @@ beta bump carried its own code past every fork build so far; it still installs o
 - **Copy-token row adapted** to upstream's new clipboard API, which caps copied text at a
   safe length.
 
-**What upstream brings in this base** (highlights):
+### Upstream AnkiDroid v2.25.0beta2 (highlights)
 
 - **Studying:** a `nosuggest` field filter and type-answer modifier that turns off keyboard
   suggestions while typing an answer; chained `[[type:…]]` modifiers parse; answering works
@@ -424,7 +459,9 @@ beta bump carried its own code past every fork build so far; it still installs o
 - Plus sentence-case wording passes, Crowdin translation updates, and licence headers
   converted to SPDX form.
 
-## 白い熊 暗記 2.25.0alpha4+030 — 2026-09-05
+## 2.25.0alpha4+030 — 2026-09-05
+
+### 白い熊 暗記
 
 Built on AnkiDroid `v2.25.0alpha4` (`e2ad79e351`), the same base as +027 and +029.
 versionCode `22500134`, installed as `322500134` for arm64-v8a.
@@ -457,7 +494,9 @@ versionCode `22500134`, installed as `322500134` for arm64-v8a.
   in the multimedia note editor now serializes through `java.io` directly, and the debug-info
   screen drops its ACRA UUID line.
 
-## 白い熊 暗記 2.25.0alpha4+029 — 2026-09-04
+## 2.25.0alpha4+029 — 2026-09-04
+
+### 白い熊 暗記
 
 Built on AnkiDroid `v2.25.0alpha4` (`e2ad79e351`), the same base as +027. versionCode
 `22500133`, installed as `322500133` for arm64-v8a. (`+028` was built and delivered but
@@ -529,7 +568,9 @@ never released — its manifest was cut minutes before the `<queries>` fix below
   a backup into a descriptor actually is, the permission was already held, and `specialUse` is
   an API 34 constant this phone's platform would reject.
 
-## 白い熊 暗記 2.25.0alpha4+027 — 2026-09-03
+## 2.25.0alpha4+027 — 2026-09-03
+
+### 白い熊 暗記
 
 Built on AnkiDroid `v2.25.0alpha4` (`e2ad79e351`) — a tagged base again, rather than the bare
 `upstream/main` commit the previous two releases sat on. versionCode `22500131`, installed as
@@ -579,7 +620,9 @@ Built on AnkiDroid `v2.25.0alpha4` (`e2ad79e351`) — a tagged base again, rathe
   `ManifestThemeTest`, `ShiroikumaSettingsBackupTest` (10 tests) and `ShiroikumaAutomationTest`
   (16 tests), 27 in all, green.
 
-## 白い熊 暗記 2.25.0alpha3+026 — 2026-08-29
+## 2.25.0alpha3+026 — 2026-08-29
+
+### 白い熊 暗記
 
 Built on AnkiDroid `upstream/main` at `v2.25.0alpha3-20` (`103a807d88`). versionCode
 `22500129`, installed as `322500129` for arm64-v8a.
@@ -617,7 +660,9 @@ Built on AnkiDroid `upstream/main` at `v2.25.0alpha3-20` (`103a807d88`). version
   rebase confirmed the fix intact: upstream's `CardMediaPlayer` threads a `javascriptEvaluator`
   into its WebView-based `VideoPlayer`, which this fork does not construct at all.
 
-## 白い熊 暗記 2.25.0alpha2+025 — 2026-08-17
+## 2.25.0alpha2+025 — 2026-08-17
+
+### 白い熊 暗記
 
 Built on AnkiDroid `upstream/main` at `v2.25.0alpha2-167` (`12114e7f72`). versionCode
 `22500127`, installed as `322500127` for arm64-v8a.
@@ -645,7 +690,9 @@ Built on AnkiDroid `upstream/main` at `v2.25.0alpha2-167` (`12114e7f72`). versio
   `launch_screen` exemption in `Themes`, and the new GA4 analytics default to opt-out with no
   API key in this build, so the fork sends upstream neither crash reports nor usage data.
 
-## 白い熊 暗記 2.25.0alpha2+24 — 2026-07-31
+## 2.25.0alpha2+24 — 2026-07-31
+
+### 白い熊 暗記
 
 Built on AnkiDroid `upstream/main` at `v2.25.0alpha2-21`. versionCode `322500126`.
 
@@ -672,7 +719,9 @@ Built on AnkiDroid `upstream/main` at `v2.25.0alpha2-21`. versionCode `322500126
   single-reply guard, so a cancel racing a finished export can never turn an `OK:` into an
   error. The cancel action itself replies nothing, and is a silent no-op when nothing runs.
 
-## 白い熊 暗記 2.25.0alpha2+23 — 2026-07-25
+## 2.25.0alpha2+23 — 2026-07-25
+
+### 白い熊 暗記
 
 Built on AnkiDroid `upstream/main` at `v2.25.0alpha2-21`. versionCode `322500125`.
 
@@ -708,7 +757,9 @@ Built on AnkiDroid `upstream/main` at `v2.25.0alpha2-21`. versionCode `322500125
 - Writing to an arbitrary absolute path uses All-Files-Access; without it the export falls
   back to the configured SAF directory rather than failing.
 
-## 白い熊 暗記 2.25.0alpha2+22 — 2026-07-25
+## 2.25.0alpha2+22 — 2026-07-25
+
+### 白い熊 暗記
 
 Built on AnkiDroid `upstream/main` at `v2.25.0alpha2-21`.
 
@@ -739,12 +790,14 @@ Built on AnkiDroid `upstream/main` at `v2.25.0alpha2-21`.
   wiping. Round-trip, category-split, single-category and foreign-file rejection are unit
   tested.
 
-## 白い熊 暗記 2.25.0alpha2+17 — 2026-07-16
+## 2.25.0alpha2+17 — 2026-07-16
+
+### 白い熊 暗記
 
 The first published fork release. Built on AnkiDroid `upstream/main` at `v2.25.0alpha2-21`.
 versionCode `22500119` (installed as `322500119` for arm64-v8a).
 
-### Major features
+#### Major features
 
 - **Native fullscreen video player for `[sound:]` video tags** — upstream issue
   [#20668](https://github.com/ankidroid/Anki-Android/issues/20668), reported by 白い熊 and
@@ -764,7 +817,7 @@ versionCode `22500119` (installed as `322500119` for arm64-v8a).
   Credentials, sync URLs, collection path and browser search history are excluded; import
   merges and offers a clean restart. Covered by a round-trip unit test.
 
-### UI & theming
+#### UI & theming
 
 - **Yellow-on-black navigation drawer** by default, fully configurable: background, item
   text, icon and selected-item colours, plus header visibility.
@@ -785,7 +838,7 @@ versionCode `22500119` (installed as `322500119` for arm64-v8a).
 - **Black splash screen** replacing the grey flash, including the Android 12+ SplashScreen
   background and icon in both the launcher theme and the intent-handler theme.
 
-### Fixes & behaviour
+#### Fixes & behaviour
 
 - **Crash reports are never sent to upstream by default** — a fork's stacktraces are not
   upstream's to triage.
@@ -797,7 +850,7 @@ versionCode `22500119` (installed as `322500119` for arm64-v8a).
 - **The bug-report form names the fork** and points at this repository, so reports aren't
   misattributed to upstream.
 
-### Packaging
+#### Packaging
 
 - App id `shiroikuma.anki` (code packages stay `com.ichi2.anki`); manifest permissions and
   provider authorities derive from the app id, so the fork installs alongside official
