@@ -10,7 +10,7 @@ A fork of [AnkiDroid](https://github.com/ankidroid/Anki-Android) with **major ad
 
 Installs **side-by-side** with official AnkiDroid (app id `shiroikuma.anki`).
 
-**📥 Latest release: [`2.26.0alpha17+007`](https://github.com/ShiroiKuma0/shiroikuma-anki/releases/latest)** — [all releases & APK downloads »](https://github.com/ShiroiKuma0/shiroikuma-anki/releases)
+**📥 Latest release: [`2.26.0alpha17+009`](https://github.com/ShiroiKuma0/shiroikuma-anki/releases/latest)** — [all releases & APK downloads »](https://github.com/ShiroiKuma0/shiroikuma-anki/releases)
 
 </div>
 
@@ -83,4 +83,4 @@ git checkout custom
 ./gradlew :AnkiDroid:assembleFullRelease -x lintVitalFullRelease
 ```
 
-The release APK is split per ABI; the arm64-v8a artifact is the one published here. Signing uses the standard AnkiDroid env-var hooks (`KEYSTOREPATH`, `KEYSTOREPWD`, `KEYALIAS`, `KEYPWD`).
+The release APK is split per ABI; the arm64-v8a artifact is the one published here. Signing uses the standard AnkiDroid env-var hooks (`KEYSTOREPATH`, `KEYSTOREPWD`, `KEYALIAS`, `KEYPWD`). The fork's own builds go through `tools/shiroikuma/build.sh`, which raises the build counter and version code kept in `gradle.properties`, reads the signing values from a `keystore.properties` that is never committed, and checks the APK before staging it. Every release is described in [`CHANGELOG-shiroikuma.md`](CHANGELOG-shiroikuma.md).
