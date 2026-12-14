@@ -12,6 +12,29 @@ only the headings were brought into it.
 
 ---
 
+## Unreleased
+
+### 白い熊 暗記
+
+Rebased onto AnkiDroid `v2.26.0alpha18` (2026-12-14); the build counter restarts at `+000`.
+
+- No change to the app of our own. All of the fork's changes carried over; the only conflict
+  was upstream's version line in `AnkiDroid/build.gradle.kts`.
+- **Video in `[sound:]` tags** still uses the fork's native player; upstream touched nothing
+  in its video code.
+- `tools/shiroikuma/build.sh` starts a new base at `+000`: an empty `BUILD_NUMBER` in
+  `gradle.properties`, left by a sync, becomes `000` instead of being raised.
+
+### Upstream AnkiDroid v2.26.0alpha17 → v2.26.0alpha18
+
+Three commits, 2026-12-11 to 2026-12-14. Upstream's release notes for alpha18 list no changes.
+
+- **Fix: the question timer stops when the answer is shown.** In the new study screen with
+  auto-advance on, the "seconds to show question" timer kept running after the answer was
+  revealed by hand and could fire its action on the answer side.
+- Version bumped to 2.26.0alpha18; the bundled changelog page names it as a test build.
+- Translation tooling: `cross-spawn` 7.0.6 → 7.1.2 (nothing in the app).
+
 ## 2.26.0alpha17+009 — 2026-12-08
 
 ### 白い熊 暗記

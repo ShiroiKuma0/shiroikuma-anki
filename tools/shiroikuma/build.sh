@@ -4,7 +4,7 @@
 #   tools/shiroikuma/build.sh [--clean]
 #
 # Raises BUILD_NUMBER and FORK_VERSION_CODE in gradle.properties by one (both are committed
-# with the next commit), reads the signing password from the gitignored keystore.properties,
+# with the next commit; an empty BUILD_NUMBER, left by a sync onto a new base, becomes 000), reads the signing password from the gitignored keystore.properties,
 # hands it to upstream's signingConfigs.release through its four environment variables, builds,
 # checks the APK and copies it to ~/tmp/shiroikuma-anki_<version>_arm64-v8a.apk.
 # Delivery to the phone is not done here (the after-build skill does it).
@@ -36,8 +36,9 @@ export ANDROID_HOME=$HOME/android-sdk ANDROID_SDK_ROOT=$HOME/android-sdk
 gp=$root/gradle.properties
 build=$(sed -n 's/^BUILD_NUMBER=//p' "$gp")
 code=$(sed -n 's/^FORK_VERSION_CODE=//p' "$gp")
-[[ $build =~ ^[0-9]+$ && $code =~ ^[0-9]+$ ]] || { echo "error: BUILD_NUMBER/FORK_VERSION_CODE missing in $gp" >&2; exit 1; }
-build=$(printf '%03d' $((10#$build + 1)))
+grep -q '^BUILD_NUMBER=' "$gp" && [[ $build =~ ^[0-9]*$ && $code =~ ^[0-9]+$ ]] || { echo "error: BUILD_NUMBER/FORK_VERSION_CODE missing in $gp" >&2; exit 1; }
+# An empty BUILD_NUMBER is what a sync onto a new upstream base leaves: the next build is +000.
+if [ -z "$build" ]; then build=000; else build=$(printf '%03d' $((10#$build + 1))); fi
 code=$((code + 1))
 sed -i -e "s/^BUILD_NUMBER=.*/BUILD_NUMBER=$build/" -e "s/^FORK_VERSION_CODE=.*/FORK_VERSION_CODE=$code/" "$gp"
 

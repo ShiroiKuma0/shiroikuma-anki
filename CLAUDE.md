@@ -16,7 +16,7 @@ This is **shiroikuma-anki** — 白い熊's personal fork of AnkiDroid, the semi
 | versionCode | `FORK_VERSION_CODE` in `gradle.properties`, a plain number one higher with every build (the arm64-v8a split prefixes a `3`); upstream's own `versionCode`/`versionName` lines in `AnkiDroid/build.gradle.kts` are left as upstream writes them |
 | Build flavor | `full` release, arm64-v8a APK, signed with `~/.android-keystores/anki-custom.jks` (alias `anki`) |
 | Remotes | `origin` = `git@github.com:ShiroiKuma0/shiroikuma-anki.git`; `upstream` = `https://github.com/ankidroid/Anki-Android` (push disabled) |
-| Branches | `main` mirrors `upstream/main` (no fork work); `custom` = fork commit stack, rebased onto upstream's release tags (current base: the `v2.26.0alpha17` tag on `upstream/main`, rebased 2026-12-08) |
+| Branches | `main` mirrors `upstream/main` (no fork work); `custom` = fork commit stack, rebased onto upstream's release tags (current base: the `v2.26.0alpha18` tag on `upstream/main`, rebased 2026-12-14) |
 
 Workflow: develop fork additions as a clean commit stack on `custom`. Sync, commit and release are the global skills “up”, “c” and “p”, with the sheet `~/.claude/skills/up/repos/shiroikuma-anki.md`; the build is `tools/shiroikuma/build.sh`. Our changelog is `CHANGELOG-shiroikuma.md`.
 
