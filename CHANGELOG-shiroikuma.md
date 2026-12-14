@@ -12,11 +12,12 @@ only the headings were brought into it.
 
 ---
 
-## Unreleased
+## 2.26.0alpha18+000 — 2026-12-14
 
 ### 白い熊 暗記
 
-Rebased onto AnkiDroid `v2.26.0alpha18` (2026-12-14); the build counter restarts at `+000`.
+Built on AnkiDroid `v2.26.0alpha18`, rebased from `v2.26.0alpha17` on 2026-12-14; the build
+counter restarts at `+000`. versionCode `22600127`, installed as `322600127` for arm64-v8a.
 
 - No change to the app of our own. All of the fork's changes carried over; the only conflict
   was upstream's version line in `AnkiDroid/build.gradle.kts`.
