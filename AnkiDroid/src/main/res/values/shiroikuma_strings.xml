@@ -217,4 +217,12 @@
     <item name="tag_sk_tooltips" type="id"/>
     <item name="tag_sk_tooltip_text" type="id"/>
     <item name="tag_sk_first_line" type="id"/>
+    <string name="sk_filters_clear_all">✕ All</string>
+    <string name="sk_filters_fold">Filters</string>
+    <string name="sk_filters_clear">Clear</string>
+    <string name="sk_filters_state_group">State</string>
+    <string name="sk_filters_wrap">⌄ All</string>
+    <string name="sk_filters_unwrap">⌃ Less</string>
+    <string name="sk_filters_help">Tap a chip to choose it; the ✕ clears a filter.</string>
+    <string name="sk_filters_state_all">All</string>
 </resources>

@@ -9,6 +9,18 @@
     tools:ignore="HardcodedText"
     tools:background="?attr/colorSurfaceContainerHigh">
 
+    <!-- Fork: the card-state share bar, directly under the search field -->
+    <com.ichi2.anki.browser.search.CardStateShareBar
+        android:id="@+id/card_state_share_bar"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="16dp"
+        android:layout_marginTop="4dp"
+        android:visibility="gone"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
     <HorizontalScrollView
         android:id="@+id/chip_group"
         android:layout_width="0dp"
@@ -16,7 +28,8 @@
         android:scrollbars="none"
         android:paddingBottom="4dp"
 
-        app:layout_constraintEnd_toStartOf="@+id/toggle_advanced_search"
+        app:layout_constraintTop_toBottomOf="@id/card_state_share_bar"
+        app:layout_constraintEnd_toStartOf="@+id/clear_all_filters"
         app:layout_constraintStart_toStartOf="parent">
 
         <com.google.android.material.chip.ChipGroup
@@ -75,6 +88,111 @@
 
 
 
+    <!-- Fork: the ✕ All pill, shown while two or more filters are on -->
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/clear_all_filters"
+        style="@style/Widget.Material3.Button.OutlinedButton"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginEnd="4dp"
+        android:text="@string/sk_filters_clear_all"
+        android:visibility="gone"
+        app:layout_constraintBottom_toBottomOf="@+id/chip_group"
+        app:layout_constraintEnd_toStartOf="@+id/fold_filters"
+        app:layout_constraintTop_toTopOf="@+id/chip_group" />
+
+    <!-- Fork: the fold button; the badge is the number of filters on -->
+    <ImageButton
+        android:id="@+id/fold_filters"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:background="?attr/selectableItemBackground"
+        android:src="@drawable/ic_expand_more_black_24dp_xml"
+        android:contentDescription="@string/sk_filters_fold"
+        app:tint="?attr/colorPrimary"
+        app:layout_constraintBottom_toBottomOf="@+id/chip_group"
+        app:layout_constraintEnd_toStartOf="@+id/toggle_advanced_search"
+        app:layout_constraintTop_toTopOf="@+id/chip_group" />
+
+    <!-- Fork: the fold-under, opened in place under the chip row -->
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/fold_under"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="16dp"
+        android:visibility="gone"
+        app:cardCornerRadius="14dp"
+        app:cardElevation="0dp"
+        app:strokeWidth="1.25dp"
+        app:strokeColor="?attr/colorPrimary"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/chip_group">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="12dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="top"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/fold_group_label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="8dp"
+                    android:paddingTop="10dp"
+                    android:text="@string/sk_filters_state_group"
+                    android:textColor="?attr/colorPrimary"
+                    android:textStyle="bold" />
+
+                <!-- the state chips go here, in one line or wrapped -->
+                <LinearLayout
+                    android:id="@+id/fold_state_slot"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/fold_size_toggle"
+                    style="@style/Widget.Material3.Button.OutlinedButton"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/sk_filters_wrap" />
+
+                <TextView
+                    android:id="@+id/fold_help"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:paddingStart="8dp"
+                    android:text="@string/sk_filters_help"
+                    android:textSize="12sp" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/fold_clear"
+                    style="@style/Widget.Material3.Button.OutlinedButton"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/sk_filters_clear" />
+            </LinearLayout>
+        </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
+
     <ImageButton
         android:id="@+id/toggle_advanced_search"
         android:layout_width="48dp"
@@ -93,7 +211,7 @@
         android:id="@+id/basic_search_content"
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        app:layout_constraintTop_toBottomOf="@id/chip_group"
+        app:layout_constraintTop_toBottomOf="@id/fold_under"
         app:layout_constraintBottom_toBottomOf="parent">
 
         <LinearLayout

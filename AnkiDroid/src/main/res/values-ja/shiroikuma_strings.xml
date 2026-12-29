@@ -150,4 +150,12 @@
     <string name="sk_reset_all_colours">すべての色をリセット</string>
     <string name="sk_reset_all_colours_summary">すべての色の役割を既定に戻します。フォントと大きさはそのままです。</string>
     <string name="sk_reset_all_colours_confirm">すべての色を既定に戻しますか？</string>
+    <string name="sk_filters_clear_all">✕ すべて解除</string>
+    <string name="sk_filters_fold">絞り込み</string>
+    <string name="sk_filters_clear">クリア</string>
+    <string name="sk_filters_state_group">状態</string>
+    <string name="sk_filters_wrap">⌄ 全部表示</string>
+    <string name="sk_filters_unwrap">⌃ 一行に戻す</string>
+    <string name="sk_filters_help">チップをタップして選び、✕で絞り込みを外します。</string>
+    <string name="sk_filters_state_all">すべて</string>
 </resources>

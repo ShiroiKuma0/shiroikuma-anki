@@ -3,20 +3,29 @@
 package com.ichi2.anki.browser.search
 
 import android.content.Context
+import android.content.res.ColorStateList
+import android.graphics.Typeface
 import android.os.Bundle
 import android.text.SpannableString
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.ArrayAdapter
+import android.widget.HorizontalScrollView
+import android.widget.LinearLayout
 import androidx.annotation.VisibleForTesting
 import androidx.core.content.ContextCompat
+import androidx.core.content.edit
 import androidx.core.graphics.drawable.DrawableCompat
 import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.activityViewModels
+import androidx.lifecycle.lifecycleScope
+import com.google.android.material.chip.Chip
+import com.google.android.material.chip.ChipGroup
 import com.google.android.material.color.MaterialColors
 import com.ichi2.anki.CollectionManager.TR
+import com.ichi2.anki.CollectionManager.withCol
 import com.ichi2.anki.CommonString
 import com.ichi2.anki.Flag
 import com.ichi2.anki.R
@@ -49,6 +58,9 @@ import com.ichi2.anki.utils.ext.collectInViewLifecycle
 import com.ichi2.anki.utils.ext.hasCheckedBackground
 import dev.androidbroadcast.vbpd.viewBinding
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import timber.log.Timber
 
@@ -130,6 +142,29 @@ class StandardSearchFragment :
             }
         }
 
+        // The share bar: counts of the current search without its card-state filter, so every segment shows.
+        binding.cardStateShareBar.onStatePicked = { state -> viewModel.setCardStateFilter(listOfNotNull(state)) }
+        viewLifecycleOwner.lifecycleScope.launch {
+            combine(viewModel.searchTextFlow, viewModel.filtersFlow) { text, filters -> text to filters }
+                .collectLatest { (text, filters) ->
+                    binding.cardStateShareBar.setCounts(countCardStates(text, filters))
+                }
+        }
+
+        binding.clearAllFilters.setOnClickListener { clearAllFilters() }
+        binding.foldClear.setOnClickListener { clearAllFilters() }
+        binding.foldFilters.setOnClickListener { setFoldOpen(!foldPrefs.getBoolean(KEY_FOLD_OPEN, false)) }
+        binding.foldSizeToggle.setOnClickListener { setFoldWrapped(!foldPrefs.getBoolean(KEY_FOLD_WRAP, false)) }
+        buildStateChips()
+        setFoldOpen(foldPrefs.getBoolean(KEY_FOLD_OPEN, false), save = false)
+        setFoldWrapped(foldPrefs.getBoolean(KEY_FOLD_WRAP, false), save = false)
+
+        // A filter that is on shows its ✕; the ✕ switches only that filter off.
+        binding.decksChip.setOnCloseIconClickListener { viewModel.setDecksFilter(emptyList()) }
+        binding.tagsChip.setOnCloseIconClickListener { viewModel.setTagsFilter(emptyList()) }
+        binding.cardStateChip.setOnCloseIconClickListener { viewModel.setCardStateFilter(emptyList()) }
+        binding.flagsChip.setOnCloseIconClickListener { viewModel.setFlagsFilter(emptyList()) }
+
         binding.cardStateChip.setOnClickListener {
             CardStateBottomSheetFragment.show(childFragmentManager)
         }
@@ -141,10 +176,20 @@ class StandardSearchFragment :
         }
 
         viewModel.filtersFlow.collectInLifecycle {
-            binding.decksChip.hasCheckedBackground = it.decks.any()
-            binding.tagsChip.hasCheckedBackground = it.tags.any()
-            binding.cardStateChip.hasCheckedBackground = it.cardStates.any()
-            binding.flagsChip.hasCheckedBackground = it.flags.any()
+            // A filter that is on has a 3 dp frame and bold text, never a fill.
+            styleToken(binding.decksChip, it.decks.any())
+            styleToken(binding.tagsChip, it.tags.any())
+            styleToken(binding.cardStateChip, it.cardStates.any())
+            styleToken(binding.flagsChip, it.flags.any())
+            val activeCount = listOf(it.decks, it.tags, it.cardStates, it.flags).count { list -> list.any() }
+            binding.clearAllFilters.isVisible = activeCount >= 2
+            stateChips.forEach { (chip, state) -> chip.isChecked = state == it.cardStates.singleOrNull() }
+            binding.cardStateShareBar.chosen = it.cardStates.singleOrNull()
+
+            binding.decksChip.isCloseIconVisible = it.decks.any()
+            binding.tagsChip.isCloseIconVisible = it.tags.any()
+            binding.cardStateChip.isCloseIconVisible = it.cardStates.any()
+            binding.flagsChip.isCloseIconVisible = it.flags.any()
 
             binding.decksChip.text = it.decks.firstOrNull()?.name ?: TR.sentenceCase.allDecks
             binding.tagsChip.text = formatChipDescription(it.tags, emptyValue = "Tags")
@@ -327,6 +372,107 @@ class StandardSearchFragment :
 
         private const val MAX_SAVED_SEARCH_PREVIEW_LENGTH = 500
     }
+
+    private val foldPrefs by lazy {
+        requireContext().getSharedPreferences("sk_browser_filters", Context.MODE_PRIVATE)
+    }
+
+    /** The state chips of the fold-under, with the state each one chooses; “All” has none. */
+    private val stateChips = mutableListOf<Pair<Chip, CardState?>>()
+
+    private val stateChipGroup by lazy { ChipGroup(requireContext()).apply { isSelectionRequired = false } }
+
+    private fun buildStateChips() {
+        stateChips.clear()
+        stateChipGroup.removeAllViews()
+        val choices: List<CardState?> = listOf<CardState?>(null) + CardState.entries
+        for (state in choices) {
+            val chip =
+                Chip(requireContext()).apply {
+                    text = state?.label ?: getString(R.string.sk_filters_state_all)
+                    isCheckable = true
+                    isCheckedIconVisible = false
+                    setOnClickListener { viewModel.setCardStateFilter(listOfNotNull(state)) }
+                }
+            stateChips += chip to state
+            stateChipGroup.addView(chip)
+        }
+    }
+
+    private fun styleToken(
+        chip: Chip,
+        on: Boolean,
+    ) {
+        val density = resources.displayMetrics.density
+        chip.hasCheckedBackground = false
+        chip.chipStrokeWidth = (if (on) 3f else 1.25f) * density
+        val colourAttr = if (on) androidx.appcompat.R.attr.colorPrimary else com.google.android.material.R.attr.colorOutline
+        chip.chipStrokeColor = ColorStateList.valueOf(MaterialColors.getColor(chip, colourAttr, 0))
+        chip.setTypeface(null, if (on) Typeface.BOLD else Typeface.NORMAL)
+    }
+
+    private fun clearAllFilters() {
+        viewModel.setDecksFilter(emptyList())
+        viewModel.setTagsFilter(emptyList())
+        viewModel.setCardStateFilter(emptyList())
+        viewModel.setFlagsFilter(emptyList())
+    }
+
+    private fun setFoldOpen(
+        open: Boolean,
+        save: Boolean = true,
+    ) {
+        binding.foldUnder.isVisible = open
+        binding.foldFilters.rotation = if (open) 180f else 0f
+        if (save) foldPrefs.edit { putBoolean(KEY_FOLD_OPEN, open) }
+    }
+
+    private fun setFoldWrapped(
+        wrapped: Boolean,
+        save: Boolean = true,
+    ) {
+        // Wrapped: the chips take as many lines as they need. One line: they scroll sideways.
+        val group = stateChipGroup
+        (group.parent as? ViewGroup)?.removeView(group)
+        binding.foldStateSlot.removeAllViews()
+        group.isSingleLine = !wrapped
+        if (wrapped) {
+            group.layoutParams = LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT)
+            binding.foldStateSlot.addView(group)
+        } else {
+            val scroll = HorizontalScrollView(requireContext())
+            scroll.isHorizontalScrollBarEnabled = false
+            scroll.addView(group)
+            binding.foldStateSlot.addView(scroll)
+        }
+        binding.foldSizeToggle.text =
+            getString(if (wrapped) R.string.sk_filters_unwrap else R.string.sk_filters_wrap)
+        if (save) foldPrefs.edit { putBoolean(KEY_FOLD_WRAP, wrapped) }
+    }
+
+    /** Counts the cards of each state in the search, with the card-state filter left out. */
+    private suspend fun countCardStates(
+        text: String,
+        filters: SearchFilters,
+    ): Map<CardState, Int> =
+        withCol {
+            val base =
+                SearchRequest(text.trim(), filters.copy(cardStates = emptyList()))
+                    .toSearchString()
+                    .getOrNull()
+                    ?.value
+                    .orEmpty()
+            // The four states do not overlap: a suspended card counts as suspended only.
+            mapOf(
+                CardState.New to "is:new -is:suspended",
+                CardState.Learning to "is:learn -is:suspended",
+                CardState.Review to "is:review -is:suspended",
+                CardState.Suspended to "is:suspended",
+            ).mapValues { (_, state) ->
+                val query = if (base.isBlank()) state else "($base) $state"
+                findCards(query).size
+            }
+        }
 }
 
 fun SelectableDeck.toDeckNameIdList(): List<DeckNameId>? =
@@ -356,3 +502,6 @@ fun <T> formatChipDescription(
     1 -> singleValue
     else -> "$singleValue +${entries.size - 1}"
 }
+
+private const val KEY_FOLD_OPEN = "fold_open"
+private const val KEY_FOLD_WRAP = "fold_wrap"
