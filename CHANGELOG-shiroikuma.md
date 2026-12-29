@@ -12,6 +12,53 @@ only the headings were brought into it.
 
 ---
 
+## 2.26.0alpha20+000 — 2026-12-30
+
+### 白い熊 暗記
+
+Built on AnkiDroid `v2.26.0alpha20`, rebased from `v2.26.0alpha18` on 2026-12-29; the build
+counter restarts at `+000`. versionCode `22600128`, installed as `322600128` for arm64-v8a.
+
+- **Deck picker: the search field shows a count.** While a deck filter is typed, the field shows
+  “shown / total” in digits at its right, before the ✕.
+- **Browse: a card-state share bar** under the search field. One segment per state (new,
+  learning, review, suspended), each as wide as its share of the search. A tap chooses that
+  state; a tap on the chosen one goes back to “All”. Hidden when the search has no cards.
+- **Browse: the filter chips take the token look.** A filter that is on has a 3 dp frame and
+  bold text, never a fill; each chip with a filter on shows a ✕ that clears only that filter.
+- **Browse: “✕ All”** clears every filter; it is shown while two or more are on.
+- **Browse: the fold-under** opens in place under the chip row, with a State line of chips
+  (All and the card states), one line or wrapped (“⌄ All” / “⌃ Less”), and a “Clear” pill. Its
+  open state and size are kept on the device.
+- Not yet: the drag-and-pin order of the filters, the count badge on the fold button, and the
+  glow of a chosen filter.
+- The fork’s stack carried over onto upstream’s new media code;
+  the conflicts were upstream’s version lines in `AnkiDroid/build.gradle.kts` and the constructor
+  of `CardMediaPlayer.kt`, which now takes no JavaScript evaluator (the native video player never
+  needed one).
+- Four old “Bump fork build …” commits became empty in the rebase, because their version lines
+  now match upstream’s, and were dropped; the tree is the same without them.
+- **Video in `[sound:]` tags** still uses the fork’s native player. Upstream’s media rework
+  touched the same files, and the fix was re-applied on top of it; issue #20668 is still open
+  upstream.
+
+### Upstream AnkiDroid v2.26.0alpha18 → v2.26.0alpha20
+
+Nineteen commits, 2026-11-09 to 2026-12-28, plus the two version bumps. Upstream’s release notes
+for alpha19 and alpha20 list no changes.
+
+- **Fix: media playback reworked.** About seventeen commits, 17–27 November: playback is tracked
+  however it ends, stopping cancels a playback that is still looking up its media, auto-advance
+  and autoplay timers are cancelled when replaced, a denied audio focus is reported as a media
+  error, and the previewer’s “back side only” plays the media of the card shown. Deleted-card
+  audio replays.
+- **Performance: WebView startup helper.** The WebView is prepared at start-up in the background.
+- **Fix: SVG preview.** SVG images in the media viewer render through an HTML image tag.
+- **Fix: deck picker collapse errors** are shown instead of crashing the app.
+- **Fix: review shortcut deck errors** are handled.
+- Internal: the unused drawable `ic_image_not_supported` is removed with the old image preview.
+- Version bumped to 2.26.0alpha19 and 2.26.0alpha20.
+
 ## 2.26.0alpha18+000 — 2026-12-14
 
 ### 白い熊 暗記
