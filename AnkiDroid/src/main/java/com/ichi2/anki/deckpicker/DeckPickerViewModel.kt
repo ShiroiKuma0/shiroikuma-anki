@@ -150,10 +150,18 @@ class DeckPickerViewModel :
             }
             Timber.i("currentDeckId: %d", currentDeckId)
 
+            val shown = tree.filterAndFlattenDisplay(DeckFilters.create(query), currentDeckId)
             emit(
                 FlattenedDeckList(
-                    data = tree.filterAndFlattenDisplay(DeckFilters.create(query), currentDeckId),
+                    data = shown,
                     hasSubDecks = tree.children.any { it.children.any() },
+                    // The number of rows the search field shows as “shown / total”; only while filtering.
+                    totalCount =
+                        if (query.isEmpty()) {
+                            null
+                        } else {
+                            tree.filterAndFlattenDisplay(DeckFilters.create(""), currentDeckId).size
+                        },
                 ),
             )
         }.stateIn(viewModelScope, SharingStarted.Eagerly, initialValue = FlattenedDeckList.empty)
@@ -771,6 +779,8 @@ class DeckPickerViewModel :
     data class FlattenedDeckList(
         val data: List<DisplayDeckNode>,
         val hasSubDecks: Boolean,
+        /** The rows without a filter, or null when no filter is set. */
+        val totalCount: Int? = null,
     ) {
         companion object {
             val empty = FlattenedDeckList(emptyList(), hasSubDecks = false)

@@ -982,6 +982,7 @@ open class DeckPicker :
         }
 
         fun onDeckListChanged(deckList: FlattenedDeckList) {
+            toolbarSearchView?.setMatchCount(deckList.data.size, deckList.totalCount)
             // Filtering must not recreate the study options fragment: its menu invalidation closes search.
             deckListAdapter.submit(
                 data = deckList.data,
