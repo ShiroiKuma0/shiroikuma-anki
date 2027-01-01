@@ -43,4 +43,10 @@
     <item type="id" name="user_action_7"/>
     <item type="id" name="user_action_8"/>
     <item type="id" name="user_action_9"/>
+
+    <!-- Fork: the filter look (file/SkFilterHead) -->
+    <item type="id" name="sk_filter_tag_chip"/>
+    <item type="id" name="sk_filter_tag_pin"/>
+    <item type="id" name="sk_filter_tag_group"/>
+    <item type="id" name="sk_file_name_field"/>
 </resources>

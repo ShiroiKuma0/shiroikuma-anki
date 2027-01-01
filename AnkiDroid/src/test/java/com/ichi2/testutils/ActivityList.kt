@@ -43,6 +43,8 @@ import com.ichi2.anki.preferences.PreferencesActivity
 import com.ichi2.anki.previewer.CardViewerActivity
 import com.ichi2.anki.previewer.PreviewerFragment
 import com.ichi2.anki.shareddeck.SharedDecksActivity
+import com.ichi2.anki.shiroikuma.file.SkFileActivity
+import com.ichi2.anki.shiroikuma.share.SkShareActivity
 import com.ichi2.anki.ui.windows.managespace.ManageSpaceActivity
 import com.ichi2.anki.ui.windows.permissions.AllPermissionsExplanationActivity
 import com.ichi2.anki.ui.windows.permissions.PermissionsActivity
@@ -123,6 +125,8 @@ object ActivityList {
                 },
             ),
             get(VideoPlayerActivity::class.java),
+            get(SkFileActivity::class.java),
+            get(SkShareActivity::class.java) { SkShareActivity.chooser(it, Intent(Intent.ACTION_SEND).setType("text/plain"), null) },
             get(MultimediaActivity::class.java, normalIntent = { intentForAudioRecording() }),
             get(DeckPickerWidgetConfig::class.java, normalIntent = { intentForWidgetConfig() }),
             get(CardAnalysisWidgetConfig::class.java) { intentForWidgetConfig() },

@@ -3,6 +3,7 @@
 package com.ichi2.anki.preferences
 
 import android.annotation.SuppressLint
+import android.content.ContentResolver
 import android.content.Intent
 import android.content.res.ColorStateList
 import android.graphics.Color
@@ -22,11 +23,11 @@ import android.view.ViewGroup
 import android.widget.Button
 import android.widget.CheckBox
 import android.widget.LinearLayout
-import android.widget.SeekBar
 import android.widget.TextView
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.annotation.StringRes
 import androidx.appcompat.app.AlertDialog
+import androidx.core.net.toFile
 import androidx.core.widget.NestedScrollView
 import androidx.lifecycle.lifecycleScope
 import androidx.preference.Preference
@@ -39,11 +40,13 @@ import com.ichi2.anki.DeckPicker
 import com.ichi2.anki.R
 import com.ichi2.anki.shiroikuma.AutomationAuth
 import com.ichi2.anki.shiroikuma.SecondaryActionPreference
+import com.ichi2.anki.shiroikuma.ShiroikumaAllFilesGate
 import com.ichi2.anki.shiroikuma.ShiroikumaDialogs
 import com.ichi2.anki.shiroikuma.ShiroikumaExport
 import com.ichi2.anki.shiroikuma.ShiroikumaUi
 import com.ichi2.anki.shiroikuma.chrome.Pills
 import com.ichi2.anki.shiroikuma.chrome.SectionIndex
+import com.ichi2.anki.shiroikuma.chrome.SkColorPickerDialog
 import com.ichi2.anki.shiroikuma.chrome.SkIndexPreference
 import com.ichi2.anki.shiroikuma.chrome.SkLanguage
 import com.ichi2.anki.shiroikuma.chrome.SkPageState
@@ -56,6 +59,9 @@ import com.ichi2.anki.shiroikuma.chrome.SkSectionCategory
 import com.ichi2.anki.shiroikuma.chrome.SkSections
 import com.ichi2.anki.shiroikuma.chrome.SkTheme
 import com.ichi2.anki.shiroikuma.chrome.SkWidgets
+import com.ichi2.anki.shiroikuma.file.SkFileContract
+import com.ichi2.anki.shiroikuma.file.SkFilterPrefs
+import com.ichi2.anki.shiroikuma.file.SkTagStore
 import com.ichi2.anki.snackbar.showSnackbar
 import com.ichi2.preferences.SliderPreference
 import com.ichi2.utils.ContentResolverUtil
@@ -127,7 +133,13 @@ class ShiroikumaUiSettingsFragment : SettingsFragment() {
     private var pendingFontRole: String? = null
 
     private val fontPicker =
-        registerForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
+        registerForActivityResult(
+            SkFileContract(
+                ActivityResultContracts.OpenDocument(),
+                R.string.sk_file_what_font,
+                kinds = listOf("font/*", "application/octet-stream"),
+            ),
+        ) { uri ->
             val role = pendingFontRole
             pendingFontRole = null
             if (uri == null || role == null) return@registerForActivityResult
@@ -213,8 +225,34 @@ class ShiroikumaUiSettingsFragment : SettingsFragment() {
     private var pendingExportName: String? = null
     private var pendingImportCats: Set<ShiroikumaExport.Cat>? = null
 
+    /** The tag list that the search of the file dialog reads. */
+    private val tagListPicker =
+        registerForActivityResult(
+            SkFileContract(
+                ActivityResultContracts.OpenDocument(),
+                R.string.sk_file_what_tag_list,
+                asFile = true,
+                kinds = listOf("text/plain"),
+            ),
+        ) { uri ->
+            if (uri == null) return@registerForActivityResult
+            // a document of Android's picker is readable after a restart only with this
+            if (uri.scheme == ContentResolver.SCHEME_CONTENT) {
+                runCatching {
+                    requireContext().contentResolver.takePersistableUriPermission(
+                        uri,
+                        Intent.FLAG_GRANT_READ_URI_PERMISSION,
+                    )
+                }
+            }
+            SkTagStore.set(requireContext(), uri)
+            refreshTagListRow()
+        }
+
     private val eximDirPicker =
-        registerForActivityResult(ActivityResultContracts.OpenDocumentTree()) { uri ->
+        registerForActivityResult(
+            SkFileContract(ActivityResultContracts.OpenDocumentTree(), R.string.sk_file_what_export_dir),
+        ) { uri ->
             if (uri == null) return@registerForActivityResult
             runCatching {
                 requireContext().contentResolver.takePersistableUriPermission(
@@ -228,7 +266,9 @@ class ShiroikumaUiSettingsFragment : SettingsFragment() {
 
     /** Save-as fallback when no export directory is configured yet */
     private val eximSaveAsPicker =
-        registerForActivityResult(ActivityResultContracts.CreateDocument("application/zip")) { uri ->
+        registerForActivityResult(
+            SkFileContract(ActivityResultContracts.CreateDocument("application/zip"), R.string.sk_file_what_export_zip),
+        ) { uri ->
             val cats = pendingExportCats
             val name = pendingExportName
             pendingExportCats = null
@@ -237,7 +277,11 @@ class ShiroikumaUiSettingsFragment : SettingsFragment() {
             val context = requireContext()
             launchEximExport(cats, name) {
                 eximPartialDeleter = {
-                    DocumentsContract.deleteDocument(context.contentResolver, uri)
+                    if (uri.scheme == ContentResolver.SCHEME_FILE) {
+                        uri.toFile().delete()
+                    } else {
+                        DocumentsContract.deleteDocument(context.contentResolver, uri)
+                    }
                 }
                 context.contentResolver.openOutputStream(uri)
                     ?: throw IOException("could not open the chosen file for writing")
@@ -245,7 +289,13 @@ class ShiroikumaUiSettingsFragment : SettingsFragment() {
         }
 
     private val eximImportPicker =
-        registerForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
+        registerForActivityResult(
+            SkFileContract(
+                ActivityResultContracts.OpenDocument(),
+                R.string.sk_file_what_import_zip,
+                kinds = listOf("application/zip"),
+            ),
+        ) { uri ->
             val cats = pendingImportCats
             pendingImportCats = null
             if (uri == null || cats == null) return@registerForActivityResult
@@ -336,6 +386,26 @@ class ShiroikumaUiSettingsFragment : SettingsFragment() {
                 },
             )
         }
+        sections.firstOrNull { it.sectionKey == SkSection.MAINTENANCE.key }?.addPreference(
+            actionRow("sk_ui_reset_filter_order", R.string.sk_ui_reset_filter_order, R.string.sk_ui_reset_filter_order_desc) {
+                SkFilterPrefs.resetOrder()
+            },
+        )
+        // the tag list of the file dialog's search
+        tagListPref =
+            actionRow("sk_ui_tag_list_row", R.string.sk_file_tag_list_title, R.string.sk_file_tag_list_none) {
+                tagListPicker.launch(arrayOf("text/plain", "application/octet-stream", "*/*"))
+            }.apply { extras.putBoolean(SkPreferences.EXTRA_OPENS, true) }
+        sections.firstOrNull { it.sectionKey == SkSection.DIALOGS.key }?.addPreference(tagListPref!!)
+        refreshTagListRow()
+        if (ShiroikumaAllFilesGate.canRequest(context)) {
+            allFilesPref =
+                actionRow("sk_ui_all_files_row", R.string.sk_all_files_gate_title, R.string.sk_all_files_row_missing) {
+                    ShiroikumaAllFilesGate.openAllFilesAccessSettings(context)
+                }.apply { extras.putBoolean(SkPreferences.EXTRA_OPENS, true) }
+            sections.firstOrNull { it.sectionKey == SkSection.DIALOGS.key }?.addPreference(allFilesPref!!)
+            refreshAllFilesRow()
+        }
         // the section's one panel is its main action; it opens something
         requirePreference<Preference>(R.string.pref_sk_eximport_key).extras.apply {
             putBoolean(SkPreferences.EXTRA_MAIN, true)
@@ -380,6 +450,37 @@ class ShiroikumaUiSettingsFragment : SettingsFragment() {
         applySectionOrder()
         sections.forEach(::applyFold)
         SkPreferences.decorate(screen)
+    }
+
+    private var tagListPref: Preference? = null
+
+    private var allFilesPref: Preference? = null
+
+    /** Says whether all-files access is granted; it is changed on a page of Android's. */
+    private fun refreshAllFilesRow() {
+        allFilesPref?.setSummary(
+            if (ShiroikumaAllFilesGate.isGranted()) R.string.sk_all_files_row_granted else R.string.sk_all_files_row_missing,
+        )
+    }
+
+    override fun onResume() {
+        super.onResume()
+        refreshAllFilesRow()
+    }
+
+    /** Says which tag list is set and how many tags it holds. */
+    private fun refreshTagListRow() {
+        val context = context ?: return
+        val uri = SkTagStore.uri(context)
+        if (uri == null) {
+            tagListPref?.setSummary(R.string.sk_file_tag_list_none)
+            return
+        }
+        lifecycleScope.launch {
+            val count = withContext(Dispatchers.IO) { SkTagStore.tags(context).size }
+            tagListPref?.summary =
+                (uri.lastPathSegment ?: uri.toString()) + "\n" + getString(R.string.sk_file_tag_list_count_format, count)
+        }
     }
 
     private val builtSections = mutableSetOf<String>()
@@ -1150,101 +1251,12 @@ class ShiroikumaUiSettingsFragment : SettingsFragment() {
     /** Colour picker: four RGBA sliders with a live preview swatch */
     @SuppressLint("CheckResult", "SetTextI18n")
     private fun showColorDialog(role: SkRole) {
-        val context = requireContext()
-        val initial = SkRoles[role]
-        val channels = intArrayOf(Color.red(initial), Color.green(initial), Color.blue(initial), Color.alpha(initial))
-
-        fun current() = Color.argb(channels[3], channels[0], channels[1], channels[2])
-
-        val preview =
-            TextView(context).apply {
-                gravity = Gravity.CENTER
-                textSize = 14f
-                layoutParams = LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, dp(44)).apply { bottomMargin = dp(12) }
-            }
-
-        fun refreshPreview() {
-            val color = current()
-            preview.background =
-                GradientDrawable().apply {
-                    cornerRadius = dp(6).toFloat()
-                    setColor(color)
-                    setStroke(2, SkRoles[SkRole.OUTLINE_VARIANT])
-                }
-            preview.text = ShiroikumaUi.toHex(color)
-            // readable hex on any colour: black text on light, white on dark
-            val luminance = Color.red(color) * 0.299 + Color.green(color) * 0.587 + Color.blue(color) * 0.114
-            preview.setTextColor(if (luminance > 128) 0xFF000000.toInt() else 0xFFFFFFFF.toInt())
+        SkColorPickerDialog(requireActivity(), SkRoles[role], getString(role.labelRes), hasOpacity = true) { color ->
+            // null is "Default": it resets this one role
+            SkRoles.set(role, color)
+            // every screen is rebuilt: upstream's layouts read the colours through the theme
+            requireActivity().recreate()
         }
-        refreshPreview()
-        // the hex reads black or white against its own swatch, not in a dialog role
-        ShiroikumaDialogs.keep(preview)
-
-        val container =
-            LinearLayout(context).apply {
-                orientation = LinearLayout.VERTICAL
-                setPadding(dp(24), dp(8), dp(24), 0)
-                addView(preview)
-                for ((index, label) in listOf("R", "G", "B", "A").withIndex()) {
-                    val valueText =
-                        TextView(context).apply {
-                            text = channels[index].toString()
-                            minWidth = dp(36)
-                            gravity = Gravity.END
-                        }
-                    val seekBar =
-                        SeekBar(context).apply {
-                            max = 255
-                            progress = channels[index]
-                            layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f)
-                            setOnSeekBarChangeListener(
-                                object : SeekBar.OnSeekBarChangeListener {
-                                    override fun onProgressChanged(
-                                        seekBar: SeekBar?,
-                                        progress: Int,
-                                        fromUser: Boolean,
-                                    ) {
-                                        channels[index] = progress
-                                        valueText.text = progress.toString()
-                                        refreshPreview()
-                                    }
-
-                                    override fun onStartTrackingTouch(seekBar: SeekBar?) {}
-
-                                    override fun onStopTrackingTouch(seekBar: SeekBar?) {}
-                                },
-                            )
-                        }
-                    addView(
-                        LinearLayout(context).apply {
-                            orientation = LinearLayout.HORIZONTAL
-                            gravity = Gravity.CENTER_VERTICAL
-                            addView(
-                                TextView(context).apply {
-                                    text = label
-                                    minWidth = dp(24)
-                                },
-                            )
-                            addView(seekBar)
-                            addView(valueText)
-                        },
-                    )
-                }
-            }
-
-        MaterialAlertDialogBuilder(context)
-            .setTitle(role.labelRes)
-            .setView(container)
-            .setPositiveButton(CommonR.string.dialog_ok) { _, _ ->
-                SkRoles.set(role, current())
-                // every screen is rebuilt: upstream's layouts read the colours through the theme
-                requireActivity().recreate()
-            }.setNeutralButton(R.string.sk_default) { _, _ ->
-                // "Default" resets this one role
-                SkRoles.set(role, null)
-                requireActivity().recreate()
-            }.setNegativeButton(CommonR.string.dialog_cancel, null)
-            .show()
     }
 
     companion object {

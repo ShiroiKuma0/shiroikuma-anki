@@ -17,6 +17,7 @@
     <string name="sk_section_drawer" maxLength="41">ナビゲーションドロワー</string>
     <string name="sk_section_study" maxLength="41">学習画面</string>
     <string name="sk_section_browser" maxLength="41">カードブラウザ</string>
+    <string name="sk_section_filters" maxLength="41">絞り込み</string>
     <string name="sk_section_settings" maxLength="41">設定画面</string>
     <string name="sk_section_sheets" maxLength="41">シートとメッセージ</string>
     <string name="sk_section_pages" maxLength="41">ウェブページ</string>
@@ -50,6 +51,32 @@
     <string name="sk_role_label_dialog_button_frame">ボタンの枠</string>
     <string name="sk_role_label_dialog_mark">チェックボックスとラジオボタン</string>
     <string name="sk_role_label_dialog_delete">削除するボタン</string>
+    <string name="sk_role_label_file_surround">ファイルダイアログの後ろ</string>
+    <string name="sk_role_label_file_ground">ファイルダイアログの地</string>
+    <string name="sk_role_label_file_frame">ファイルダイアログの枠</string>
+    <string name="sk_role_label_file_title">ファイルダイアログのタイトル</string>
+    <string name="sk_role_label_file_info">ファイルダイアログの説明</string>
+    <string name="sk_role_label_file_save">保存するとき</string>
+    <string name="sk_role_label_file_directory">ディレクトリ</string>
+    <string name="sk_role_label_file_open">ファイルを開くとき</string>
+    <string name="sk_role_label_file_box_frame">箱の枠</string>
+    <string name="sk_role_label_file_row_line">一覧の項目の間の線</string>
+    <string name="sk_role_label_file_grip">スクロールのつまみ</string>
+    <string name="sk_role_label_file_dim">選べないファイル</string>
+    <string name="sk_role_label_file_mark">選んだファイルの枠</string>
+    <string name="sk_role_label_file_tool">ツールのアイコン</string>
+    <string name="sk_role_label_file_divider">区切り線</string>
+    <string name="sk_role_label_file_name">ファイル名のアイコン</string>
+    <string name="sk_role_label_file_sign_name">検索：「名前」の記号</string>
+    <string name="sk_role_label_file_sign_regex">検索：「正規表現」の記号</string>
+    <string name="sk_role_label_file_help">検索：使い方のアイコン</string>
+    <string name="sk_role_label_file_warning">空き容量の警告</string>
+    <string name="sk_role_label_share_count">共有：件数の表示</string>
+    <string name="sk_role_label_share_count_ground">共有：件数の背景</string>
+    <string name="sk_role_label_share_grip">共有：スクロールのつまみ</string>
+    <string name="sk_role_label_share_line">共有：スクロールバーの線</string>
+    <string name="sk_role_label_share_tile">共有先の編集：アイコンと色見本の枠</string>
+    <string name="sk_role_label_share_caution">共有先の編集：保護された連絡先の注意</string>
     <string name="sk_role_label_switch_on">オン</string>
     <string name="sk_role_label_switch_off">オフ</string>
     <string name="sk_role_label_mark_on">選択中</string>
@@ -112,6 +139,31 @@
     <string name="sk_role_label_row_buried">延期中のカード</string>
     <string name="sk_role_label_row_duplicate">重複</string>
     <string name="sk_role_label_browser_divider">区切り線</string>
+    <string name="sk_role_label_filter_count_found">見つかった件数</string>
+    <string name="sk_role_label_filter_count_total">全体の件数</string>
+    <string name="sk_role_label_filter_base">開閉ボタン、「すべて」、「解除」</string>
+    <string name="sk_role_label_filter_badge_ground">開閉ボタンの数字の地</string>
+    <string name="sk_role_label_filter_badge_text">開閉ボタンの数字</string>
+    <string name="sk_role_label_filter_panel_frame">開いた部分の枠</string>
+    <string name="sk_role_label_filter_panel_ground">開いた部分の地</string>
+    <string name="sk_role_label_filter_help">説明の行</string>
+    <string name="sk_role_label_filter_drop_mark">運んだチップを置ける場所の印</string>
+    <string name="sk_role_label_search_kinds">種類：見出しと「すべて」</string>
+    <string name="sk_role_label_search_kind_pictures">画像</string>
+    <string name="sk_role_label_search_kind_videos">動画</string>
+    <string name="sk_role_label_search_kind_audio">音声</string>
+    <string name="sk_role_label_search_kind_documents">文書</string>
+    <string name="sk_role_label_search_kind_archives">アーカイブ</string>
+    <string name="sk_role_label_search_kind_apps">アプリ</string>
+    <string name="sk_role_label_search_kind_directories">ディレクトリ</string>
+    <string name="sk_role_label_search_kind_other">その他のファイル</string>
+    <string name="sk_role_label_search_codes">コード</string>
+    <string name="sk_role_label_search_years">年</string>
+    <string name="sk_role_label_search_tags">タグと「タグなし」</string>
+    <string name="sk_role_label_search_chip_text">タグのチップの文字</string>
+    <string name="sk_role_label_search_chip_count">結果の見出しの件数</string>
+    <string name="sk_role_label_search_group_text">結果のグループの見出し</string>
+    <string name="sk_role_label_search_group_icon">結果のグループのアイコン</string>
     <string name="sk_role_label_settings_title">タイトル</string>
     <string name="sk_role_label_settings_summary">説明文</string>
     <string name="sk_role_label_settings_icon">役割のないアイコン</string>

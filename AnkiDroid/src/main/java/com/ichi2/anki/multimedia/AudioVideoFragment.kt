@@ -30,6 +30,7 @@ import com.ichi2.anki.multimedia.AudioVideoFragment.MediaOption.AUDIO_CLIP
 import com.ichi2.anki.multimedia.AudioVideoFragment.MediaOption.VIDEO_CLIP
 import com.ichi2.anki.multimedia.MultimediaActivity.Companion.EXTRA_MEDIA_OPTIONS
 import com.ichi2.anki.multimedia.MultimediaUtils.createCachedFile
+import com.ichi2.anki.shiroikuma.file.SkFileActivity
 import com.ichi2.anki.utils.ext.sharedPrefs
 import com.ichi2.utils.ExceptionUtil.executeSafe
 import com.ichi2.utils.FileUtil
@@ -211,7 +212,9 @@ class AudioVideoFragment : MultimediaFragment(R.layout.fragment_audio_video) {
         // Only get openable files, to avoid virtual files issues with Android 7+
         intent.addCategory(Intent.CATEGORY_OPENABLE)
         val chooserPrompt = resources.getString(prompt)
-        pickMediaLauncher.launch(Intent.createChooser(intent, chooserPrompt))
+        // Fork: the one file dialog; the chooser is for Android's pickers only
+        val picker = SkFileActivity.over(requireContext(), intent, R.string.sk_file_what_media)
+        pickMediaLauncher.launch(if (picker === intent) Intent.createChooser(intent, chooserPrompt) else picker)
     }
 
     private fun handleMediaSelection(data: Intent) {

@@ -5,4 +5,6 @@
     <external-path path="." name="photos" />
     <external-files-path name="shared_decks" path="shared_decks" />
     <external-cache-path name="temp-photos" path="temp-photos" />
+    <!-- Fork: files opened with the one file dialog, on any storage (all files access) -->
+    <root-path name="picked" path="storage/" />
 </paths>

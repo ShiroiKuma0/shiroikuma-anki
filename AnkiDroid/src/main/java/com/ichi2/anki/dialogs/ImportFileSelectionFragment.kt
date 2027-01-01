@@ -16,9 +16,12 @@ import androidx.core.os.BundleCompat
 import androidx.fragment.app.DialogFragment
 import com.ichi2.anki.CollectionManager.TR
 import com.ichi2.anki.CommonString
+import com.ichi2.anki.R
 import com.ichi2.anki.common.analytics.Analytics
 import com.ichi2.anki.common.analytics.AnalyticsEvent.LinkClicked
 import com.ichi2.anki.common.analytics.LinkAction
+import com.ichi2.anki.shiroikuma.file.SkFileActivity
+import com.ichi2.anki.shiroikuma.file.SkFileKinds
 import com.ichi2.anki.snackbar.showSnackbar
 import com.ichi2.anki.utils.MimeTypeUtils
 import com.ichi2.utils.title
@@ -155,7 +158,15 @@ class ImportFileSelectionFragment : DialogFragment() {
             extraMimes: Array<String>? = null,
         ) {
             Timber.d("openImportFilePicker() delegating to file picker intent")
-            val intent = buildImportFilePickerIntent(multiple, mimeType, extraMimes)
+            // Fork: the one file dialog
+            val isText = fileType == ImportFileType.CSV
+            val intent =
+                SkFileActivity.over(
+                    activity,
+                    buildImportFilePickerIntent(multiple, mimeType, extraMimes),
+                    if (isText) R.string.sk_file_what_csv else R.string.sk_file_what_apkg,
+                    kinds = if (isText) null else SkFileKinds.DECK_PACKAGES,
+                )
 
             try {
                 if (

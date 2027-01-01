@@ -21,6 +21,7 @@ import com.ichi2.anki.deckpicker.BackgroundImage.FileSizeResult
 import com.ichi2.anki.launchCatchingTask
 import com.ichi2.anki.settings.Prefs
 import com.ichi2.anki.settings.enums.AppTheme
+import com.ichi2.anki.shiroikuma.file.SkFileContract
 import com.ichi2.anki.snackbar.showSnackbar
 import com.ichi2.anki.ui.internationalization.sentenceCase
 import com.ichi2.anki.utils.CollectionPreferences
@@ -173,7 +174,10 @@ class AppearanceSettingsFragment : SettingsFragment() {
     }
 
     private val backgroundImageResultLauncher =
-        registerForActivityResult(ActivityResultContracts.GetContent()) { selectedImage ->
+        registerForActivityResult(
+            // Fork: the one file dialog
+            SkFileContract(ActivityResultContracts.GetContent(), R.string.sk_file_what_background),
+        ) { selectedImage ->
             if (selectedImage == null) {
                 if (BackgroundImage.shouldBeShown(requireContext())) {
                     showRemoveBackgroundImageDialog()

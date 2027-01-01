@@ -28,7 +28,17 @@ class ShiroikumaAllFilesGateTest {
         canRequest: Boolean = true,
         granted: Boolean = false,
         skipped: Boolean = false,
-    ) = ShiroikumaAllFilesGate.needsGate(path, appRoots, sdk, canRequest, granted, skipped)
+        byHand: Boolean = false,
+    ) = ShiroikumaAllFilesGate.needsGate(path, appRoots, sdk, canRequest, granted, skipped, byHand)
+
+    @Test
+    fun `a start by hand asks wherever the collection is`() {
+        val path = "/storage/emulated/0/Android/data/shiroikuma.anki/files/AnkiDroid"
+        assertThat(needs(path, byHand = true), equalTo(true))
+        assertThat(needs(path, byHand = true, granted = true), equalTo(false))
+        assertThat(needs(path, byHand = true, skipped = true), equalTo(false))
+        assertThat("upstream asks for the place first", needs(null, byHand = true), equalTo(false))
+    }
 
     @Test
     fun `a restored install with its collection under 〇 is gated`() {

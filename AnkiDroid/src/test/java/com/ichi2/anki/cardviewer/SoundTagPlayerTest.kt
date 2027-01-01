@@ -24,7 +24,7 @@ class SoundTagPlayerTest : RobolectricTest() {
             ShadowMediaPlayer.setMediaInfoProvider { ShadowMediaPlayer.MediaInfo(1, 0) }
             val audioManager = appContext.getSystemService(AudioManager::class.java)
             shadowOf(audioManager).setNextFocusRequestResponse(AudioManager.AUDIOFOCUS_REQUEST_FAILED)
-            val player = SoundTagPlayer(soundUriBase = "file:///", videoPlayer = VideoPlayer { })
+            val player = SoundTagPlayer(soundUriBase = "file:///", videoPlayer = VideoPlayer())
 
             val exception =
                 assertFailsWith<MediaException> {

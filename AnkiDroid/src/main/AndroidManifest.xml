@@ -85,6 +85,23 @@
             <action android:name="android.intent.action.EDIT" />
             <data android:mimeType="image/*" />
         </intent>
+        <!-- Fork: the share dialog lists the apps that take a file, and the
+             destinations that sister apps offer (shiroikuma/share). -->
+        <intent>
+            <action android:name="android.intent.action.SEND" />
+            <data android:mimeType="*/*" />
+        </intent>
+        <intent>
+            <action android:name="shiroikuma.action.PICK_SHARE_DESTINATION" />
+        </intent>
+        <intent>
+            <action android:name="shiroikuma.action.SEND_TO_DESTINATION" />
+            <data android:mimeType="*/*" />
+        </intent>
+        <!-- Fork: any app's icon can stand on a pill of the share dialog. -->
+        <intent>
+            <action android:name="android.intent.action.MAIN" />
+        </intent>
         <!-- Fork: the two callers of the automation contract — 応用管理 backs
              this app up through the provider, 自由作業盤 drives the 保存復元
              batch through the receiver. BOTH are needed twice over: without
@@ -323,7 +340,23 @@
             />
         <activity
             android:name="com.ichi2.anki.shiroikuma.ShiroikumaAllFilesGateActivity"
+            android:configChanges="keyboard|keyboardHidden|orientation|screenLayout|screenSize|smallestScreenSize|density"
             android:exported="false"
+            android:theme="@style/Theme.Shiroikuma.FileDialog"
+            />
+        <activity
+            android:name="com.ichi2.anki.shiroikuma.file.SkFileActivity"
+            android:configChanges="keyboard|keyboardHidden|orientation|screenLayout|screenSize|smallestScreenSize|density"
+            android:exported="false"
+            android:theme="@style/Theme.Shiroikuma.FileDialog"
+            android:windowSoftInputMode="stateHidden|adjustResize"
+            />
+        <activity
+            android:name="com.ichi2.anki.shiroikuma.share.SkShareActivity"
+            android:configChanges="keyboard|keyboardHidden|orientation|screenLayout|screenSize|smallestScreenSize|density"
+            android:exported="false"
+            android:theme="@style/Theme.Shiroikuma.FileDialog"
+            android:windowSoftInputMode="stateHidden|adjustResize"
             />
         <activity
             android:name=".NoteTypeFieldEditor"

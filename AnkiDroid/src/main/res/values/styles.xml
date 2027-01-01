@@ -21,6 +21,13 @@
         <item name="android:windowSplashScreenAnimatedIcon" tools:targetApi="31">@mipmap/ic_launcher</item>
     </style>
 
+    <!-- Fork: the one file dialog (shiroikuma/file/SkFileActivity). The app behind it stays in
+         view, dimmed; its window reaches under the system bars and keeps clear of them itself -->
+    <style name="Theme.Shiroikuma.FileDialog" parent="Theme.AppCompat.Transparent.NoActionBar">
+        <item name="android:windowIsFloating">false</item>
+        <item name="android:windowIsTranslucent">true</item>
+    </style>
+
     <style name="Animation.Translucent" parent="@android:style/Animation.Translucent">
         <item name="android:windowEnterAnimation">@null</item>
         <item name="android:windowExitAnimation">@anim/translucent_exit</item>

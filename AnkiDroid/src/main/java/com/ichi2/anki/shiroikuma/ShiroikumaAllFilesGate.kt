@@ -2,96 +2,105 @@
 
 package com.ichi2.anki.shiroikuma
 
+import android.app.Dialog
 import android.content.Context
+import android.content.DialogInterface
 import android.content.Intent
-import android.graphics.Typeface
+import android.graphics.Color
 import android.os.Build
 import android.os.Bundle
-import android.os.Environment
 import android.provider.Settings
 import android.util.TypedValue
-import android.view.Gravity
-import android.view.ViewGroup
-import android.widget.Button
-import android.widget.LinearLayout
-import android.widget.ScrollView
-import android.widget.Space
-import android.widget.TextView
-import androidx.activity.addCallback
 import androidx.annotation.VisibleForTesting
+import androidx.core.graphics.drawable.toDrawable
 import androidx.core.net.toUri
+import androidx.core.widget.TextViewCompat
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.ichi2.anki.AnkiActivity
 import com.ichi2.anki.R
+import com.ichi2.anki.common.permissions.isExternalStorageManager
 import com.ichi2.anki.common.preferences.sharedPrefs
 import com.ichi2.anki.common.storage.CollectionHelper
-import com.ichi2.anki.shiroikuma.chrome.Pills
-import com.ichi2.anki.shiroikuma.chrome.SkRole
-import com.ichi2.anki.shiroikuma.chrome.SkRoles
+import com.ichi2.anki.shiroikuma.chrome.skDialogTitle
 import com.ichi2.utils.Permissions
 import timber.log.Timber
 import java.io.File
 
 /**
- * Fork: all-files access, asked for **before the deck list opens** — the
- * sister-app gate (reference: 書籍閲覧's `WhiteBearAllFilesGate`).
+ * Fork: all-files access, asked for at the start of the app (the global
+ * black-yellow-theme skill, "All files access is requested at the start").
  *
- * ## Why this exists (白い熊, 2026-09-27)
+ * ## When it asks
  *
- * A restored install is the case this is for. 応用管理 reinstalls the APK and
- * the automation import hands back every setting, the collection location
- * (`deckPath`, under `〇/`) included, and the collection itself never left
- * shared storage. What does **not** come back is permission: to the framework
- * the reinstall is a new app, so all-files access is off — and a 応用管理
- * restore may even revoke a grant it finds. Everything therefore points at the
- * right collection and nothing can read it, which is the most misleading state
- * this app can be in: it looks restored and is not.
+ * - **At every start by hand** ([startedByHand]) while the grant is missing,
+ *   wherever the collection is: the file dialog needs the access too.
+ * - **Whenever the collection is on shared storage** and the grant is missing,
+ *   however the deck list was reached. That is the state a restored install
+ *   opens in (白い熊, 2026-09-27): the settings are back, `deckPath` included,
+ *   the collection never left, and only the permission is gone. Everything
+ *   looks restored and no deck can be read.
  *
- * Upstream does ask too (`PermissionsActivity`), but only when its own storage
- * policy concludes that it should, and on a screen with no way past. This gate
- * asks on one plain condition — the collection is on shared storage and the
- * grant is missing — and says why in terms of *this* situation.
+ * It comes before the collection is looked at. Upstream's introduction and its
+ * own question where to keep the collection come first; this one waits for them.
  *
- * ## Why it can still be skipped
+ * ## Why it can be skipped
  *
  * A permission screen with no way past can make the app unopenable on a ROM
- * that will not grant it. So "Not now" is there, deliberately quiet, and lasts
- * for this process only: it is not remembered, and the next start asks again.
- * A skip also stands in for upstream's own unskippable screen, so the app
- * opens on its "collection folder inaccessible" dialog, from which the path
- * can be changed. Nothing is opened or created: startup stops at the failed
+ * that will not grant it. "Not now" lasts until the next start by hand and is
+ * never stored. A skip also stands in for upstream's own unskippable screen, so
+ * the app opens on its "directory inaccessible" dialog, from which the path can
+ * be changed. Nothing is opened or created: startup stops at the failed
  * directory check, before any collection is touched.
  */
 object ShiroikumaAllFilesGate {
-    /** "Not now" for the lifetime of this process; never persisted. */
+    /** "Not now", until the next start by hand; never persisted. */
     @Volatile
     var skippedThisLaunch = false
         private set
 
-    /** Whether to show the gate now, on this device. */
+    /** The app was started from the launcher, and this start has not asked yet. */
+    @Volatile
+    private var isAskDue = false
+
+    /** The request is on the screen: a deck list recreated under it must not open a second one. */
+    @Volatile
+    var isShowing = false
+        internal set
+
+    /** A start from the launcher: it asks again, whatever the last one was told. */
+    fun startedByHand() {
+        skippedThisLaunch = false
+        isAskDue = true
+    }
+
+    /** Whether this build and platform have the access at all. */
+    fun canRequest(context: Context): Boolean =
+        Build.VERSION.SDK_INT >= Build.VERSION_CODES.R && Permissions.canManageExternalStorage(context)
+
+    fun isGranted(): Boolean = Build.VERSION.SDK_INT >= Build.VERSION_CODES.R && isExternalStorageManager()
+
+    /** Whether to ask now, on this device. */
     fun needsGate(context: Context): Boolean {
         // the cheap answers first: the platform is only asked once there is
         // something to ask it about (and Robolectric cannot answer it at all)
-        if (skippedThisLaunch ||
-            Build.VERSION.SDK_INT < Build.VERSION_CODES.R ||
-            !Permissions.canManageExternalStorage(context)
-        ) {
-            return false
-        }
+        if (skippedThisLaunch || !canRequest(context)) return false
         return needsGate(
             collectionPath = context.sharedPrefs().getString(CollectionHelper.PREF_COLLECTION_PATH, null),
             appPrivateRoots = appPrivateRoots(context),
             sdk = Build.VERSION.SDK_INT,
             canRequest = true,
-            granted = Environment.isExternalStorageManager(),
+            granted = isGranted(),
             skipped = false,
+            byHand = isAskDue,
         )
     }
 
     /**
      * The decision, free of the platform. No path at all is upstream's first
-     * run (its own setup flow picks one); an app-private path needs no
-     * permission; and there is nothing to ask for before Android 11 or in a
-     * flavor that does not declare `MANAGE_EXTERNAL_STORAGE`.
+     * run: its own set-up asks first, and this comes after it. An app-private
+     * collection needs no permission itself, so only a start by hand asks. There
+     * is nothing to ask for before Android 11 or in a flavor that does not
+     * declare `MANAGE_EXTERNAL_STORAGE`.
      */
     @VisibleForTesting
     fun needsGate(
@@ -101,9 +110,11 @@ object ShiroikumaAllFilesGate {
         canRequest: Boolean,
         granted: Boolean,
         skipped: Boolean,
+        byHand: Boolean,
     ): Boolean {
         if (skipped || granted || !canRequest || sdk < Build.VERSION_CODES.R) return false
         if (collectionPath.isNullOrEmpty()) return false
+        if (byHand) return true
         val path = File(collectionPath).absoluteFile.normalize()
         return appPrivateRoots.none { path.startsWith(it.absoluteFile.normalize()) }
     }
@@ -122,54 +133,103 @@ object ShiroikumaAllFilesGate {
         }
 
     fun skip() {
-        Timber.i("all-files gate: skipped for this launch")
+        Timber.i("all-files gate: skipped for this start")
         skippedThisLaunch = true
+        isAskDue = false
     }
 
     /**
      * The per-app page first, the global list as a fallback: EMUI has been
      * known to refuse the targeted intent, and a button that does nothing is
      * worse than one extra tap.
+     *
+     * @return whether a page opened
      */
-    fun openAllFilesAccessSettings(context: Context) {
-        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R) return
+    fun openAllFilesAccessSettings(context: Context): Boolean {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R) return false
         val direct =
             Intent(
                 Settings.ACTION_MANAGE_APP_ALL_FILES_ACCESS_PERMISSION,
                 "package:${context.packageName}".toUri(),
             )
-        runCatching { context.startActivity(direct) }.onFailure {
-            Timber.w(it, "all-files gate: per-app page refused; opening the list")
-            runCatching { context.startActivity(Intent(Settings.ACTION_MANAGE_ALL_FILES_ACCESS_PERMISSION)) }
-                .onFailure { e -> Timber.w(e, "all-files gate: no settings page at all") }
-        }
+        return runCatching { context.startActivity(direct) }
+            .recoverCatching {
+                Timber.w(it, "all-files gate: per-app page refused; opening the list")
+                context.startActivity(Intent(Settings.ACTION_MANAGE_ALL_FILES_ACCESS_PERMISSION))
+            }.onFailure { Timber.w(it, "all-files gate: no settings page at all") }
+            .isSuccess
     }
 }
 
 /**
- * The gate's screen: the theme's ground and text from their roles, outlined pills — "Not now" left,
- * "Grant access" right. It closes itself on the resume that finds the grant
- * given, since coming back from Settings is the only sign of it.
+ * The request: a dialog over the deck list, on a transparent screen of its own
+ * so that it outlives the folding of the phone. "Grant" opens Android's page;
+ * back from there the app goes on, with the access or without it.
  */
 class ShiroikumaAllFilesGateActivity : AnkiActivity() {
+    private var dialog: Dialog? = null
+
+    /** Android's page was opened: the next resume is the way back from it. */
+    private var isPageOpened = false
+
     override fun onCreate(savedInstanceState: Bundle?) {
         if (showedActivityFailedScreen(savedInstanceState)) {
             return
         }
         super.onCreate(savedInstanceState)
-        setContentView(buildContent())
-        // back is a skip: a gate the system back gesture cannot leave is the
-        // unopenable app the skip exists to prevent
-        onBackPressedDispatcher.addCallback(this) { skipAndClose() }
+        ShiroikumaAllFilesGate.isShowing = true
+        window.setBackgroundDrawable(Color.TRANSPARENT.toDrawable())
+        isPageOpened = savedInstanceState?.getBoolean(STATE_PAGE_OPENED) ?: false
+        // on one line, also with a large system font
+        val title =
+            skDialogTitle(this, R.string.sk_all_files_gate_title, R.drawable.sk_ic_directory).apply {
+                maxLines = 1
+                TextViewCompat.setAutoSizeTextTypeUniformWithConfiguration(this, 12, 20, 1, TypedValue.COMPLEX_UNIT_SP)
+            }
+        dialog =
+            MaterialAlertDialogBuilder(this)
+                .setCustomTitle(title)
+                .setMessage(R.string.sk_all_files_gate_body)
+                .setPositiveButton(R.string.sk_all_files_gate_grant, null)
+                .setNegativeButton(R.string.sk_all_files_gate_skip) { _, _ -> skipAndClose() }
+                .setOnCancelListener { skipAndClose() }
+                .create()
+                .apply {
+                    setCanceledOnTouchOutside(false)
+                    show()
+                    // not through the builder, which would close the dialog under Android's page
+                    getButton(DialogInterface.BUTTON_POSITIVE).setOnClickListener {
+                        isPageOpened = ShiroikumaAllFilesGate.openAllFilesAccessSettings(context)
+                    }
+                }
     }
 
     override fun onResume() {
         super.onResume()
-        if (!ShiroikumaAllFilesGate.needsGate(this)) {
-            Timber.i("all-files gate: access granted")
-            setResult(RESULT_OK)
-            finish()
+        when {
+            !ShiroikumaAllFilesGate.canRequest(this) || ShiroikumaAllFilesGate.isGranted() -> {
+                Timber.i("all-files gate: access granted")
+                setResult(RESULT_OK)
+                finish()
+            }
+            isPageOpened -> skipAndClose()
         }
+    }
+
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        outState.putBoolean(STATE_PAGE_OPENED, isPageOpened)
+    }
+
+    override fun finish() {
+        ShiroikumaAllFilesGate.isShowing = false
+        super.finish()
+    }
+
+    override fun onDestroy() {
+        dialog?.dismiss()
+        if (isFinishing) ShiroikumaAllFilesGate.isShowing = false
+        super.onDestroy()
     }
 
     private fun skipAndClose() {
@@ -178,78 +238,9 @@ class ShiroikumaAllFilesGateActivity : AnkiActivity() {
         finish()
     }
 
-    private fun dp(value: Int) = (value * resources.displayMetrics.density).toInt()
-
-    private fun buildContent(): ScrollView {
-        val path = sharedPrefs().getString(CollectionHelper.PREF_COLLECTION_PATH, null).orEmpty()
-        val column =
-            LinearLayout(this).apply {
-                orientation = LinearLayout.VERTICAL
-                gravity = Gravity.CENTER_HORIZONTAL
-                setPadding(dp(28), dp(48), dp(28), dp(32))
-            }
-        column.addView(
-            text(getString(R.string.sk_all_files_gate_title), 22f, bold = true),
-        )
-        column.addView(space(16))
-        column.addView(text(getString(R.string.sk_all_files_gate_body), 16f))
-        column.addView(space(12))
-        column.addView(text(path, 14f).apply { setTextColor(SkRoles[SkRole.NOTE]) })
-        column.addView(space(28))
-        column.addView(
-            LinearLayout(this).apply {
-                orientation = LinearLayout.HORIZONTAL
-                gravity = Gravity.CENTER_VERTICAL
-                addView(pill(getString(R.string.sk_all_files_gate_skip)) { skipAndClose() })
-                addView(Space(context), LinearLayout.LayoutParams(0, 0, 1f))
-                addView(
-                    pill(getString(R.string.sk_all_files_gate_grant), main = true) {
-                        ShiroikumaAllFilesGate.openAllFilesAccessSettings(this@ShiroikumaAllFilesGateActivity)
-                    },
-                )
-            },
-            LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT),
-        )
-        return ScrollView(this).apply {
-            setBackgroundColor(SkRoles[SkRole.BACKGROUND])
-            isFillViewport = true
-            fitsSystemWindows = true
-            addView(column)
-        }
-    }
-
-    private fun text(
-        value: String,
-        sizeSp: Float,
-        bold: Boolean = false,
-    ) = TextView(this).apply {
-        text = value
-        setTextColor(SkRoles[SkRole.TEXT])
-        setTextSize(TypedValue.COMPLEX_UNIT_SP, sizeSp)
-        if (bold) setTypeface(typeface, Typeface.BOLD)
-        layoutParams = LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT)
-    }
-
-    private fun space(heightDp: Int) =
-        Space(this).apply {
-            layoutParams = LinearLayout.LayoutParams(0, dp(heightDp))
-        }
-
-    /** An outlined pill, never filled; [main] is the one action the screen is for */
-    private fun pill(
-        label: String,
-        main: Boolean = false,
-        onClick: () -> Unit,
-    ): Button =
-        Button(this).apply {
-            text = label
-            Pills.style(this, main = main)
-            setTextColor(SkRoles[SkRole.PILL_TEXT])
-            setPadding(dp(20), dp(8), dp(20), dp(8))
-            setOnClickListener { onClick() }
-        }
-
     companion object {
+        private const val STATE_PAGE_OPENED = "sk_page_opened"
+
         fun getIntent(context: Context) = Intent(context, ShiroikumaAllFilesGateActivity::class.java)
     }
 }

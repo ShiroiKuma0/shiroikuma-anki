@@ -94,6 +94,8 @@ import com.ichi2.anki.libanki.Collection
 import com.ichi2.anki.receiver.ExportSharedReceiver
 import com.ichi2.anki.receiver.SdCardReceiver
 import com.ichi2.anki.settings.Prefs
+import com.ichi2.anki.shiroikuma.file.SkFileActivity
+import com.ichi2.anki.shiroikuma.share.SkShareActivity
 import com.ichi2.anki.snackbar.showSnackbar
 import com.ichi2.anki.utils.ViewModelSavedStateHandle
 import com.ichi2.anki.utils.ext.requireString
@@ -717,12 +719,13 @@ open class AnkiActivity(
                     addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_GRANT_WRITE_URI_PERMISSION)
                 }
         val shareFileIntent =
-            Intent.createChooser(
+            // Fork: our own share dialog
+            SkShareActivity.chooser(
+                this,
                 sendIntent,
-                getString(CommonString.export_share_title),
                 ExportSharedReceiver.getIntentSender(this, attachment),
             )
-        if (shareFileIntent.resolveActivity(packageManager) != null) {
+        if (sendIntent.resolveActivity(packageManager) != null) {
             startActivity(shareFileIntent)
         } else {
             // Try to save it?
@@ -753,7 +756,8 @@ open class AnkiActivity(
                 putExtra("android.content.extra.SHOW_FILESIZE", true)
             }
         try {
-            saveFileLauncher.launch(saveIntent)
+            // Fork: the one file dialog
+            saveFileLauncher.launch(SkFileActivity.over(this, saveIntent, R.string.sk_file_what_apkg_export))
         } catch (ex: ActivityNotFoundException) {
             Timber.w(ex, "No activity found to handle saveExportFile request")
             showSnackbar(CommonString.activity_start_failed)

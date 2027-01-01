@@ -1199,11 +1199,13 @@ open class DeckPicker :
     private fun handleStartup() {
         val context = appContext
 
-        // Fork: all-files access before the collection is looked at — the
-        // state a restored install opens in. See ShiroikumaAllFilesGate.
+        // Fork: all-files access, asked for at the start and before the
+        // collection is looked at. See ShiroikumaAllFilesGate.
         if (ShiroikumaAllFilesGate.needsGate(context)) {
-            Timber.i("DeckPicker: all-files gate shown")
-            permissionScreenLauncher.launch(ShiroikumaAllFilesGateActivity.getIntent(this))
+            if (!ShiroikumaAllFilesGate.isShowing) {
+                Timber.i("DeckPicker: all-files gate shown")
+                permissionScreenLauncher.launch(ShiroikumaAllFilesGateActivity.getIntent(this))
+            }
             return
         }
 
@@ -1675,7 +1677,9 @@ open class DeckPicker :
         // As `loadDeckCounts` is cancelled in `migrate()`
         val message = dialogHandler.popMessage()
         super.onResume()
-        if (navDrawerIsReady() && hasCollectionStoragePermissions()) {
+        // Fork: not under the all-files request, whose answer recreates this screen: the
+        // sync after a login would ask for the notification permission over it
+        if (navDrawerIsReady() && hasCollectionStoragePermissions() && !ShiroikumaAllFilesGate.needsGate(this)) {
             refreshState()
         }
         viewModel.onScreenResumed()

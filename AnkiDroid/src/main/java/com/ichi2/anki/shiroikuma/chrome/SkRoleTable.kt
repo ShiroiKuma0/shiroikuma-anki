@@ -34,6 +34,7 @@ enum class SkSection(
     DRAWER("drawer", R.string.sk_section_drawer, SkIcons.Icon.LEFT, SkSectionKind.FRAME),
     STUDY("study", R.string.sk_section_study, SkIcons.Icon.PLAY, SkSectionKind.BASE),
     BROWSER("browser", R.string.sk_section_browser, SkIcons.Icon.EYE, SkSectionKind.FRAME),
+    FILTERS("filters", R.string.sk_section_filters, SkIcons.Icon.FILTER, SkSectionKind.CONTROLS),
     SETTINGS("settings", R.string.sk_section_settings, SkIcons.Icon.SLIDERS, SkSectionKind.BASE),
     SHEETS("sheets", R.string.sk_section_sheets, SkIcons.Icon.INFO, SkSectionKind.FLASH),
     PAGES("pages", R.string.sk_section_pages, SkIcons.Icon.CODE, SkSectionKind.WORDS),
@@ -89,6 +90,37 @@ enum class SkRole(
     ),
     DIALOG_MARK("sk_dialog_mark", SkSection.DIALOGS, R.string.sk_role_label_dialog_mark, R.color.sk_role_dialog_mark),
     DIALOG_DELETE("sk_dialog_delete", SkSection.DIALOGS, R.string.sk_role_label_dialog_delete, R.color.sk_role_dialog_delete),
+    FILE_SURROUND("sk_file_surround", SkSection.DIALOGS, R.string.sk_role_label_file_surround, R.color.sk_role_file_surround),
+    FILE_GROUND("sk_file_ground", SkSection.DIALOGS, R.string.sk_role_label_file_ground, R.color.sk_role_file_ground),
+    FILE_FRAME("sk_file_frame", SkSection.DIALOGS, R.string.sk_role_label_file_frame, R.color.sk_role_file_frame),
+    FILE_TITLE("sk_file_title", SkSection.DIALOGS, R.string.sk_role_label_file_title, R.color.sk_role_file_title),
+    FILE_INFO("sk_file_info", SkSection.DIALOGS, R.string.sk_role_label_file_info, R.color.sk_role_file_info),
+    FILE_SAVE("sk_file_save", SkSection.DIALOGS, R.string.sk_role_label_file_save, R.color.sk_role_file_save),
+    FILE_DIRECTORY("sk_file_directory", SkSection.DIALOGS, R.string.sk_role_label_file_directory, R.color.sk_role_file_directory),
+    FILE_OPEN("sk_file_open", SkSection.DIALOGS, R.string.sk_role_label_file_open, R.color.sk_role_file_open),
+    FILE_BOX_FRAME("sk_file_box_frame", SkSection.DIALOGS, R.string.sk_role_label_file_box_frame, R.color.sk_role_file_box_frame),
+    FILE_ROW_LINE("sk_file_row_line", SkSection.DIALOGS, R.string.sk_role_label_file_row_line, R.color.sk_role_file_row_line),
+    FILE_GRIP("sk_file_grip", SkSection.DIALOGS, R.string.sk_role_label_file_grip, R.color.sk_role_file_grip),
+    FILE_DIM("sk_file_dim", SkSection.DIALOGS, R.string.sk_role_label_file_dim, R.color.sk_role_file_dim),
+    FILE_MARK("sk_file_mark", SkSection.DIALOGS, R.string.sk_role_label_file_mark, R.color.sk_role_file_mark),
+    FILE_TOOL("sk_file_tool", SkSection.DIALOGS, R.string.sk_role_label_file_tool, R.color.sk_role_file_tool),
+    FILE_DIVIDER("sk_file_divider", SkSection.DIALOGS, R.string.sk_role_label_file_divider, R.color.sk_role_file_divider),
+    FILE_NAME("sk_file_name", SkSection.DIALOGS, R.string.sk_role_label_file_name, R.color.sk_role_file_name),
+    FILE_SIGN_NAME("sk_file_sign_name", SkSection.DIALOGS, R.string.sk_role_label_file_sign_name, R.color.sk_role_file_sign_name),
+    FILE_SIGN_REGEX("sk_file_sign_regex", SkSection.DIALOGS, R.string.sk_role_label_file_sign_regex, R.color.sk_role_file_sign_regex),
+    FILE_HELP("sk_file_help", SkSection.DIALOGS, R.string.sk_role_label_file_help, R.color.sk_role_file_help),
+    FILE_WARNING("sk_file_warning", SkSection.DIALOGS, R.string.sk_role_label_file_warning, R.color.sk_role_file_warning),
+    SHARE_COUNT("sk_share_count", SkSection.DIALOGS, R.string.sk_role_label_share_count, R.color.sk_role_share_count),
+    SHARE_COUNT_GROUND(
+        "sk_share_count_ground",
+        SkSection.DIALOGS,
+        R.string.sk_role_label_share_count_ground,
+        R.color.sk_role_share_count_ground,
+    ),
+    SHARE_GRIP("sk_share_grip", SkSection.DIALOGS, R.string.sk_role_label_share_grip, R.color.sk_role_share_grip),
+    SHARE_LINE("sk_share_line", SkSection.DIALOGS, R.string.sk_role_label_share_line, R.color.sk_role_share_line),
+    SHARE_TILE("sk_share_tile", SkSection.DIALOGS, R.string.sk_role_label_share_tile, R.color.sk_role_share_tile),
+    SHARE_CAUTION("sk_share_caution", SkSection.DIALOGS, R.string.sk_role_label_share_caution, R.color.sk_role_share_caution),
     SWITCH_ON("sk_settings_toggle_color", SkSection.SWITCHES, R.string.sk_role_label_switch_on, R.color.sk_role_switch_on),
     SWITCH_OFF("sk_switch_off", SkSection.SWITCHES, R.string.sk_role_label_switch_off, R.color.sk_role_switch_off),
     MARK_ON("sk_mark_on", SkSection.MARKS, R.string.sk_role_label_mark_on, R.color.sk_role_mark_on),
@@ -181,6 +213,111 @@ enum class SkRole(
     ROW_BURIED("sk_row_buried", SkSection.BROWSER, R.string.sk_role_label_row_buried, R.color.sk_role_row_buried),
     ROW_DUPLICATE("sk_row_duplicate", SkSection.BROWSER, R.string.sk_role_label_row_duplicate, R.color.sk_role_row_duplicate),
     BROWSER_DIVIDER("sk_browser_divider", SkSection.BROWSER, R.string.sk_role_label_browser_divider, R.color.sk_role_browser_divider),
+    FILTER_COUNT_FOUND(
+        "sk_filter_count_found",
+        SkSection.FILTERS,
+        R.string.sk_role_label_filter_count_found,
+        R.color.sk_role_filter_count_found,
+    ),
+    FILTER_COUNT_TOTAL(
+        "sk_filter_count_total",
+        SkSection.FILTERS,
+        R.string.sk_role_label_filter_count_total,
+        R.color.sk_role_filter_count_total,
+    ),
+    FILTER_BASE("sk_filter_base", SkSection.FILTERS, R.string.sk_role_label_filter_base, R.color.sk_role_filter_base),
+    FILTER_BADGE_GROUND(
+        "sk_filter_badge_ground",
+        SkSection.FILTERS,
+        R.string.sk_role_label_filter_badge_ground,
+        R.color.sk_role_filter_badge_ground,
+    ),
+    FILTER_BADGE_TEXT(
+        "sk_filter_badge_text",
+        SkSection.FILTERS,
+        R.string.sk_role_label_filter_badge_text,
+        R.color.sk_role_filter_badge_text,
+    ),
+    FILTER_PANEL_FRAME(
+        "sk_filter_panel_frame",
+        SkSection.FILTERS,
+        R.string.sk_role_label_filter_panel_frame,
+        R.color.sk_role_filter_panel_frame,
+    ),
+    FILTER_PANEL_GROUND(
+        "sk_filter_panel_ground",
+        SkSection.FILTERS,
+        R.string.sk_role_label_filter_panel_ground,
+        R.color.sk_role_filter_panel_ground,
+    ),
+    FILTER_HELP("sk_filter_help", SkSection.FILTERS, R.string.sk_role_label_filter_help, R.color.sk_role_filter_help),
+    FILTER_DROP_MARK("sk_filter_drop_mark", SkSection.FILTERS, R.string.sk_role_label_filter_drop_mark, R.color.sk_role_filter_drop_mark),
+    SEARCH_KINDS("sk_search_kinds", SkSection.FILTERS, R.string.sk_role_label_search_kinds, R.color.sk_role_search_kinds),
+    SEARCH_KIND_PICTURES(
+        "sk_search_kind_pictures",
+        SkSection.FILTERS,
+        R.string.sk_role_label_search_kind_pictures,
+        R.color.sk_role_search_kind_pictures,
+    ),
+    SEARCH_KIND_VIDEOS(
+        "sk_search_kind_videos",
+        SkSection.FILTERS,
+        R.string.sk_role_label_search_kind_videos,
+        R.color.sk_role_search_kind_videos,
+    ),
+    SEARCH_KIND_AUDIO(
+        "sk_search_kind_audio",
+        SkSection.FILTERS,
+        R.string.sk_role_label_search_kind_audio,
+        R.color.sk_role_search_kind_audio,
+    ),
+    SEARCH_KIND_DOCUMENTS(
+        "sk_search_kind_documents",
+        SkSection.FILTERS,
+        R.string.sk_role_label_search_kind_documents,
+        R.color.sk_role_search_kind_documents,
+    ),
+    SEARCH_KIND_ARCHIVES(
+        "sk_search_kind_archives",
+        SkSection.FILTERS,
+        R.string.sk_role_label_search_kind_archives,
+        R.color.sk_role_search_kind_archives,
+    ),
+    SEARCH_KIND_APPS("sk_search_kind_apps", SkSection.FILTERS, R.string.sk_role_label_search_kind_apps, R.color.sk_role_search_kind_apps),
+    SEARCH_KIND_DIRECTORIES(
+        "sk_search_kind_directories",
+        SkSection.FILTERS,
+        R.string.sk_role_label_search_kind_directories,
+        R.color.sk_role_search_kind_directories,
+    ),
+    SEARCH_KIND_OTHER(
+        "sk_search_kind_other",
+        SkSection.FILTERS,
+        R.string.sk_role_label_search_kind_other,
+        R.color.sk_role_search_kind_other,
+    ),
+    SEARCH_CODES("sk_search_codes", SkSection.FILTERS, R.string.sk_role_label_search_codes, R.color.sk_role_search_codes),
+    SEARCH_YEARS("sk_search_years", SkSection.FILTERS, R.string.sk_role_label_search_years, R.color.sk_role_search_years),
+    SEARCH_TAGS("sk_search_tags", SkSection.FILTERS, R.string.sk_role_label_search_tags, R.color.sk_role_search_tags),
+    SEARCH_CHIP_TEXT("sk_search_chip_text", SkSection.FILTERS, R.string.sk_role_label_search_chip_text, R.color.sk_role_search_chip_text),
+    SEARCH_CHIP_COUNT(
+        "sk_search_chip_count",
+        SkSection.FILTERS,
+        R.string.sk_role_label_search_chip_count,
+        R.color.sk_role_search_chip_count,
+    ),
+    SEARCH_GROUP_TEXT(
+        "sk_search_group_text",
+        SkSection.FILTERS,
+        R.string.sk_role_label_search_group_text,
+        R.color.sk_role_search_group_text,
+    ),
+    SEARCH_GROUP_ICON(
+        "sk_search_group_icon",
+        SkSection.FILTERS,
+        R.string.sk_role_label_search_group_icon,
+        R.color.sk_role_search_group_icon,
+    ),
     SETTINGS_TITLE("sk_settings_title_color", SkSection.SETTINGS, R.string.sk_role_label_settings_title, R.color.sk_role_settings_title),
     SETTINGS_SUMMARY(
         "sk_settings_summary_color",
@@ -262,6 +399,32 @@ internal fun skRoleDefault(
         SkRole.DIALOG_BUTTON_FRAME -> of(SkRole.PILL_FRAME)
         SkRole.DIALOG_MARK -> of(SkRole.MARK_ON)
         SkRole.DIALOG_DELETE -> of(SkRole.DELETE)
+        SkRole.FILE_SURROUND -> alpha(of(SkRole.BACKGROUND), 0.7f)
+        SkRole.FILE_GROUND -> of(SkRole.BACKGROUND)
+        SkRole.FILE_FRAME -> of(SkRole.ACCENT)
+        SkRole.FILE_TITLE -> of(SkRole.TEXT)
+        SkRole.FILE_INFO -> of(SkRole.NOTE)
+        SkRole.FILE_SAVE -> 0xFFFF8000.toInt()
+        SkRole.FILE_DIRECTORY -> 0xFF0066FF.toInt()
+        SkRole.FILE_OPEN -> 0xFF00B0FF.toInt()
+        SkRole.FILE_BOX_FRAME -> mix(0.7f)
+        SkRole.FILE_ROW_LINE -> mix(0.3f)
+        SkRole.FILE_GRIP -> of(SkRole.ACCENT)
+        SkRole.FILE_DIM -> mix(0.55f)
+        SkRole.FILE_MARK -> of(SkRole.ACCENT)
+        SkRole.FILE_TOOL -> of(SkRole.ACCENT)
+        SkRole.FILE_DIVIDER -> mix(0.7f)
+        SkRole.FILE_NAME -> 0xFF00B0FF.toInt()
+        SkRole.FILE_SIGN_NAME -> 0xFFFF3D7F.toInt()
+        SkRole.FILE_SIGN_REGEX -> 0xFFFF8000.toInt()
+        SkRole.FILE_HELP -> 0xFF0066FF.toInt()
+        SkRole.FILE_WARNING -> of(SkRole.ERROR)
+        SkRole.SHARE_COUNT -> 0xFFC8C800.toInt()
+        SkRole.SHARE_COUNT_GROUND -> of(SkRole.DIALOG_GROUND)
+        SkRole.SHARE_GRIP -> of(SkRole.ACCENT)
+        SkRole.SHARE_LINE -> mix(0.2f)
+        SkRole.SHARE_TILE -> mix(0.55f)
+        SkRole.SHARE_CAUTION -> 0xFFFF8000.toInt()
         SkRole.SWITCH_ON -> of(SkRole.ACCENT)
         SkRole.SWITCH_OFF -> mix(0.55f)
         SkRole.MARK_ON -> of(SkRole.ACCENT)
@@ -324,6 +487,31 @@ internal fun skRoleDefault(
         SkRole.ROW_BURIED -> 0xFF424242.toInt()
         SkRole.ROW_DUPLICATE -> 0xFF885555.toInt()
         SkRole.BROWSER_DIVIDER -> of(SkRole.LIST_DIVIDER)
+        SkRole.FILTER_COUNT_FOUND -> of(SkRole.ACCENT)
+        SkRole.FILTER_COUNT_TOTAL -> of(SkRole.NOTE)
+        SkRole.FILTER_BASE -> of(SkRole.ACCENT)
+        SkRole.FILTER_BADGE_GROUND -> of(SkRole.ACCENT)
+        SkRole.FILTER_BADGE_TEXT -> of(SkRole.BACKGROUND)
+        SkRole.FILTER_PANEL_FRAME -> of(SkRole.ACCENT)
+        SkRole.FILTER_PANEL_GROUND -> of(SkRole.BACKGROUND)
+        SkRole.FILTER_HELP -> of(SkRole.NOTE)
+        SkRole.FILTER_DROP_MARK -> of(SkRole.ACCENT)
+        SkRole.SEARCH_KINDS -> 0xFF0066FF.toInt()
+        SkRole.SEARCH_KIND_PICTURES -> 0xFF00B0FF.toInt()
+        SkRole.SEARCH_KIND_VIDEOS -> 0xFFFF3D7F.toInt()
+        SkRole.SEARCH_KIND_AUDIO -> 0xFFFF8000.toInt()
+        SkRole.SEARCH_KIND_DOCUMENTS -> of(SkRole.ACCENT)
+        SkRole.SEARCH_KIND_ARCHIVES -> mix(0.55f)
+        SkRole.SEARCH_KIND_APPS -> 0xFFFF0000.toInt()
+        SkRole.SEARCH_KIND_DIRECTORIES -> 0xFFFFFFFF.toInt()
+        SkRole.SEARCH_KIND_OTHER -> 0xFF9E9E9E.toInt()
+        SkRole.SEARCH_CODES -> of(SkRole.ACCENT)
+        SkRole.SEARCH_YEARS -> 0xFFFF8000.toInt()
+        SkRole.SEARCH_TAGS -> 0xFF00B0FF.toInt()
+        SkRole.SEARCH_CHIP_TEXT -> of(SkRole.TEXT)
+        SkRole.SEARCH_CHIP_COUNT -> of(SkRole.NOTE)
+        SkRole.SEARCH_GROUP_TEXT -> of(SkRole.ACCENT)
+        SkRole.SEARCH_GROUP_ICON -> 0xFF0066FF.toInt()
         SkRole.SETTINGS_TITLE -> of(SkRole.TEXT)
         SkRole.SETTINGS_SUMMARY -> of(SkRole.NOTE)
         SkRole.SETTINGS_ICON -> of(SkRole.ACCENT)

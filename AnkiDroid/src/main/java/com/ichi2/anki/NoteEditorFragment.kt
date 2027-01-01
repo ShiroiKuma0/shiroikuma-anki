@@ -157,6 +157,7 @@ import com.ichi2.anki.servicelayer.LanguageHintService.languageHint
 import com.ichi2.anki.servicelayer.NoteService
 import com.ichi2.anki.servicelayer.NoteService.convertToHtmlNewline
 import com.ichi2.anki.settings.Prefs
+import com.ichi2.anki.shiroikuma.file.SkFileContract
 import com.ichi2.anki.snackbar.BaseSnackbarBuilderProvider
 import com.ichi2.anki.snackbar.SnackbarBuilder
 import com.ichi2.anki.snackbar.showSnackbar
@@ -408,7 +409,8 @@ class NoteEditorFragment :
 
     private val ioEditorLauncher =
         registerForActivityResult(
-            ActivityResultContracts.GetContent(),
+            // Fork: the one file dialog
+            SkFileContract(ActivityResultContracts.GetContent(), R.string.sk_file_what_occlusion),
         ) { uri ->
             if (uri != null) {
                 ImportUtils.getFileCachedCopy(requireContext(), uri)?.let { path ->

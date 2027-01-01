@@ -344,6 +344,8 @@ class StateExportReceiver : BroadcastReceiver() {
      * id is not a storage-volume path.
      */
     private fun absolutePathOf(doc: DocumentFile): String? {
+        // A directory chosen with the file dialog is a file URI, already a real path.
+        if (doc.uri.scheme == "file") return doc.uri.path
         val parts =
             runCatching { DocumentsContract.getDocumentId(doc.uri).split(":", limit = 2) }
                 .getOrNull()

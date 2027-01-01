@@ -49,6 +49,10 @@ class ManifestThemeTest : AndroidTest {
             // Fork: fullscreen video surface for [sound:] video tags (issue 20668). It shows
             // no themed chrome and never calls Themes.setTheme, so the app theme cannot apply
             "com.ichi2.anki.cardviewer.VideoPlayerActivity" to android.R.style.Theme_Black_NoTitleBar_Fullscreen,
+            // Fork: transparent window, the file dialog stands over the activity that asked
+            "com.ichi2.anki.shiroikuma.file.SkFileActivity" to R.style.Theme_Shiroikuma_FileDialog,
+            "com.ichi2.anki.shiroikuma.ShiroikumaAllFilesGateActivity" to R.style.Theme_Shiroikuma_FileDialog,
+            "com.ichi2.anki.shiroikuma.share.SkShareActivity" to R.style.Theme_Shiroikuma_FileDialog,
         )
 
     @Test

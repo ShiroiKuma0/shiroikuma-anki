@@ -33,6 +33,7 @@ import com.ichi2.anki.dialogs.requireDeckPickerOrShowError
 import com.ichi2.anki.libanki.DeckId
 import com.ichi2.anki.settings.Prefs
 import com.ichi2.anki.shareddeck.SharedDecksDownloadFragment
+import com.ichi2.anki.shiroikuma.ShiroikumaAllFilesGate
 import com.ichi2.anki.sync.MeteredSyncPolicy
 import com.ichi2.anki.ui.windows.reviewer.ReviewerFragment
 import com.ichi2.anki.worker.SyncWorker
@@ -115,6 +116,7 @@ class IntentHandler : AbstractIntentHandler() {
             LaunchType.OPEN_BROWSER -> runIfStoragePermissions { handleBrowserIntent(intent) }
             LaunchType.DEFAULT_START_APP_IF_NEW -> {
                 Timber.d("onCreate() performing default action")
+                ShiroikumaAllFilesGate.startedByHand() // Fork: this start asks for all-files access
                 launchDeckPickerIfNoOtherTasks(reloadIntent)
             }
             LaunchType.COPY_DEBUG_INFO -> {

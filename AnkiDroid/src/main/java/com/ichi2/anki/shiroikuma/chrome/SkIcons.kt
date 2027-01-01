@@ -60,6 +60,7 @@ object SkIcons {
         POINTER,
         GAUGE,
         CHEVRON,
+        FILTER,
     }
 
     /** What a row does, and so which colour its icon takes. */
@@ -200,6 +201,11 @@ object SkIcons {
 
         private fun paint(c: Canvas) {
             when (icon) {
+                Icon.FILTER -> {
+                    c.l(4f, 7f, 20f, 7f)
+                    c.l(7f, 12f, 17f, 12f)
+                    c.l(10f, 17f, 14f, 17f)
+                }
                 Icon.EDIT -> {
                     c.poly(4f, 20f, 5f, 15.5f, 16f, 4.5f, 19.5f, 8f, 8.5f, 19f, close = true)
                     c.l(13.5f, 7f, 17f, 10.5f)

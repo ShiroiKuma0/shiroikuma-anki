@@ -237,10 +237,21 @@ object ShiroikumaExport {
         uri: Uri,
     ) = eximportPrefs(context).edit { putString(KEY_DIR_URI, uri.toString()) }
 
+    /**
+     * The export directory. Chosen with Android's picker it is a tree URI; chosen with the file
+     * dialog (all files access) it is a file URI, read here as a plain directory.
+     */
     fun exportDir(context: Context): DocumentFile? =
         dirUri(context)
-            ?.let { runCatching { DocumentFile.fromTreeUri(context, it) }.getOrNull() }
-            ?.takeIf { it.isDirectory }
+            ?.let { uri ->
+                runCatching {
+                    if (uri.scheme == "file") {
+                        DocumentFile.fromFile(File(uri.path.orEmpty()))
+                    } else {
+                        DocumentFile.fromTreeUri(context, uri)
+                    }
+                }.getOrNull()
+            }?.takeIf { it.isDirectory }
 
     /** One of ours: the family name, or a backup written under the old one */
     fun isExportFileName(name: String?): Boolean =
