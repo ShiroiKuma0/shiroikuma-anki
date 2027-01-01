@@ -12,6 +12,50 @@ only the headings were brought into it.
 
 ---
 
+## 2.26.0alpha20+004 — 2027-01-01
+
+### 白い熊 暗記
+
+Built on AnkiDroid `v2.26.0alpha20`, the same base as +000. versionCode `22600132`, installed as
+`322600132` for arm64-v8a. The builds +001 to +003 were not released; what they brought is here.
+
+- **One file dialog of our own** for every save, open and choice of a directory: the import of
+  decks and text tables, the export of a deck, media and image occlusion in the note editor, the
+  background picture, the fonts, and the directory and zip files of Export / Import. It keeps its
+  place when the phone is folded. Without all-files access Android's picker opens instead.
+  - Five looks of the list (columns, one column, compact, tiles, large tiles) and four orders
+    (by name, newest first, largest first, by kind); hidden files on or off; the storages with
+    their free space; the directories used last; a path typed by hand; a new directory; a grip to
+    scroll a long list.
+  - Several files can be marked where several may be opened. Saving over a file asks first.
+  - **Search** in the open directory and all below it: by name, by tags, codes and years in the
+    file name, or by a regular expression, with a page that explains each and has examples to
+    tap. The results narrow by kind, code, year and tag; the filters can be dragged into an order
+    of one's own and pinned.
+  - A tag list (an Org file) can be set on the UI page; the search then offers its tags.
+- **A share dialog of our own** in the place of the system's sheet when an exported deck is
+  shared: one pill per app, dragged into any order, with a menu to move, hide or edit it. "Add…"
+  offers direct targets in the sister apps that have them.
+  - **Each pill can be edited:** its name; its icon, from our glyphs, from any installed app or
+    from a picture; its colour, for the icon alone or for the frame and the text too.
+  - The order, the hidden apps and the edited pills travel in the UI export.
+- **A new colour picker** with swatches, sliders, a hex field and a live preview, in the editor of
+  the share pills and on the UI page; there it has a slider for the opacity as well.
+- **All-files access is asked for at every start from the launcher** while it is missing, in a
+  dialog over the deck list. Before, a full screen asked only when the collection was on shared
+  storage. Back from Android's page the app goes on, with the access or without it; "Not now"
+  lasts until the next start. Only one request shows at a time: a sync after a login waits for it.
+- **UI page:** the row "Access to all files" shows whether it is granted and opens Android's page;
+  a new section "Filters" holds the measures of the filters, and Maintenance can reset their
+  order. 51 new colours, for the file dialog, the share dialog and the filters: 169 in all.
+- Everything new is in Japanese as well.
+- Not yet: the filters of the card browser have no order of one's own, no number on the fold
+  button and no glow.
+
+### Upstream AnkiDroid v2.26.0alpha20
+
+Nothing new: the same upstream version as in 2.26.0alpha20+000.
+
 ## 2.26.0alpha20+000 — 2026-12-30
 
 ### 白い熊 暗記

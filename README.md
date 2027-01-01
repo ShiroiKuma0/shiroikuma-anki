@@ -4,13 +4,13 @@
 
 # 白い熊 暗記 (shiroikuma-anki)
 
-**AnkiDroid in yellow on black, every screen of it — with working video, 118 settable colours, a font engine, and Japanese throughout.**
+**AnkiDroid in yellow on black, every screen of it — with working video, 169 settable colours, a font engine, and Japanese throughout.**
 
-A fork of [AnkiDroid](https://github.com/ankidroid/Anki-Android) with **major additions**: a native fullscreen video player for `[sound:]` tags, yellow-on-black theming of every screen with 118 individually settable colours on a folding, reorderable settings page, role-based external fonts, deck-list density control, a category-based Export/Import of the whole collection and every setting, a headless backup surface that lets a sister app back up every setting and restore it onto a wiped phone — pointing the app straight back at a collection that never left shared storage — a sync door that keeps a 言語島 (Language Islands) deck in step with 白い熊 自由作業盤, and **not one tracker**.
+A fork of [AnkiDroid](https://github.com/ankidroid/Anki-Android) with **major additions**: a native fullscreen video player for `[sound:]` tags, yellow-on-black theming of every screen with 169 individually settable colours on a folding, reorderable settings page, its own file dialog and share dialog, role-based external fonts, deck-list density control, a category-based Export/Import of the whole collection and every setting, a headless backup surface that lets a sister app back up every setting and restore it onto a wiped phone — pointing the app straight back at a collection that never left shared storage — a sync door that keeps a 言語島 (Language Islands) deck in step with 白い熊 自由作業盤, and **not one tracker**.
 
 Installs **side-by-side** with official AnkiDroid (app id `shiroikuma.anki`).
 
-**📥 Latest release: [`2.26.0alpha20+000`](https://github.com/ShiroiKuma0/shiroikuma-anki/releases/latest)** — [all releases & APK downloads »](https://github.com/ShiroiKuma0/shiroikuma-anki/releases)
+**📥 Latest release: [`2.26.0alpha20+004`](https://github.com/ShiroiKuma0/shiroikuma-anki/releases/latest)** — [all releases & APK downloads »](https://github.com/ShiroiKuma0/shiroikuma-anki/releases)
 
 </div>
 
@@ -26,9 +26,9 @@ Not a coat of paint on a few screens: **every surface of the app** follows one s
 
 Upstream's screens are not edited for it: a theme overlay points every colour AnkiDroid and Material read at the fork's colour roles, and the stored colours are laid over them at run time — so the look survives every rebase onto a new upstream.
 
-## 🎨 118 colours, each one settable
+## 🎨 169 colours, each one settable
 
-A dedicated page — reached from Settings, from a drawer entry, by long-pressing the toolbar hamburger, or by long-pressing the deck picker's top-right ⋮ — where **every kind of text, frame, ground, icon, divider and control state is a colour of its own**, set with four RGBA sliders and a live preview. The defaults are pure yellow `#FFFF00` on black; a colour you never touched follows the foundation colours, so changing the accent moves everything you did not set separately.
+A dedicated page — reached from Settings, from a drawer entry, by long-pressing the toolbar hamburger, or by long-pressing the deck picker's top-right ⋮ — where **every kind of text, frame, ground, icon, divider and control state is a colour of its own**, set with swatches, sliders, a hex field and a live preview. The defaults are pure yellow `#FFFF00` on black; a colour you never touched follows the foundation colours, so changing the accent moves everything you did not set separately.
 
 The page is a **folding accordion**: every section starts folded, a grid of small chips on top jumps straight to one, and **long-pressing a chip drags it** to reorder the sections, live. Sections follow the surfaces — Buttons, Dialogs, Switches, Menus, Lists, Bars, Navigation drawer, Deck list, Study screen, Card browser, Settings screens, Web pages and more — and Maintenance resets the section order or every colour at once.
 
@@ -36,9 +36,17 @@ The page is a **folding accordion**: every section starts folded, a grid of smal
 
 The fork's settings page opens with **App language**: a picker with 日本語 and English pinned on top and, below them, only the languages AnkiDroid is really translated into — 25 instead of upstream's 82 — each with its flag, its own name, its country and its tag. The choice is for this app only and survives an update. Everything the fork adds is **fully translated into Japanese**, down to the label of every colour.
 
+## 📂 Its own file dialog
+
+Every save, open and choice of a directory goes through **one dialog**, not through Android's picker: five looks of the list, four orders, several storages, a path typed by hand, several files marked at once. Its **search** walks everything below the open directory and finds files by name, by the **tags, codes and years in their names**, or by a regular expression, and narrows the results with filters that can be dragged and pinned. Without all-files access Android's picker steps in, so nothing ever fails for it.
+
+## 📤 Its own share dialog
+
+Sharing an exported deck opens a **dialog of pills in your order**, not the system's sheet. Hold a pill to move it, hide its app, or edit it: another name, another icon — a glyph, the icon of any installed app, a picture of yours — and a colour of its own. Sister apps can offer **direct targets**, such as a single chat, as pills beside the apps.
+
 ## 🔤 Role-based fonts
 
-Three independent font roles — menu, deck list, settings — each loading an **external ttf/otf** of your choosing (picked via the system file dialog), with per-role text size and weight. CJK-aware: deck rows use a tight line-height cap so ideographic font metrics don't push rows apart.
+Three independent font roles — menu, deck list, settings — each loading an **external ttf/otf** of your choosing (picked in the fork's own file dialog), with per-role text size and weight. CJK-aware: deck rows use a tight line-height cap so ideographic font metrics don't push rows apart.
 
 ## 📏 Density down to zero
 
@@ -46,13 +54,13 @@ Deck-list line padding is a slider that goes all the way to 0 — every 48dp min
 
 ## 💾 Export / Import — the collection and every setting
 
-The first section of the UI page opens a category-based Export/Import panel: tick what travels — the **whole collection** (a backend `.colpkg`, with an *Include media* toggle informed by a live count of your media folder's files and size), the fork's **UI colours & fonts** (including the font files), the **control bindings**, and the remaining **AnkiDroid settings** — and everything lands in one zip in your chosen export directory. The directory is remembered, queried on page open for the latest export, and a one-tap export shows a live progress meter (media counts, then a byte meter) with a working *Cancel export* button. Import applies exactly the categories you tick and offers a clean restart. Account credentials are deliberately excluded; the collection location travels, so a restored install finds its collection.
+The first section of the UI page opens a category-based Export/Import panel: tick what travels — the **whole collection** (a backend `.colpkg`, with an *Include media* toggle informed by a live count of your media directory's files and size), the fork's **UI colours & fonts** (including the font files), the **control bindings**, and the remaining **AnkiDroid settings** — and everything lands in one zip in your chosen export directory. The directory is remembered, queried on page open for the latest export, and a one-tap export shows a live progress meter (media counts, then a byte meter) with a working *Cancel export* button. Import applies exactly the categories you tick and offers a clean restart. Account credentials are deliberately excluded; the collection location travels, so a restored install finds its collection.
 
 ## 🤖 Backed up without being touched
 
 The same export runs **headlessly**, so an automation app can back this one up unattended — as one of many, in a single sweep — and a companion app can restore it onto a freshly wiped phone. What travels is **the settings, never the collection**: the collection lives on shared storage and survives a reinstall on its own, so a restore writes nothing but the app's own preferences and font files — nothing on shared storage, and no all-files access needed — and it brings back the **collection location**, so the app finds the collection where it always was. It answers out of the box: there is nothing to switch on and nothing to paste, because a pasted secret is exactly what a factory reset destroys. An authorization token still exists and can be demanded, but it is opt-in rather than the gate; the master switch remains, so one app can still be closed off. Anything that moves actual data goes through a separate door that **identifies its caller** from the framework — an exact package name, the uid the kernel reports, and a pinned signing certificate — and the backup travels through a file descriptor the caller opens, never a path, so it lands *inside* the caller's encrypted, checksummed archive rather than beside it in plaintext. Callers can enumerate the exportable categories, pick a subset, override the destination, and watch progress arrive as **real counts** — categories done, bytes written — never a percentage, with a heartbeat so a long single step is never mistaken for a dead app. The enumeration also **says which items start ticked**, so a backup picker never has to guess. Each reply also names where the job wrote or read — the app's private data directory — beside the result, failures included. A running export can be **stopped from outside**, and a stopped one leaves the backup directory exactly as it found it — no short archive, no stray file. What comes back is an ordinary backup zip, restorable from the panel like any other, named the way every sister app names its own so they all sort together in one directory.
 
-A restored install has everything but permission, so the app opens on an **all-files access gate** before anything looks at the collection: why it is needed, the collection's path, *Grant access* — and *Not now*, so a phone that will not grant it can still open the app.
+A restored install has everything but permission, so the app **asks for all-files access at the start**, before anything looks at the collection: *Grant* opens Android's page for it, and *Not now* lets a phone that will not grant it open the app all the same.
 
 ## 🏝️ 言語島 sync
 
